@@ -2,6 +2,7 @@
 
 let storedFiles = [];
 let splitSettings = null;
+let rotateSettings = null;
 
 export const setStoredFiles = (files) => {
   storedFiles = files;
@@ -15,7 +16,7 @@ export const clearStoredFiles = () => {
   storedFiles = [];
 };
 
-// Split specific
+// Split
 export const setSplitSettings = (settings) => {
   splitSettings = settings;
 };
@@ -26,4 +27,17 @@ export const getSplitSettings = () => {
 
 export const clearSplitSettings = () => {
   splitSettings = null;
+};
+
+// Rotate
+export const setRotateSettings = (settings) => {
+  rotateSettings = settings;
+};
+
+export const getRotateSettings = () => {
+  return rotateSettings;
+};
+
+export const clearRotateSettings = () => {
+  rotateSettings = null;
 };
