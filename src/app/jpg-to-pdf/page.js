@@ -93,11 +93,35 @@ export default function JpgToPDF() {
                 value={pageSize}
                 onChange={(e) => setPageSize(e.target.value)}
                 className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none
-                           focus:ring-2 focus:ring-blue-400"
+                     focus:ring-2 focus:ring-blue-400"
               >
-                <option value="fit">Fit to Image</option>
-                <option value="a4">A4</option>
-                <option value="letter">Letter</option>
+                <optgroup label="Auto">
+                  <option value="fit">Fit to Image</option>
+                </optgroup>
+
+                <optgroup label="Standard (A Series)">
+                  <option value="a3">A3 — 297 × 420 mm</option>
+                  <option value="a4">A4 — 210 × 297 mm</option>
+                  <option value="a5">A5 — 148 × 210 mm</option>
+                </optgroup>
+
+                <optgroup label="Standard (B Series)">
+                  <option value="b4">B4 — 250 × 353 mm</option>
+                  <option value="b5">B5 — 176 × 250 mm</option>
+                </optgroup>
+
+                <optgroup label="US Sizes">
+                  <option value="letter">Letter — 8.5 × 11 in</option>
+                  <option value="legal">Legal — 8.5 × 14 in</option>
+                  <option value="tabloid">Tabloid — 11 × 17 in</option>
+                  <option value="executive">Executive — 7.25 × 10.5 in</option>
+                </optgroup>
+
+                <optgroup label="Photo Sizes">
+                  <option value="photo4x6">Photo 4 × 6 in</option>
+                  <option value="photo5x7">Photo 5 × 7 in</option>
+                  <option value="postcard">Postcard — 100 × 148 mm</option>
+                </optgroup>
               </select>
             </div>
 
@@ -110,12 +134,12 @@ export default function JpgToPDF() {
                 value={orientation}
                 onChange={(e) => setOrientation(e.target.value)}
                 className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none
-                           focus:ring-2 focus:ring-blue-400"
+                     focus:ring-2 focus:ring-blue-400"
                 disabled={pageSize === "fit"}
               >
-                <option value="auto">Auto</option>
-                <option value="portrait">Portrait</option>
-                <option value="landscape">Landscape</option>
+                <option value="auto">Auto (based on image)</option>
+                <option value="portrait">Portrait ↕</option>
+                <option value="landscape">Landscape ↔</option>
               </select>
             </div>
 
@@ -130,10 +154,27 @@ export default function JpgToPDF() {
                 max="50"
                 value={margin}
                 onChange={(e) => setMargin(Number(e.target.value))}
-                className="w-full"
+                className="w-full mt-1"
               />
+              <div className="flex justify-between text-[10px] text-gray-400">
+                <span>None</span>
+                <span>Large</span>
+              </div>
             </div>
           </div>
+
+          {/* Size preview */}
+          {pageSize !== "fit" && (
+            <p className="text-xs text-gray-400 mt-3">
+              📐{" "}
+              {orientation === "landscape"
+                ? "Landscape"
+                : orientation === "portrait"
+                  ? "Portrait"
+                  : "Auto orientation"}{" "}
+              — images will be centered and scaled to fit within the page
+            </p>
+          )}
         </div>
       )}
 

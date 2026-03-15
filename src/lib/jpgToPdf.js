@@ -2,17 +2,24 @@
 
 import { PDFDocument } from "pdf-lib";
 
-export async function jpgToPDF(imageFiles, settings = {}) {
-  const {
-    pageSize = "fit", // "fit" | "a4" | "letter"
-    orientation = "auto", // "auto" | "portrait" | "landscape"
-    margin = 0, // pixels
-  } = settings;
+const PAGE_SIZES = {
+  fit: null,
+  a4: { width: 595.28, height: 841.89 },
+  a3: { width: 841.89, height: 1190.55 },
+  a5: { width: 419.53, height: 595.28 },
+  letter: { width: 612, height: 792 },
+  legal: { width: 612, height: 1008 },
+  tabloid: { width: 792, height: 1224 },
+  b4: { width: 708.66, height: 1000.63 },
+  b5: { width: 498.9, height: 708.66 },
+  executive: { width: 522, height: 756 },
+  postcard: { width: 283.46, height: 419.53 },
+  photo4x6: { width: 288, height: 432 },
+  photo5x7: { width: 360, height: 504 },
+};
 
-  const PAGE_SIZES = {
-    a4: { width: 595.28, height: 841.89 },
-    letter: { width: 612, height: 792 },
-  };
+export async function jpgToPDF(imageFiles, settings = {}) {
+  const { pageSize = "fit", orientation = "auto", margin = 0 } = settings;
 
   const pdfDoc = await PDFDocument.create();
 
@@ -21,8 +28,6 @@ export async function jpgToPDF(imageFiles, settings = {}) {
     const uint8 = new Uint8Array(arrayBuffer);
 
     let image;
-
-    // Detect image type
     const type = file.type.toLowerCase();
 
     if (type === "image/jpeg" || type === "image/jpg") {
@@ -30,7 +35,6 @@ export async function jpgToPDF(imageFiles, settings = {}) {
     } else if (type === "image/png") {
       image = await pdfDoc.embedPng(uint8);
     } else {
-      // Try jpg first, fallback to png
       try {
         image = await pdfDoc.embedJpg(uint8);
       } catch {
@@ -44,11 +48,9 @@ export async function jpgToPDF(imageFiles, settings = {}) {
     let pageWidth, pageHeight;
 
     if (pageSize === "fit") {
-      // Page matches image size
       pageWidth = imgWidth + margin * 2;
       pageHeight = imgHeight + margin * 2;
     } else {
-      // Fixed page size
       const size = PAGE_SIZES[pageSize] || PAGE_SIZES.a4;
 
       if (
@@ -65,7 +67,6 @@ export async function jpgToPDF(imageFiles, settings = {}) {
 
     const page = pdfDoc.addPage([pageWidth, pageHeight]);
 
-    // Calculate image dimensions to fit within page with margin
     const availWidth = pageWidth - margin * 2;
     const availHeight = pageHeight - margin * 2;
 
@@ -75,7 +76,6 @@ export async function jpgToPDF(imageFiles, settings = {}) {
       drawWidth = imgWidth;
       drawHeight = imgHeight;
     } else {
-      // Scale to fit
       const scaleX = availWidth / imgWidth;
       const scaleY = availHeight / imgHeight;
       const scale = Math.min(scaleX, scaleY);
@@ -84,7 +84,6 @@ export async function jpgToPDF(imageFiles, settings = {}) {
       drawHeight = imgHeight * scale;
     }
 
-    // Center on page
     const x = (pageWidth - drawWidth) / 2;
     const y = (pageHeight - drawHeight) / 2;
 
