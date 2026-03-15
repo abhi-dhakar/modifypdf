@@ -37,7 +37,7 @@ export default function SortableItem({ id, file, index, onRemove }) {
       className={`
         relative bg-white border rounded-lg p-3 shadow-sm
         cursor-grab active:cursor-grabbing select-none
-        transition-shadow duration-200
+        transition-shadow duration-200 overflow-hidden
         ${
           isDragging
             ? "opacity-50 shadow-xl ring-2 ring-blue-400 z-50 scale-105"
@@ -45,30 +45,30 @@ export default function SortableItem({ id, file, index, onRemove }) {
         }
       `}
     >
-      {/* Remove button */}
+      {/* Remove button — inside the card */}
       <button
         onClick={(e) => {
           e.stopPropagation();
           onRemove(index);
         }}
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full
-                   flex items-center justify-center hover:bg-red-600 shadow-md z-10
+        className="absolute top-2 right-2 w-7 h-7 bg-red-500 text-white rounded-full
+                   flex items-center justify-center hover:bg-red-600 shadow-md z-20
                    cursor-pointer"
       >
-        <X size={12} />
+        <X size={14} />
       </button>
 
       {/* Order badge */}
       <div
-        className="absolute top-2 left-2 w-6 h-6 bg-blue-600 text-white rounded-full
+        className="absolute top-2 left-2 w-7 h-7 bg-blue-600 text-white rounded-full
                       flex items-center justify-center text-xs font-bold z-10"
       >
         {index + 1}
       </div>
 
       {/* PDF Preview */}
-      <div className="mt-4 pointer-events-none">
+      <div className="mt-6 pointer-events-none">
         <PdfPreview file={file} />
       </div>
 

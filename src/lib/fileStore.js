@@ -3,6 +3,7 @@
 let storedFiles = [];
 let splitSettings = null;
 let rotateSettings = null;
+let jpgToPdfSettings = null;
 
 export const setStoredFiles = (files) => {
   storedFiles = files;
@@ -40,4 +41,17 @@ export const getRotateSettings = () => {
 
 export const clearRotateSettings = () => {
   rotateSettings = null;
+};
+
+// JPG to PDF
+export const setJpgToPdfSettings = (settings) => {
+  jpgToPdfSettings = settings;
+};
+
+export const getJpgToPdfSettings = () => {
+  return jpgToPdfSettings;
+};
+
+export const clearJpgToPdfSettings = () => {
+  jpgToPdfSettings = null;
 };
