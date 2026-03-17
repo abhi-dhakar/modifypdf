@@ -5,7 +5,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDropzone } from "react-dropzone";
 import ToolLayout from "@/components/ToolLayout";
-import PageSelector from "@/components/PageSelector";
+import dynamic from "next/dynamic";
+
+const PageSelector = dynamic(() => import("@/components/PageSelector"), {
+  ssr: false,
+});
 import { setStoredFiles, setPdfToJpgSettings } from "@/lib/fileStore";
 import {
   ShieldCheck,

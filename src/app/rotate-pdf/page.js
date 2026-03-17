@@ -5,8 +5,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDropzone } from "react-dropzone";
 import ToolLayout from "@/components/ToolLayout";
-import RotatePageSelector from "@/components/RotatePageSelector";
 import { setStoredFiles, setRotateSettings } from "@/lib/fileStore";
+import dynamic from "next/dynamic";
+
+const RotatePageSelector = dynamic(
+  () => import("@/components/RotatePageSelector"),
+  { ssr: false }
+);
 import {
   ShieldCheck,
   Zap,
