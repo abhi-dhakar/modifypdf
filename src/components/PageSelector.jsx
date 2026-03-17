@@ -9,7 +9,6 @@ import "react-pdf/dist/Page/TextLayer.css";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
-// Colors for different ranges
 const RANGE_COLORS = [
   {
     border: "border-blue-500",
@@ -69,31 +68,24 @@ export default function PageSelector({
     return () => URL.revokeObjectURL(url);
   }, [file]);
 
-  // Reset range start when mode changes
   useEffect(() => {
     setRangeStart(null);
   }, [mode]);
 
-  // ===== EXTRACT MODE =====
   const handleExtractClick = (pageIndex) => {
-    setSelectedPages((prev) => {
-      if (prev.includes(pageIndex)) {
-        return prev.filter((p) => p !== pageIndex);
-      }
-      return [...prev, pageIndex];
-    });
+    setSelectedPages((prev) =>
+      prev.includes(pageIndex)
+        ? prev.filter((p) => p !== pageIndex)
+        : [...prev, pageIndex],
+    );
   };
 
-  // ===== RANGE MODE =====
   const handleRangeClick = (pageIndex) => {
     if (rangeStart === null) {
-      // First click — set start
       setRangeStart(pageIndex);
     } else {
-      // Second click — save range and reset
       const start = Math.min(rangeStart, pageIndex);
       const end = Math.max(rangeStart, pageIndex);
-
       setRanges((prev) => [...prev, { start, end }]);
       setRangeStart(null);
       setHoverPage(null);
@@ -101,14 +93,10 @@ export default function PageSelector({
   };
 
   const handlePageClick = (pageIndex) => {
-    if (mode === "extract") {
-      handleExtractClick(pageIndex);
-    } else if (mode === "ranges") {
-      handleRangeClick(pageIndex);
-    }
+    if (mode === "extract") handleExtractClick(pageIndex);
+    else if (mode === "ranges") handleRangeClick(pageIndex);
   };
 
-  // Check if page is in the live preview range (between start and hover)
   const isInActivePreview = (pageIndex) => {
     if (mode !== "ranges" || rangeStart === null || hoverPage === null)
       return false;
@@ -117,17 +105,13 @@ export default function PageSelector({
     return pageIndex >= min && pageIndex <= max;
   };
 
-  // Check if page belongs to a saved range — returns range index or -1
   const getSavedRangeIndex = (pageIndex) => {
     for (let i = 0; i < ranges.length; i++) {
-      if (pageIndex >= ranges[i].start && pageIndex <= ranges[i].end) {
-        return i;
-      }
+      if (pageIndex >= ranges[i].start && pageIndex <= ranges[i].end) return i;
     }
     return -1;
   };
 
-  // Get extract order
   const getSelectionOrder = (pageIndex) => {
     if (mode !== "extract") return null;
     const position = selectedPages.indexOf(pageIndex);
@@ -149,75 +133,51 @@ export default function PageSelector({
     setHoverPage(null);
   };
 
-  // Get card styles based on state
   const getCardStyles = (pageIndex) => {
-    // Extract mode
     if (mode === "extract") {
-      const order = getSelectionOrder(pageIndex);
-      if (order !== null) {
-        return "border-blue-500 bg-blue-50 shadow-md";
-      }
-      return "border-gray-200 bg-white hover:border-gray-400 hover:shadow-sm";
+      return getSelectionOrder(pageIndex) !== null
+        ? "border-blue-500 bg-blue-50 shadow-md"
+        : "border-gray-200 bg-white hover:border-gray-400 hover:shadow-sm";
     }
-
-    // Range mode — check if this is the active start
-    if (rangeStart === pageIndex) {
+    if (rangeStart === pageIndex)
       return "border-blue-600 bg-blue-100 shadow-md ring-2 ring-blue-400";
-    }
-
-    // Range mode — check live preview
-    if (isInActivePreview(pageIndex)) {
+    if (isInActivePreview(pageIndex))
       return "border-blue-400 bg-blue-50 shadow-sm";
-    }
-
-    // Range mode — check saved ranges
     const rangeIdx = getSavedRangeIndex(pageIndex);
     if (rangeIdx !== -1) {
       const color = RANGE_COLORS[rangeIdx % RANGE_COLORS.length];
       return `${color.border} ${color.bg} shadow-sm`;
     }
-
     return "border-gray-200 bg-white hover:border-gray-400 hover:shadow-sm";
   };
 
-  // Get badge content and style
   const getBadge = (pageIndex) => {
-    // Extract mode
     if (mode === "extract") {
       const order = getSelectionOrder(pageIndex);
-      if (order !== null) {
+      if (order !== null)
         return {
           show: true,
           text: order,
           style: "bg-blue-600 border-blue-600 text-white",
         };
-      }
       return { show: true, text: "", style: "bg-white border-gray-300" };
     }
-
-    // Range mode — active start
-    if (rangeStart === pageIndex) {
+    if (rangeStart === pageIndex)
       return {
         show: true,
         text: "S",
         style: "bg-blue-600 border-blue-600 text-white",
       };
-    }
-
-    // Range mode — live preview end
     if (
       rangeStart !== null &&
       hoverPage === pageIndex &&
       hoverPage !== rangeStart
-    ) {
+    )
       return {
         show: true,
         text: "E",
         style: "bg-blue-500 border-blue-500 text-white",
       };
-    }
-
-    // Range mode — saved range
     const rangeIdx = getSavedRangeIndex(pageIndex);
     if (rangeIdx !== -1) {
       const color = RANGE_COLORS[rangeIdx % RANGE_COLORS.length];
@@ -227,7 +187,6 @@ export default function PageSelector({
         style: `${color.badge} border-transparent text-white`,
       };
     }
-
     return { show: true, text: "", style: "bg-white border-gray-300" };
   };
 
@@ -236,7 +195,7 @@ export default function PageSelector({
   return (
     <div className="mt-6">
       {/* Controls */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <p className="text-sm text-gray-600">
           {numPages ? `${numPages} pages` : "Loading..."}
 
@@ -245,17 +204,14 @@ export default function PageSelector({
               — {selectedPages.length} selected
             </span>
           )}
-
           {mode === "ranges" && rangeStart === null && ranges.length === 0 && (
-            <span className="ml-2 text-gray-400">— Click a start page</span>
+            <span className="ml-2 text-gray-400">— Tap a start page</span>
           )}
-
           {mode === "ranges" && rangeStart !== null && (
             <span className="ml-2 text-blue-600 font-medium">
-              — Now click the end page
+              — Now tap the end page
             </span>
           )}
-
           {mode === "ranges" && rangeStart === null && ranges.length > 0 && (
             <span className="ml-2 text-green-600 font-medium">
               — {ranges.length} range{ranges.length !== 1 ? "s" : ""} added
@@ -268,23 +224,22 @@ export default function PageSelector({
             <>
               <button
                 onClick={selectAll}
-                className="text-sm text-blue-600 hover:underline"
+                className="text-sm text-blue-600 hover:underline touch-manipulation"
               >
                 Select all
               </button>
               <button
                 onClick={deselectAll}
-                className="text-sm text-red-500 hover:underline"
+                className="text-sm text-red-500 hover:underline touch-manipulation"
               >
                 Deselect all
               </button>
             </>
           )}
-
           {mode === "ranges" && rangeStart !== null && (
             <button
               onClick={cancelRangeStart}
-              className="text-sm text-red-500 hover:underline"
+              className="text-sm text-red-500 hover:underline touch-manipulation"
             >
               Cancel selection
             </button>
@@ -307,24 +262,25 @@ export default function PageSelector({
                 >
                   {i + 1}
                 </span>
-                <span className={`text-sm font-medium ${color.text}`}>
-                  Page {range.start + 1} — {range.end + 1}
+                <span
+                  className={`text-xs sm:text-sm font-medium ${color.text}`}
+                >
+                  Pg {range.start + 1}–{range.end + 1}
                 </span>
                 <button
                   onClick={() =>
                     setRanges((prev) => prev.filter((_, idx) => idx !== i))
                   }
-                  className="text-gray-400 hover:text-red-500 ml-1"
+                  className="text-gray-400 hover:text-red-500 ml-1 touch-manipulation"
                 >
                   ×
                 </button>
               </div>
             );
           })}
-
           <button
             onClick={() => setRanges([])}
-            className="text-sm text-red-500 hover:underline self-center ml-2"
+            className="text-sm text-red-500 hover:underline self-center ml-2 touch-manipulation"
           >
             Clear all
           </button>
@@ -336,16 +292,15 @@ export default function PageSelector({
         file={fileUrl}
         onLoadSuccess={({ numPages }) => setNumPages(numPages)}
         loading={
-          <div className="w-full h-48 bg-gray-100 rounded-lg animate-pulse flex items-center justify-center">
-            <span className="text-gray-400">Loading PDF...</span>
+          <div className="w-full h-36 sm:h-48 bg-gray-100 rounded-lg animate-pulse flex items-center justify-center">
+            <span className="text-gray-400 text-sm">Loading PDF...</span>
           </div>
         }
       >
         {numPages && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
             {Array.from({ length: numPages }, (_, i) => {
               const badge = getBadge(i);
-
               return (
                 <div
                   key={i}
@@ -354,25 +309,25 @@ export default function PageSelector({
                   onMouseLeave={() => setHoverPage(null)}
                   className={`
                     relative cursor-pointer rounded-lg border-2 transition-all duration-150
-                    select-none overflow-hidden
+                    select-none overflow-hidden touch-manipulation
                     ${getCardStyles(i)}
                   `}
                 >
                   {/* Badge */}
                   {badge.show && (
                     <div
-                      className={`absolute top-1 right-1 w-6 h-6 rounded-full border-2 z-10
-                        flex items-center justify-center text-xs font-bold ${badge.style}`}
+                      className={`absolute top-1 right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 z-10
+                      flex items-center justify-center text-xs font-bold ${badge.style}`}
                     >
                       {badge.text}
                     </div>
                   )}
 
-                  {/* Page thumbnail */}
-                  <div className="w-full pointer-events-none p-2">
+                  {/* Page thumbnail — smaller on mobile */}
+                  <div className="w-full pointer-events-none p-1.5 sm:p-2">
                     <Page
                       pageNumber={i + 1}
-                      width={130}
+                      width={90}
                       renderTextLayer={false}
                       renderAnnotationLayer={false}
                       className="mx-auto"
@@ -380,7 +335,7 @@ export default function PageSelector({
                   </div>
 
                   {/* Page number */}
-                  <p className="text-xs text-center py-2 font-medium text-gray-600 border-t">
+                  <p className="text-xs text-center py-1.5 sm:py-2 font-medium text-gray-600 border-t">
                     Page {i + 1}
                   </p>
                 </div>

@@ -9,7 +9,7 @@ import dynamic from "next/dynamic";
 const PdfPreview = dynamic(() => import("./PdfPreview"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-32 bg-gray-100 rounded animate-pulse" />
+    <div className="w-full h-24 sm:h-32 bg-gray-100 rounded animate-pulse" />
   ),
 });
 
@@ -35,7 +35,7 @@ export default function SortableItem({ id, file, index, onRemove }) {
       {...attributes}
       {...listeners}
       className={`
-        relative bg-white border rounded-lg p-3 shadow-sm
+        relative bg-white border rounded-lg p-2 sm:p-3 shadow-sm
         cursor-grab active:cursor-grabbing select-none
         transition-shadow duration-200 overflow-hidden
         ${
@@ -45,36 +45,38 @@ export default function SortableItem({ id, file, index, onRemove }) {
         }
       `}
     >
-      {/* Remove button — inside the card */}
+      {/* Remove button */}
       <button
         onClick={(e) => {
           e.stopPropagation();
           onRemove(index);
         }}
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute top-2 right-2 w-7 h-7 bg-red-500 text-white rounded-full
-                   flex items-center justify-center hover:bg-red-600 shadow-md z-20
-                   cursor-pointer"
+        className="absolute top-1.5 right-1.5 w-6 h-6 sm:w-7 sm:h-7
+                   bg-red-500 text-white rounded-full
+                   flex items-center justify-center hover:bg-red-600
+                   shadow-md z-20 cursor-pointer touch-manipulation"
       >
-        <X size={14} />
+        <X size={12} />
       </button>
 
       {/* Order badge */}
       <div
-        className="absolute top-2 left-2 w-7 h-7 bg-blue-600 text-white rounded-full
+        className="absolute top-1.5 left-1.5 w-6 h-6 sm:w-7 sm:h-7
+                      bg-blue-600 text-white rounded-full
                       flex items-center justify-center text-xs font-bold z-10"
       >
         {index + 1}
       </div>
 
       {/* PDF Preview */}
-      <div className="mt-6 pointer-events-none">
+      <div className="mt-5 sm:mt-6 pointer-events-none">
         <PdfPreview file={file} />
       </div>
 
       {/* File name */}
       <p
-        className="text-xs text-gray-600 mt-2 text-center truncate"
+        className="text-xs text-gray-600 mt-1.5 sm:mt-2 text-center truncate"
         title={file.name}
       >
         {file.name}

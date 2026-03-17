@@ -6,6 +6,7 @@ let rotateSettings = null;
 let jpgToPdfSettings = null;
 let pdfToJpgSettings = null;
 let compressSettings = null;
+let pdfToWordSettings = null;
 
 export const setStoredFiles = (files) => {
   storedFiles = files;
@@ -82,4 +83,18 @@ export const getCompressSettings = () => {
 
 export const clearCompressSettings = () => {
   compressSettings = null;
+};
+
+
+// PDF to Word
+export const setPdfToWordSettings = (settings) => {
+  pdfToWordSettings = settings;
+};
+
+export const getPdfToWordSettings = () => {
+  return pdfToWordSettings;
+};
+
+export const clearPdfToWordSettings = () => {
+  pdfToWordSettings = null;
 };

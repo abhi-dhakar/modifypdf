@@ -1,40 +1,45 @@
+// src/components/PdfPreview.jsx
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
-// Set worker — use ONE consistent source
 pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 export default function PdfPreview({ file }) {
   const [url, setUrl] = useState(null);
   const [numPages, setNumPages] = useState(null);
   const [error, setError] = useState(null);
+  const [containerWidth, setContainerWidth] = useState(110);
 
-  // Create object URL once, clean up properly
+  // Adjust preview width based on screen size
+  useEffect(() => {
+    const update = () => {
+      setContainerWidth(window.innerWidth < 640 ? 90 : 150);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
   useEffect(() => {
     if (!file) {
       setUrl(null);
       return;
     }
-
     const objectUrl = URL.createObjectURL(file);
     setUrl(objectUrl);
-
-    // Cleanup — revoke URL when file changes or component unmounts
-    return () => {
-      URL.revokeObjectURL(objectUrl);
-    };
+    return () => URL.revokeObjectURL(objectUrl);
   }, [file]);
 
   if (!url) return null;
 
   if (error) {
     return (
-      <div className="w-full h-32 bg-red-50 border border-red-200 rounded flex items-center justify-center">
+      <div className="w-full h-24 sm:h-32 bg-red-50 border border-red-200 rounded flex items-center justify-center">
         <p className="text-red-500 text-xs">Preview failed</p>
       </div>
     );
@@ -53,14 +58,14 @@ export default function PdfPreview({ file }) {
           setError(err);
         }}
         loading={
-          <div className="w-full h-32 bg-gray-100 rounded animate-pulse flex items-center justify-center">
+          <div className="w-full h-24 sm:h-32 bg-gray-100 rounded animate-pulse flex items-center justify-center">
             <span className="text-gray-400 text-xs">Loading...</span>
           </div>
         }
       >
         <Page
           pageNumber={1}
-          width={150}
+          width={containerWidth}
           renderTextLayer={false}
           renderAnnotationLayer={false}
         />

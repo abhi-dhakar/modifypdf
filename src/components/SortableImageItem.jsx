@@ -51,41 +51,46 @@ export default function SortableImageItem({
         ${isDragging ? "opacity-50 shadow-xl ring-2 ring-blue-400 z-50 scale-105" : "hover:shadow-md"}
       `}
     >
-      {/* Remove button — inside the card */}
+      {/* Remove button — larger tap target on mobile */}
       <button
         onClick={(e) => {
           e.stopPropagation();
           onRemove(index);
         }}
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute top-2 right-2 w-7 h-7 bg-red-500 text-white rounded-full
-                   flex items-center justify-center hover:bg-red-600 shadow-md z-20
-                   cursor-pointer"
+        className="absolute top-1.5 right-1.5 w-7 h-7 sm:w-7 sm:h-7
+                   bg-red-500 text-white rounded-full
+                   flex items-center justify-center hover:bg-red-600
+                   shadow-md z-20 cursor-pointer
+                   touch-manipulation"
       >
-        <X size={14} />
+        <X size={13} />
       </button>
 
       {/* Order badge */}
       <div
-        className="absolute top-2 left-2 w-7 h-7 bg-blue-600 text-white rounded-full
+        className="absolute top-1.5 left-1.5 w-6 h-6 sm:w-7 sm:h-7
+                      bg-blue-600 text-white rounded-full
                       flex items-center justify-center text-xs font-bold z-10"
       >
         {index + 1}
       </div>
 
-      {/* Rotate button */}
+      {/* Rotate button — larger tap target on mobile */}
       <button
         onClick={handleRotate}
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute bottom-12 right-2 w-7 h-7 bg-white border border-gray-300
-                   rounded-full flex items-center justify-center hover:bg-gray-100
-                   shadow-sm z-10 cursor-pointer"
+        className="absolute bottom-10 sm:bottom-12 right-1.5
+                   w-7 h-7 bg-white border border-gray-300
+                   rounded-full flex items-center justify-center
+                   hover:bg-gray-100 shadow-sm z-10 cursor-pointer
+                   touch-manipulation"
       >
         <RotateCw size={12} className="text-gray-600" />
       </button>
 
       {/* Image preview */}
-      <div className="w-full aspect-[3/4] flex items-center justify-center p-3 pt-10 bg-gray-50">
+      <div className="w-full aspect-[3/4] flex items-center justify-center p-2 sm:p-3 pt-8 sm:pt-10 bg-gray-50">
         <img
           src={imageUrl}
           alt={file.name}
@@ -97,7 +102,7 @@ export default function SortableImageItem({
 
       {/* File name */}
       <p
-        className="text-xs text-gray-600 text-center truncate px-2 py-2 border-t"
+        className="text-xs text-gray-600 text-center truncate px-2 py-1.5 sm:py-2 border-t"
         title={file.name}
       >
         {file.name}
