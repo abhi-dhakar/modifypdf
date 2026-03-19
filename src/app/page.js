@@ -10,7 +10,11 @@ import {
   ShieldCheck,
   Zap,
   Smartphone,
+  ArrowRight,
+  BookOpen,
+  Clock,
 } from "lucide-react";
+import { getAllPosts } from "@/lib/mdx";
 
 const tools = [
   {
@@ -477,8 +481,6 @@ const tools = [
     color: "text-blue-700",
     bg: "bg-blue-50",
     border: "border-blue-100",
-    badge: "Coming Soon",
-    badgeColor: "bg-gray-400",
     svg: (
       <svg viewBox="0 0 120 80" className="w-full h-full">
         <rect
@@ -959,32 +961,255 @@ const whyUs = [
 ];
 
 export default function Home() {
+  const posts = getAllPosts().slice(0, 3);
+
   return (
     <div className="max-w-6xl mx-auto">
-      {/* ── Page heading ── */}
-      <div className="mb-8 sm:mb-10">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">
-          All PDF Tools
-        </h1>
-        <p className="text-gray-500 text-sm sm:text-base mt-1">
-          Free online tools to modify, convert, and manage your PDF files. No
-          sign-up required.
-        </p>
+      {/* ── Hero Section ── */}
+      <div
+        className="relative rounded-2xl sm:rounded-3xl mb-10 sm:mb-14 overflow-hidden
+                bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950
+                border border-white/10"
+      >
+        {/* Grid pattern overlay */}
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage: `linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)`,
+            backgroundSize: "40px 40px",
+          }}
+        />
+
+        {/* Glow blobs */}
+        <div
+          className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full
+                  blur-3xl pointer-events-none"
+        />
+        <div
+          className="absolute bottom-0 right-1/4 w-80 h-80 bg-indigo-500/20 rounded-full
+                  blur-3xl pointer-events-none"
+        />
+
+        <div
+          className="relative z-10 flex flex-col lg:flex-row items-center
+                  gap-8 p-8 sm:p-12"
+        >
+          {/* ── Left: Text content ── */}
+          <div className="flex-1 text-white">
+            {/* Badge */}
+            <div
+              className="inline-flex items-center gap-2 bg-blue-500/20 border
+                      border-blue-400/30 text-blue-300 text-xs font-semibold
+                      px-3 py-1.5 rounded-full mb-6"
+            >
+              <span className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse" />
+              Free PDF Tools — No Sign-up Required
+            </div>
+
+            {/* Headline */}
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight mb-4">
+              Edit PDFs the{" "}
+              <span className="relative inline-block">
+                <span
+                  className="relative z-10 text-transparent bg-clip-text
+                           bg-gradient-to-r from-blue-400 to-cyan-300"
+                >
+                  smart way.
+                </span>
+                <span
+                  className="absolute -bottom-1 left-0 right-0 h-0.5
+                           bg-gradient-to-r from-blue-400 to-cyan-300
+                           rounded-full opacity-60"
+                />
+              </span>
+            </h1>
+
+            <p
+              className="text-slate-300 text-sm sm:text-base leading-relaxed
+                    mb-8 max-w-lg"
+            >
+              Merge, split, compress, convert and rotate PDFs instantly — all
+              for free. No watermarks, no limits, no nonsense.
+            </p>
+
+            {/* CTA buttons */}
+            <div className="flex flex-wrap gap-3 mb-10">
+              <Link
+                href="/merge-pdf"
+                className="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-400
+                     text-white font-bold text-sm px-5 py-3 rounded-xl
+                     transition-all shadow-lg shadow-blue-500/30
+                     hover:shadow-blue-400/40 hover:-translate-y-0.5"
+              >
+                <Combine size={16} /> Merge PDF
+              </Link>
+              <Link
+                href="/compress-pdf"
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20
+                     text-white font-semibold text-sm px-5 py-3 rounded-xl
+                     transition-all border border-white/15 hover:border-white/30"
+              >
+                <Archive size={16} /> Compress PDF
+              </Link>
+              <Link
+                href="/pdf-to-word"
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20
+                     text-white font-semibold text-sm px-5 py-3 rounded-xl
+                     transition-all border border-white/15 hover:border-white/30"
+              >
+                <FileText size={16} /> PDF to Word
+              </Link>
+            </div>
+
+            {/* Stats row */}
+            <div className="flex flex-wrap gap-6">
+              {[
+                { value: "8+", label: "Free Tools" },
+                { value: "100%", label: "Private" },
+                { value: "0", label: "Sign-ups" },
+                { value: "∞", label: "No Limits" },
+              ].map((stat, i) => (
+                <div key={stat.label} className="flex items-center gap-3">
+                  {i !== 0 && <div className="w-px h-8 bg-white/10" />}
+                  <div>
+                    <p className="text-xl font-black text-white leading-none">
+                      {stat.value}
+                    </p>
+                    <p className="text-[11px] text-slate-400 font-medium mt-0.5">
+                      {stat.label}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── Right: Floating PDF illustration ── */}
+          <div
+            className="hidden lg:flex shrink-0 w-72 h-64 relative items-center
+                    justify-center"
+          >
+            {/* Background glow */}
+            <div className="absolute inset-0 bg-blue-500/10 rounded-2xl blur-xl" />
+
+            {/* Stacked PDF cards */}
+            <div className="relative w-full h-full">
+              {/* Card 3 — back */}
+              <div
+                className="absolute top-8 right-4 w-36 h-48 bg-gradient-to-br
+                        from-indigo-500/30 to-purple-500/20 border border-white/10
+                        rounded-xl backdrop-blur-sm rotate-6 shadow-xl"
+              >
+                <div className="p-4 space-y-2 mt-6">
+                  <div className="h-1.5 bg-white/20 rounded-full w-3/4" />
+                  <div className="h-1.5 bg-white/20 rounded-full w-full" />
+                  <div className="h-1.5 bg-white/20 rounded-full w-2/3" />
+                  <div className="h-1.5 bg-white/20 rounded-full w-full" />
+                  <div className="h-1.5 bg-white/20 rounded-full w-1/2" />
+                </div>
+              </div>
+
+              {/* Card 2 — middle */}
+              <div
+                className="absolute top-4 left-8 w-36 h-48 bg-gradient-to-br
+                        from-blue-500/30 to-cyan-500/20 border border-white/10
+                        rounded-xl backdrop-blur-sm -rotate-3 shadow-xl"
+              >
+                <div className="p-4 space-y-2 mt-6">
+                  <div className="h-1.5 bg-white/20 rounded-full w-full" />
+                  <div className="h-1.5 bg-white/20 rounded-full w-3/4" />
+                  <div className="h-1.5 bg-white/20 rounded-full w-full" />
+                  <div className="h-1.5 bg-white/20 rounded-full w-1/2" />
+                  <div className="h-1.5 bg-white/20 rounded-full w-2/3" />
+                </div>
+              </div>
+
+              {/* Card 1 — front (main) */}
+              <div
+                className="absolute top-10 left-14 w-40 h-52 bg-gradient-to-br
+                        from-white/15 to-white/5 border border-white/20
+                        rounded-xl backdrop-blur-md shadow-2xl"
+              >
+                {/* PDF header bar */}
+                <div
+                  className="bg-blue-500/40 border-b border-white/10 px-4 py-2.5
+                          rounded-t-xl flex items-center gap-2"
+                >
+                  <div
+                    className="w-5 h-5 bg-blue-400/60 rounded flex items-center
+                            justify-center"
+                  >
+                    <span className="text-[8px] font-black text-white">
+                      PDF
+                    </span>
+                  </div>
+                  <div className="h-1.5 bg-white/30 rounded-full flex-1" />
+                </div>
+                {/* Content lines */}
+                <div className="p-4 space-y-2.5">
+                  <div className="h-2 bg-white/30 rounded-full w-3/4" />
+                  <div className="h-1.5 bg-white/15 rounded-full w-full" />
+                  <div className="h-1.5 bg-white/15 rounded-full w-5/6" />
+                  <div className="h-1.5 bg-white/15 rounded-full w-full" />
+                  <div className="h-2 bg-blue-400/40 rounded-full w-2/3 mt-3" />
+                  <div className="h-1.5 bg-white/15 rounded-full w-full" />
+                  <div className="h-1.5 bg-white/15 rounded-full w-4/5" />
+                </div>
+                {/* Checkmark badge */}
+                <div
+                  className="absolute -top-2 -right-2 w-7 h-7 bg-green-400
+                          rounded-full flex items-center justify-center
+                          shadow-lg shadow-green-400/30 border-2 border-slate-900"
+                >
+                  <span className="text-[10px] font-black text-white">✓</span>
+                </div>
+              </div>
+
+              {/* Floating action badges */}
+              <div
+                className="absolute bottom-2 left-2 bg-yellow-400/90 text-yellow-900
+                        text-[10px] font-black px-2.5 py-1 rounded-full shadow-lg
+                        border border-yellow-300/50"
+              >
+                ⚡ Instant
+              </div>
+              <div
+                className="absolute top-0 right-0 bg-green-400/90 text-green-900
+                        text-[10px] font-black px-2.5 py-1 rounded-full shadow-lg
+                        border border-green-300/50"
+              >
+                🔒 Private
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* ── Tools Grid ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+      <div className="mb-4 sm:mb-6">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-1">
+          All PDF Tools
+        </h2>
+        <p className="text-gray-500 text-sm">
+          8 free tools — no sign-up, no watermarks, no limits.
+        </p>
+      </div>
+
+      <div
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4
+                      gap-4 sm:gap-5 mb-14 sm:mb-16"
+      >
         {tools.map((tool) => {
           const Icon = tool.icon;
           return (
             <Link key={tool.path} href={tool.path} className="group block">
               <div
                 className={`relative bg-white border-2 ${tool.border} rounded-2xl
-                              overflow-hidden transition-all duration-200
-                              hover:shadow-lg hover:-translate-y-0.5 active:scale-95
-                              touch-manipulation h-full`}
+                               overflow-hidden transition-all duration-200
+                               hover:shadow-lg hover:-translate-y-0.5 active:scale-95
+                               touch-manipulation h-full`}
               >
-                {/* Badge */}
                 {tool.badge && (
                   <div
                     className={`absolute top-3 right-3 z-10 ${tool.badgeColor}
@@ -993,15 +1218,12 @@ export default function Home() {
                     {tool.badge}
                   </div>
                 )}
-
-                {/* SVG illustration area */}
                 <div
-                  className={`${tool.bg} w-full h-28 sm:h-32 p-4 flex items-center justify-center`}
+                  className={`${tool.bg} w-full h-28 sm:h-32 p-4
+                                 flex items-center justify-center`}
                 >
                   <div className="w-full h-full max-w-[160px]">{tool.svg}</div>
                 </div>
-
-                {/* Card content */}
                 <div className="p-4">
                   <div className="flex items-center gap-2 mb-1.5">
                     <div
@@ -1009,16 +1231,14 @@ export default function Home() {
                     >
                       <Icon size={15} />
                     </div>
-                    <h2 className="font-semibold text-gray-800 text-sm sm:text-base">
+                    <h3 className="font-semibold text-gray-800 text-sm sm:text-base">
                       {tool.name}
-                    </h2>
+                    </h3>
                   </div>
                   <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
                     {tool.desc}
                   </p>
                 </div>
-
-                {/* Bottom action strip */}
                 <div
                   className={`px-4 py-2.5 border-t ${tool.border} ${tool.bg}
                                  flex items-center justify-between`}
@@ -1034,22 +1254,22 @@ export default function Home() {
       </div>
 
       {/* ── Why ModifyPDF ── */}
-      <div className="mt-14 sm:mt-16 mb-4">
+      <div className="mb-5">
         <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-1">
           Why ModifyPDF?
         </h2>
-        <p className="text-gray-500 text-sm sm:text-base">
+        <p className="text-gray-500 text-sm">
           Built for speed, privacy, and simplicity.
         </p>
       </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 sm:mb-14">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-14 sm:mb-16">
         {whyUs.map((item) => {
           const Icon = item.icon;
           return (
             <div
               key={item.title}
-              className="bg-white border rounded-2xl p-5 flex gap-4 items-start"
+              className="bg-white border rounded-2xl p-5 flex gap-4 items-start
+                         hover:shadow-sm transition-shadow"
             >
               <div
                 className={`${item.bg} ${item.color} p-3 rounded-xl shrink-0`}
@@ -1069,6 +1289,64 @@ export default function Home() {
         })}
       </div>
 
+      {/* ── Blog Preview ── */}
+      <div className="mb-5 flex items-center justify-between">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-1">
+            Latest from the Blog
+          </h2>
+          <p className="text-gray-500 text-sm">
+            PDF tips, guides and tutorials.
+          </p>
+        </div>
+        <Link
+          href="/blog"
+          className="hidden sm:flex items-center gap-1.5 text-sm text-blue-600
+                     font-medium hover:gap-2.5 transition-all"
+        >
+          View all <ArrowRight size={15} />
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        {posts.map((post) => (
+          <Link
+            key={post.slug}
+            href={`/blog/${post.slug}`}
+            className="bg-white border border-gray-200 rounded-xl p-5
+                       hover:shadow-sm hover:border-blue-200 transition-all group"
+          >
+            <div
+              className="inline-flex items-center gap-1 bg-blue-50 text-blue-600
+                            text-xs font-medium px-2.5 py-1 rounded-full mb-3"
+            >
+              <BookOpen size={10} /> {post.tag || "Guide"}
+            </div>
+            <h3
+              className="font-semibold text-gray-800 text-sm leading-snug mb-2
+                           group-hover:text-blue-600 transition-colors line-clamp-2"
+            >
+              {post.title}
+            </h3>
+            <p className="text-xs text-gray-500 leading-relaxed mb-3 line-clamp-2">
+              {post.excerpt}
+            </p>
+            <div className="flex items-center gap-1.5 text-xs text-gray-400">
+              <Clock size={11} /> {post.readingTime}
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      <Link
+        href="/blog"
+        className="sm:hidden flex items-center justify-center gap-2 w-full
+                   bg-white border border-gray-200 rounded-xl py-3 text-sm
+                   text-blue-600 font-medium mb-14"
+      >
+        View all articles <ArrowRight size={15} />
+      </Link>
+
       {/* ── About Section ── */}
       <div className="bg-white border rounded-2xl p-6 sm:p-8 mb-10 sm:mb-14">
         <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-3">
@@ -1077,17 +1355,14 @@ export default function Home() {
         <p className="text-sm sm:text-base text-gray-500 leading-relaxed mb-4">
           ModifyPDF is a free, browser-based PDF toolkit built for everyone —
           students, professionals, and everyday users. Whether you need to merge
-          a report, compress an attachment, or extract a few pages from a
-          contract, ModifyPDF gets it done in seconds without any sign-up or
-          software installation.
+          a report, compress an attachment, or extract pages from a contract,
+          ModifyPDF gets it done in seconds without any sign-up or software.
         </p>
         <p className="text-sm sm:text-base text-gray-500 leading-relaxed mb-6">
           All processing happens on secure servers and your files are deleted
-          immediately after conversion. We believe powerful PDF tools should be
-          free, fast, and private — for everyone.
+          immediately after conversion. Powerful PDF tools should be free, fast,
+          and private — for everyone.
         </p>
-
-        {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-gray-100">
           {[
             { value: "8+", label: "PDF Tools" },

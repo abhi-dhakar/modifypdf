@@ -1,14 +1,86 @@
-// src/app/layout.js
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
+import Script from "next/script";
+
+export const metadata = {
+  title: {
+    default: "ModifyPDF — Free PDF Tools Online",
+    template: "%s — ModifyPDF",
+  },
+  description:
+    "Free online PDF tools. Merge, split, compress, convert, rotate PDF files instantly. No sign-up, no watermark, no limits.",
+  keywords: [
+    "pdf tools",
+    "merge pdf",
+    "split pdf",
+    "compress pdf",
+    "pdf to word",
+    "word to pdf",
+    "jpg to pdf",
+    "pdf to jpg",
+    "rotate pdf",
+    "free pdf tools online",
+    "pdf converter",
+  ],
+  metadataBase: new URL("https://modifypdf.in"),
+  alternates: { canonical: "https://modifypdf.in" },
+  openGraph: {
+    title: "ModifyPDF — Free PDF Tools Online",
+    description:
+      "Merge, split, compress, convert PDF files for free. No sign-up required.",
+    url: "https://modifypdf.in",
+    siteName: "ModifyPDF",
+    type: "website",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ModifyPDF — Free PDF Tools Online",
+    description: "Merge, split, compress, convert PDF files for free.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
+  icons: {
+    icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+    other: [
+      {
+        url: "/android-chrome-192x192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        url: "/android-chrome-512x512.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+    ],
+  },
+  manifest: "/site.webmanifest",
+};
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
+      </head>
       <body className="bg-gray-100">
         <Sidebar />
-        {/* pt-16 on mobile for top bar, lg:pt-0 back to normal */}
-        <main className="lg:ml-64 p-6 sm:p-8 lg:p-10 min-h-screen pt-16 lg:pt-10">
+        <main className="lg:ml-64 p-6 sm:p-8 lg:p-10 min-h-screen pt-20 lg:pt-10">
           {children}
         </main>
       </body>

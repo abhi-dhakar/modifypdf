@@ -13,6 +13,7 @@ import {
   RotateCw,
   Menu,
   X,
+  BookOpen,
 } from "lucide-react";
 
 export default function Sidebar() {
@@ -39,6 +40,7 @@ export default function Sidebar() {
     { name: "JPG to PDF", path: "/jpg-to-pdf", icon: FileImage },
     { name: "PDF to JPG", path: "/pdf-to-jpg", icon: FileImage },
     { name: "Rotate PDF", path: "/rotate-pdf", icon: RotateCw },
+    { name: "Blog", path: "/blog", icon: BookOpen },
   ];
 
   const SidebarContent = ({ onClose }) => (
@@ -110,8 +112,32 @@ export default function Sidebar() {
         </nav>
 
         {/* Footer */}
-        <div className="mt-6 pt-5 border-t border-white/10">
-          <p className="text-xs text-gray-500">© 2026 ModifyPDF</p>
+        <div className="mt-6 pt-5 border-t border-white/10 flex flex-col gap-2">
+          <Link
+            href="/about"
+            className={`text-xs transition-colors ${pathname === "/about" ? "text-blue-400" : "text-gray-500 hover:text-gray-300"}`}
+          >
+            About
+          </Link>
+          <Link
+            href="/contact"
+            className={`text-xs transition-colors ${pathname === "/contact" ? "text-blue-400" : "text-gray-500 hover:text-gray-300"}`}
+          >
+            Contact
+          </Link>
+          <Link
+            href="/privacy-policy"
+            className={`text-xs transition-colors ${pathname === "/privacy-policy" ? "text-blue-400" : "text-gray-500 hover:text-gray-300"}`}
+          >
+            Privacy Policy
+          </Link>
+          <Link
+            href="/terms"
+            className={`text-xs transition-colors ${pathname === "/terms" ? "text-blue-400" : "text-gray-500 hover:text-gray-300"}`}
+          >
+            Terms of Service
+          </Link>
+          <p className="text-xs text-gray-600 mt-1">© 2026 ModifyPDF</p>
         </div>
       </div>
     </div>
