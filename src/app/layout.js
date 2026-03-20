@@ -9,6 +9,12 @@ export const metadata = {
   },
   description:
     "Free online PDF tools. Merge, split, compress, convert, rotate PDF files instantly. No sign-up, no watermark, no limits.",
+
+  // 👇 ADD THIS
+  verification: {
+    google: "PuGw_CntDTpfFe--4px7MrW36rnZxp7cVjwKhn4e9sk",
+  },
+
   keywords: [
     "pdf tools",
     "merge pdf",
@@ -24,6 +30,7 @@ export const metadata = {
   ],
   metadataBase: new URL("https://modifypdf.in"),
   alternates: { canonical: "https://modifypdf.in" },
+
   openGraph: {
     title: "ModifyPDF — Free PDF Tools Online",
     description:
@@ -33,16 +40,19 @@ export const metadata = {
     type: "website",
     locale: "en_IN",
   },
+
   twitter: {
     card: "summary_large_image",
     title: "ModifyPDF — Free PDF Tools Online",
     description: "Merge, split, compress, convert PDF files for free.",
   },
+
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true },
   },
+
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
@@ -64,6 +74,7 @@ export const metadata = {
       },
     ],
   },
+
   manifest: "/site.webmanifest",
 };
 
