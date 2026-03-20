@@ -82,6 +82,21 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        {/* Google Analytics */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-KTR2RKPNGH"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-KTR2RKPNGH');
+          `}
+        </Script>
+
+        {/* Google AdSense */}
         <Script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
@@ -89,6 +104,7 @@ export default function RootLayout({ children }) {
           strategy="afterInteractive"
         />
       </head>
+
       <body className="bg-gray-100">
         <Sidebar />
         <main className="lg:ml-64 p-6 sm:p-8 lg:p-10 min-h-screen pt-20 lg:pt-10">
