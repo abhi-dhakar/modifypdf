@@ -97,12 +97,11 @@ export default function RootLayout({ children }) {
         </Script>
 
         {/* Google AdSense */}
-        <Script
+        <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9024291771786234"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
+          crossorigin="anonymous"
+        ></script>
       </head>
 
       <body className="bg-gray-100">
