@@ -2,6 +2,13 @@ import "./globals.css";
 import Sidebar from "@/components/Sidebar";
 import Script from "next/script";
 
+export const viewport = {
+  themeColor: "#64748b",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+};
+
 export const metadata = {
   title: {
     default: "ModifyPDF — Free PDF Tools Online",
@@ -106,7 +113,7 @@ export default function RootLayout({ children }) {
 
       <body className="bg-gray-100">
         <Sidebar />
-        <main className="lg:ml-64 p-6 sm:p-8 lg:p-10 min-h-screen pt-20 lg:pt-10">
+        <main className="md:ml-[260px] p-4 sm:p-6 md:p-8 lg:p-10 min-h-screen pt-[80px] md:pt-8 lg:pt-10">
           {children}
         </main>
       </body>
