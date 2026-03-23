@@ -20,34 +20,10 @@ import { getAllPosts } from "@/lib/mdx";
 export const metadata = {
   title: "ModifyPDF — Free Online PDF Tools | Merge, Split, Compress & Convert",
   description:
-    "Merge, split, compress, convert and rotate PDFs online for free. No sign-up, no watermarks, no limits. Fast, private, browser-based PDF toolkit.",
-  keywords: [
-    "PDF tools",
-    "merge PDF",
-    "split PDF",
-    "compress PDF",
-    "PDF to Word",
-    "Word to PDF",
-    "JPG to PDF",
-    "PDF to JPG",
-    "rotate PDF",
-    "free PDF editor",
-    "online PDF tools",
-  ],
-  openGraph: {
-    title: "ModifyPDF — Free Online PDF Tools",
-    description:
-      "Merge, split, compress, convert and rotate PDFs instantly. 100% free, no sign-up required.",
-    type: "website",
-    url: "https://modifypdf.com",
+    "Merge, split, compress, convert and rotate PDFs online for free. No sign-up, no watermark, fast and secure.",
+  alternates: {
+    canonical: "/",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "ModifyPDF — Free Online PDF Tools",
-    description:
-      "Merge, split, compress, convert and rotate PDFs instantly. 100% free.",
-  },
-  alternates: { canonical: "https://modifypdf.com" },
 };
 
 const tools = [

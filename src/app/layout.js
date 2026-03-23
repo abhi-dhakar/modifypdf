@@ -17,7 +17,6 @@ export const metadata = {
   description:
     "Free online PDF tools. Merge, split, compress, convert, rotate PDF files instantly. No sign-up, no watermark, no limits.",
 
-  // 👇 ADD THIS
   verification: {
     google: "PuGw_CntDTpfFe--4px7MrW36rnZxp7cVjwKhn4e9sk",
   },
@@ -35,8 +34,8 @@ export const metadata = {
     "free pdf tools online",
     "pdf converter",
   ],
+
   metadataBase: new URL("https://modifypdf.in"),
-  alternates: { canonical: "https://modifypdf.in" },
 
   openGraph: {
     title: "ModifyPDF — Free PDF Tools Online",

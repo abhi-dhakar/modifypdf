@@ -22,6 +22,15 @@ import {
   Maximize2,
 } from "lucide-react";
 
+export const metadata = {
+  title: "JPG to PDF Converter Online Free - ModifyPDF",
+  description:
+    "Convert JPG images to PDF in seconds. No signup, no watermark, 100% free.",
+  alternates: {
+    canonical: "/jpg-to-pdf",
+  },
+};
+
 export default function JpgToPDF() {
   const [files, setFiles] = useState([]);
   const [rotations, setRotations] = useState({});

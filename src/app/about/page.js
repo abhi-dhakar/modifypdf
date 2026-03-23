@@ -15,10 +15,14 @@ import {
 import Link from "next/link";
 
 export const metadata = {
-  title: "About — ModifyPDF",
+  title: "About ModifyPDF - Free PDF Tools",
   description:
-    "Learn about ModifyPDF — free, fast, and private PDF tools built for everyone.",
+    "Learn about ModifyPDF and our mission to provide free and secure PDF tools.",
+  alternates: {
+    canonical: "/about",
+  },
 };
+
 
 export default function About() {
   const tools = [

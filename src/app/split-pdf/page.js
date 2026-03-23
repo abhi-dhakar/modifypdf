@@ -25,6 +25,15 @@ import {
   Archive,
 } from "lucide-react";
 
+export const metadata = {
+  title: "Split PDF Online Free - ModifyPDF",
+  description:
+    "Split PDF pages easily. Extract pages or divide PDF into multiple files.",
+  alternates: {
+    canonical: "/split-pdf",
+  },
+};
+
 export default function SplitPDF() {
   const [file, setFile] = useState(null);
   const [selectedPages, setSelectedPages] = useState([]);

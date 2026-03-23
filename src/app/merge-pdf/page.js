@@ -22,6 +22,15 @@ import {
   Receipt,
 } from "lucide-react";
 
+export const metadata = {
+  title: "Merge PDF Files Online Free - ModifyPDF",
+  description:
+    "Combine multiple PDF files into one document quickly and securely.",
+  alternates: {
+    canonical: "/merge-pdf",
+  },
+};
+
 export default function MergePDF() {
   const [files, setFiles] = useState([]);
   const [openFaq, setOpenFaq] = useState(null);

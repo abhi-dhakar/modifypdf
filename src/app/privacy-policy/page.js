@@ -17,9 +17,11 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Privacy Policy — ModifyPDF",
-  description:
-    "Privacy Policy for ModifyPDF. Learn how we handle your files and data securely.",
+  title: "Privacy Policy - ModifyPDF",
+  description: "Read how ModifyPDF handles your data and ensures your privacy.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicy() {

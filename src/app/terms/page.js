@@ -13,9 +13,11 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Terms of Service — ModifyPDF",
-  description:
-    "Terms of Service for ModifyPDF. Understand your rights and responsibilities when using our PDF tools.",
+  title: "Terms and Conditions - ModifyPDF",
+  description: "Terms and conditions for using ModifyPDF services.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 export default function TermsOfService() {

@@ -25,6 +25,15 @@ import {
   Monitor,
 } from "lucide-react";
 
+export const metadata = {
+  title: "PDF to JPG Converter Online Free - ModifyPDF",
+  description:
+    "Convert PDF to JPG images instantly. Free, fast, secure, and no watermark.",
+  alternates: {
+    canonical: "/pdf-to-jpg",
+  },
+};
+
 export default function PdfToJPG() {
   const [file, setFile] = useState(null);
   const [selectedPages, setSelectedPages] = useState([]);

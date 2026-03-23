@@ -10,6 +10,13 @@ import {
   CheckCircle,
 } from "lucide-react";
 
+export const metadata = {
+  title: "Contact Us - ModifyPDF",
+  description: "Get in touch with ModifyPDF for support, feedback, or queries.",
+  alternates: {
+    canonical: "/contact",
+  },
+};
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
