@@ -8,12 +8,12 @@ export const metadata = {
     "flip pdf",
     "rotate pdf online free",
   ],
-  alternates: { canonical: "https://modifypdf.in/rotate-pdf" },
+  alternates: { canonical: "/rotate-pdf" },
   openGraph: {
     title: "Rotate PDF Online Free — ModifyPDF",
     description:
       "Rotate PDF pages 90° or 180° instantly. Free, no sign-up required.",
-    url: "https://modifypdf.in/rotate-pdf",
+    url: "/rotate-pdf",
   },
 };
 export default function Layout({ children }) {

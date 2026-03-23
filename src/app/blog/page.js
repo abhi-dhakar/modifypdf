@@ -2,14 +2,6 @@ import Link from "next/link";
 import { getAllPosts } from "@/lib/mdx";
 import { BookOpen, Clock, ArrowRight, Tag } from "lucide-react";
 
-export const metadata = {
-  title: "ModifyPDF Blog - PDF Tips & Guides",
-  description: "Learn PDF tips, tricks, and guides to improve productivity.",
-  alternates: {
-    canonical: "/blog",
-  },
-};
-
 export default function BlogPage() {
   const posts = getAllPosts();
   const featured = posts[0];

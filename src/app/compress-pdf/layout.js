@@ -8,12 +8,12 @@ export const metadata = {
     "pdf compressor",
     "compress pdf online free",
   ],
-  alternates: { canonical: "https://modifypdf.in/compress-pdf" },
+  alternates: { canonical: "/compress-pdf" },
   openGraph: {
     title: "Compress PDF Online Free — ModifyPDF",
     description:
       "Reduce PDF file size without losing quality. Free, no sign-up.",
-    url: "https://modifypdf.in/compress-pdf",
+    url: "/compress-pdf",
   },
 };
 export default function Layout({ children }) {

@@ -26,14 +26,6 @@ import {
   Layout,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Rotate PDF Pages Online Free - ModifyPDF",
-  description:
-    "Rotate PDF pages easily. Fix orientation in seconds with no watermark.",
-  alternates: {
-    canonical: "/rotate-pdf",
-  },
-};
 
 export default function RotatePDF() {
   const [file, setFile] = useState(null);

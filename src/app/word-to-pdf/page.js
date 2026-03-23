@@ -2,13 +2,7 @@
 "use client";
 
 import ToolLayout from "@/components/ToolLayout";
-export const metadata = {
-  title: "Word to PDF Converter Online Free - ModifyPDF",
-  description: "Convert Word documents to PDF instantly. No signup required.",
-  alternates: {
-    canonical: "/word-to-pdf",
-  },
-};
+
 export default function WordToPDF() {
   return (
     <ToolLayout

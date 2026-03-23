@@ -8,12 +8,12 @@ export const metadata = {
     "pdf to png",
     "convert pdf to jpg free online",
   ],
-  alternates: { canonical: "https://modifypdf.in/pdf-to-jpg" },
+  alternates: { canonical: "/pdf-to-jpg" },
   openGraph: {
     title: "PDF to JPG Converter Online Free — ModifyPDF",
     description:
       "Convert PDF pages to JPG or PNG images. Control quality and resolution. Free.",
-    url: "https://modifypdf.in/pdf-to-jpg",
+    url: "/pdf-to-jpg",
   },
 };
 export default function Layout({ children }) {

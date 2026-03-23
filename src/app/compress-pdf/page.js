@@ -7,15 +7,6 @@ import { useDropzone } from "react-dropzone";
 import ToolLayout from "@/components/ToolLayout";
 import { setStoredFiles, setCompressSettings } from "@/lib/fileStore";
 
-export const metadata = {
-  title: "Compress PDF Online Free - Reduce PDF Size - ModifyPDF",
-  description:
-    "Reduce PDF file size without losing quality. Fast and secure compression tool.",
-  alternates: {
-    canonical: "/compress-pdf",
-  },
-};
-
 export default function CompressPDF() {
   const [file, setFile] = useState(null);
   const [mode, setMode] = useState("preset");

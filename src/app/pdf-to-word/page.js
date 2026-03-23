@@ -7,13 +7,6 @@ import { useDropzone } from "react-dropzone";
 import ToolLayout from "@/components/ToolLayout";
 import { setStoredFiles, setPdfToWordSettings } from "@/lib/fileStore";
 
-export const metadata = {
-  title: "PDF to Word Converter Online Free - ModifyPDF",
-  description: "Convert PDF to editable Word document quickly and accurately.",
-  alternates: {
-    canonical: "/pdf-to-word",
-  },
-};
 
 export default function PdfToWord() {
   const [file, setFile] = useState(null);
