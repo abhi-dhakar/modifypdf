@@ -97,21 +97,26 @@ export default function Sidebar() {
                    bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950
                    border-r border-white/[0.08]"
       >
-        <Link href="/" className="group flex items-center gap-2.5">
-          <Image
-            src="/logo.png"
-            alt="Logo"
-            width={32}
-            height={32}
-            className="w-8 h-8 object-contain"
-          />
-          <div>
-            <h1 className="text-xl font-bold bg-gradient-to-r from-blue-400 to-indigo-400 text-transparent bg-clip-text group-hover:opacity-80 transition-opacity">
-              ModifyPDF
-            </h1>
-            <p className="text-[11px] text-gray-500 mt-0.5">Free PDF Tools</p>
-          </div>
-        </Link>
+        {/* Decreased pt-8 to pt-5, and pb-6 to pb-4 to tighten the space */}
+        <div className="shrink-0 flex items-center justify-center pt-5 pb-4 border-b border-white/[0.06] mb-3 mx-4">
+          <Link href="/" className="group flex items-center gap-3">
+            <Image
+              src="/logo.png"
+              alt="Logo"
+              width={32}
+              height={32}
+              className="w-8 h-8 object-contain drop-shadow-md"
+            />
+            <div className="flex flex-col justify-center">
+              <h1 className="text-xl leading-none font-bold bg-gradient-to-r from-blue-400 to-indigo-400 text-transparent bg-clip-text group-hover:opacity-80 transition-opacity tracking-tight">
+                ModifyPDF
+              </h1>
+              <p className="text-[10px] text-gray-500 mt-1 font-medium uppercase tracking-wide">
+                Free PDF Tools
+              </p>
+            </div>
+          </Link>
+        </div>
 
         <nav
           className="flex-1 overflow-y-auto px-3 pb-3"
