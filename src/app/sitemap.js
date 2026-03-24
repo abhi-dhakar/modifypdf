@@ -1,5 +1,5 @@
 export default function sitemap() {
-  const baseUrl = "https://modifypdf.in";
+  const baseUrl = "https://www.modifypdf.in";
 
   return [
     {

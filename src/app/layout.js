@@ -35,13 +35,13 @@ export const metadata = {
     "pdf converter",
   ],
 
-  metadataBase: new URL("https://modifypdf.in"),
+  metadataBase: new URL("https://www.modifypdf.in"),
 
   openGraph: {
     title: "ModifyPDF — Free PDF Tools Online",
     description:
       "Merge, split, compress, convert PDF files for free. No sign-up required.",
-    url: "https://modifypdf.in",
+    url: "https://www.modifypdf.in",
     siteName: "ModifyPDF",
     type: "website",
     locale: "en_IN",

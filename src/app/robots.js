@@ -5,6 +5,6 @@ export default function robots() {
       allow: "/",
       disallow: ["/api/", "/*/processing"],
     },
-    sitemap: "https://modifypdf.in/sitemap.xml",
+    sitemap: "https://www.modifypdf.in/sitemap.xml",
   };
 }

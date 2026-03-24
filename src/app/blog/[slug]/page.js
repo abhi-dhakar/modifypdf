@@ -14,11 +14,11 @@ export async function generateMetadata({ params }) {
   return {
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `https://modifypdf.in/blog/${slug}` },
+    alternates: { canonical: `https://www.modifypdf.in/blog/${slug}` },
     openGraph: {
       title: `${post.title} — ModifyPDF`,
       description: post.excerpt,
-      url: `https://modifypdf.in/blog/${slug}`,
+      url: `https://www.modifypdf.in/blog/${slug}`,
       type: "article",
     },
   };
