@@ -15,13 +15,16 @@ import {
   Wand2,
   Settings2,
   LayoutGrid,
+  Shield,
+  Zap,
+  Smartphone,
 } from "lucide-react";
 import { PDFDocument, rgb, degrees, StandardFonts } from "pdf-lib";
 import dynamic from "next/dynamic";
 
 const WatermarkPdfViewer = dynamic(
   () => import("@/components/WatermarkPdfViewer"),
-  { ssr: false }
+  { ssr: false },
 );
 
 const hexToRgb = (hex) => {
@@ -106,7 +109,7 @@ export default function AddWatermarkPage() {
     setProgress(0);
   };
 
-  // 3. Generate PDF (Silent Background Process)
+  // 3. Generate PDF
   const generatePdf = async () => {
     if (!file) return null;
     try {
@@ -121,7 +124,7 @@ export default function AddWatermarkPage() {
         const { width, height } = page.getSize();
         const tw = font.widthOfTextAtSize(settings.text, sizeNum);
         const th = font.heightAtSize(sizeNum);
-        const m = 40; // margin
+        const m = 40;
 
         let x = pos.includes("left")
           ? m
@@ -203,7 +206,6 @@ export default function AddWatermarkPage() {
 
   return (
     <div className="max-w-6xl mx-auto pb-10">
-      {/* Dynamic CSS to force react-pdf pages to be responsive */}
       <style
         dangerouslySetInnerHTML={{
           __html: `
@@ -216,51 +218,192 @@ export default function AddWatermarkPage() {
         }}
       />
 
+      {/* ━━ STEP 1: Upload + Content ━━ */}
       {step === 1 && (
-        <div className="mb-8">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3 tracking-tight">
-            Add Watermark to PDF
-          </h1>
-          <p className="text-gray-500 text-sm sm:text-base max-w-2xl">
-            Stamp text onto your PDF documents permanently. Files are processed
-            securely in your browser and never leave your device.
-          </p>
-        </div>
-      )}
-
-      {/* ━━ STEP 1: Upload ━━ */}
-      {step === 1 && (
-        <div className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-12 shadow-sm">
-          <div className="relative border-2 border-dashed border-gray-300 rounded-2xl bg-gray-50/50 hover:bg-gray-50 transition-colors flex flex-col items-center justify-center py-24 px-4 text-center group">
-            <input
-              type="file"
-              accept=".pdf"
-              onChange={handleFileChange}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-            />
-
-            <div className="w-20 h-20 bg-white border border-gray-200 text-cyan-600 rounded-3xl flex items-center justify-center mb-5 shadow-sm group-hover:scale-105 transition-transform duration-300">
-              <UploadCloud size={36} strokeWidth={2} />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-2">
-              Upload PDF File
-            </h3>
-            <p className="text-sm text-gray-500 mb-6">
-              Drag and drop your file here, or click to browse
+        <>
+          <div className="mb-6">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2 tracking-tight">
+              Add Watermark to PDF
+            </h1>
+            <p className="text-gray-500 text-sm sm:text-base max-w-2xl">
+              Stamp text onto your PDF documents permanently. Files are
+              processed securely in your browser and never leave your device.
             </p>
-            <button className="bg-gray-900 text-white px-8 py-3 rounded-xl text-sm font-semibold shadow-md pointer-events-none">
-              Select PDF File
-            </button>
           </div>
-        </div>
+
+          {/* Upload Box */}
+          <div className="bg-white border border-gray-200 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-sm mb-10">
+            <div className="relative border-2 border-dashed border-gray-300 rounded-xl sm:rounded-2xl bg-gray-50/50 hover:bg-gray-50 transition-colors flex flex-col items-center justify-center py-14 sm:py-16 px-4 text-center group">
+              <input
+                type="file"
+                accept=".pdf"
+                onChange={handleFileChange}
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+              />
+
+              <div className="w-16 h-16 bg-white border border-gray-200 text-cyan-600 rounded-2xl flex items-center justify-center mb-4 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                <UploadCloud size={30} strokeWidth={2} />
+              </div>
+              <h3 className="text-lg font-bold text-gray-900 mb-1.5">
+                Upload PDF File
+              </h3>
+              <p className="text-sm text-gray-500 mb-5">
+                Drag and drop your file here, or click to browse
+              </p>
+              <button className="bg-gray-900 text-white px-7 py-2.5 rounded-xl text-sm font-semibold shadow-md pointer-events-none">
+                Select PDF File
+              </button>
+            </div>
+          </div>
+
+          {/* ━━ SEO Content Below Upload ━━ */}
+          <article className="max-w-4xl mx-auto">
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
+              How to Add a Watermark to a PDF
+            </h2>
+            <ol className="list-decimal pl-5 space-y-2 mb-8 text-sm sm:text-base text-gray-600 leading-relaxed">
+              <li>
+                <strong>Upload your PDF</strong> — Click the upload area or drag
+                and drop your file into the box above.
+              </li>
+              <li>
+                <strong>Customize your watermark</strong> — Type your text, pick
+                a font, choose a color, and set the position and opacity using
+                our live editor.
+              </li>
+              <li>
+                <strong>Preview in real-time</strong> — See exactly how your
+                watermark will look on every page before downloading.
+              </li>
+              <li>
+                <strong>Download instantly</strong> — Click Apply and get your
+                stamped PDF in seconds.
+              </li>
+            </ol>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+              {[
+                {
+                  icon: Shield,
+                  title: "100% Private",
+                  desc: "Your files never leave your device. Everything is processed in your browser — nothing is uploaded to any server.",
+                  color: "text-emerald-600",
+                  bg: "bg-emerald-50",
+                },
+                {
+                  icon: Zap,
+                  title: "Lightning Fast",
+                  desc: "No uploads, no waiting. Watermarking happens instantly using your browser's built-in power.",
+                  color: "text-amber-600",
+                  bg: "bg-amber-50",
+                },
+                {
+                  icon: Smartphone,
+                  title: "Works on Mobile",
+                  desc: "Fully optimized for phones and tablets. Watermark a contract from your iPhone or Android device.",
+                  color: "text-blue-600",
+                  bg: "bg-blue-50",
+                },
+              ].map((f) => (
+                <div
+                  key={f.title}
+                  className="bg-white border border-gray-200 rounded-xl p-5 hover:shadow-sm transition-shadow"
+                >
+                  <div
+                    className={`${f.bg} ${f.color} w-10 h-10 rounded-lg flex items-center justify-center mb-3`}
+                  >
+                    <f.icon size={20} strokeWidth={2} />
+                  </div>
+                  <h3 className="font-semibold text-gray-900 text-sm mb-1">
+                    {f.title}
+                  </h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">
+                    {f.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
+              Why Add a Watermark to Your PDF?
+            </h2>
+            <div className="space-y-4 mb-8">
+              {[
+                {
+                  title: "Protect Your Copyright",
+                  text: "Stamp your name or company logo across every page to prevent unauthorized copying and distribution of your documents.",
+                },
+                {
+                  title: "Label Document Status",
+                  text: "Clearly mark files as DRAFT, CONFIDENTIAL, FINAL, or SAMPLE so there is no confusion about the version or status of a document.",
+                },
+                {
+                  title: "Strengthen Your Brand",
+                  text: "Add your brand name to reports, proposals, and whitepapers. Every page carries your identity when it's shared with clients or partners.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="bg-white border border-gray-200 rounded-xl p-5"
+                >
+                  <h3 className="font-semibold text-gray-900 text-sm sm:text-base mb-1.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-gray-500 leading-relaxed">
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
+              Frequently Asked Questions
+            </h2>
+            <div className="space-y-3 mb-8">
+              {[
+                {
+                  q: "Is this watermark tool really free?",
+                  a: "Yes, completely free. No hidden costs, no sign-ups, no limits on the number of files you can process.",
+                },
+                {
+                  q: "Can I change the color of the watermark?",
+                  a: "Absolutely. You can pick any color using the color picker to match your brand or document style.",
+                },
+                {
+                  q: "Does adding a watermark affect PDF quality?",
+                  a: "No. Watermarking only draws text on top of the existing pages. The original content quality remains unchanged.",
+                },
+                {
+                  q: "Is my document secure?",
+                  a: "100%. Your PDF is processed entirely inside your browser. We never upload, store, or see your files.",
+                },
+                {
+                  q: "Can I use this on my phone?",
+                  a: "Yes. Our tool is fully responsive and works perfectly on iPhones, Android phones, tablets, and desktops.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.q}
+                  className="bg-white border border-gray-200 rounded-xl p-5"
+                >
+                  <h3 className="font-semibold text-gray-900 text-sm mb-1.5">
+                    {item.q}
+                  </h3>
+                  <p className="text-sm text-gray-500 leading-relaxed">
+                    {item.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </article>
+        </>
       )}
 
-      {/* ━━ STEP 2: Editor (Redesigned with Scrolling) ━━ */}
+      {/* ━━ STEP 2: Editor ━━ */}
       {step === 2 && (
         <div className="flex flex-col lg:flex-row gap-6 items-start">
-          {/* ── Left: PDF Scroll Viewer ── */}
+          {/* Left: PDF Scroll Viewer */}
           <div className="flex-1 w-full bg-gray-100 rounded-2xl border border-gray-200 overflow-hidden flex flex-col shadow-inner h-[500px] lg:h-[calc(100vh-100px)]">
-            {/* Editor Toolbar */}
             <div className="bg-white border-b border-gray-200 px-5 py-3.5 flex items-center justify-between shrink-0 shadow-sm z-10">
               <div className="flex items-center gap-3 overflow-hidden">
                 <div className="w-8 h-8 bg-cyan-50 text-cyan-600 rounded-lg flex items-center justify-center shrink-0">
@@ -283,9 +426,7 @@ export default function AddWatermarkPage() {
               </button>
             </div>
 
-            {/* Scrollable PDF Canvas Area */}
             <div className="relative flex-1 overflow-y-auto p-4 sm:p-8 custom-scrollbar bg-[#f3f4f6]">
-              {/* Floating Processing Badge */}
               {isUpdatingPreview && (
                 <div className="sticky top-4 mx-auto w-fit bg-gray-900/90 backdrop-blur-md text-white px-4 py-2 rounded-full shadow-xl flex items-center gap-2 text-xs font-medium z-20 animate-pulse">
                   <Loader2 size={14} className="animate-spin text-cyan-400" />
@@ -307,7 +448,7 @@ export default function AddWatermarkPage() {
             </div>
           </div>
 
-          {/* ── Right: Sticky Settings Sidebar ── */}
+          {/* Right: Sticky Settings Sidebar */}
           <div className="w-full lg:w-[360px] shrink-0 sticky top-6">
             <div className="bg-white border border-gray-200 rounded-2xl flex flex-col shadow-sm max-h-[calc(100vh-100px)]">
               <div className="px-6 py-4 border-b border-gray-100 flex items-center gap-2 shrink-0">
@@ -318,7 +459,6 @@ export default function AddWatermarkPage() {
               </div>
 
               <div className="p-6 overflow-y-auto custom-scrollbar flex-1 space-y-6">
-                {/* Text/Image Toggle */}
                 <div className="flex bg-gray-100/80 p-1 rounded-xl">
                   <button className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-semibold bg-white shadow-sm text-gray-900">
                     <Type size={16} /> Text
@@ -328,7 +468,6 @@ export default function AddWatermarkPage() {
                   </button>
                 </div>
 
-                {/* Input Fields */}
                 <div className="space-y-4">
                   <div>
                     <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">
@@ -364,7 +503,6 @@ export default function AddWatermarkPage() {
 
                 <hr className="border-gray-100" />
 
-                {/* Grid Layout */}
                 <div>
                   <label className="flex items-center gap-1.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-3">
                     <LayoutGrid size={14} /> Position
@@ -387,7 +525,6 @@ export default function AddWatermarkPage() {
 
                 <hr className="border-gray-100" />
 
-                {/* Precise Adjustments */}
                 <div className="space-y-6">
                   {[
                     {
@@ -461,7 +598,6 @@ export default function AddWatermarkPage() {
                 </div>
               </div>
 
-              {/* Action Button */}
               <div className="p-4 border-t border-gray-100 bg-gray-50 shrink-0 rounded-b-2xl">
                 <button
                   onClick={handleApply}
@@ -476,7 +612,7 @@ export default function AddWatermarkPage() {
         </div>
       )}
 
-      {/* ━━ STEP 3 & 4 (Unchanged, layout kept clean) ━━ */}
+      {/* ━━ STEP 3: Processing ━━ */}
       {step === 3 && (
         <div className="flex flex-col lg:flex-row gap-6 max-w-5xl mx-auto mt-8">
           <div className="flex-1 bg-white border border-gray-200 rounded-3xl p-10 sm:p-16 text-center shadow-sm">
@@ -514,6 +650,7 @@ export default function AddWatermarkPage() {
         </div>
       )}
 
+      {/* ━━ STEP 4: Success ━━ */}
       {step === 4 && (
         <div className="bg-white border border-gray-200 rounded-3xl p-10 sm:p-16 text-center shadow-sm max-w-3xl mx-auto mt-10">
           <div className="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
