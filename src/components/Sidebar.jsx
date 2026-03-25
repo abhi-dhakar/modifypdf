@@ -20,11 +20,13 @@ import {
   Shield,
   FileCheck,
   ArrowRight,
+  Stamp,
 } from "lucide-react";
 import Image from "next/image";
 
 const tools = [
   { name: "Merge PDF", path: "/merge-pdf", icon: Combine, color: "blue" },
+  { name: "Add Watermark", path: "/add-watermark", icon: Stamp, color: "cyan" },
   { name: "Split PDF", path: "/split-pdf", icon: Scissors, color: "violet" },
   {
     name: "Compress PDF",

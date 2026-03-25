@@ -14,6 +14,7 @@ import {
   BookOpen,
   Clock,
   ChevronRight,
+  Stamp,
 } from "lucide-react";
 import { getAllPosts } from "@/lib/mdx";
 
@@ -39,6 +40,19 @@ const tools = [
     activeBg: "active:bg-blue-50",
     hoverBorder: "hover:border-blue-300",
     badge: "Popular",
+  },
+  {
+    name: "Add Watermark",
+    path: "/add-watermark",
+    icon: Stamp,
+    desc: "Stamp text onto your PDF pages.",
+    longDesc:
+      "Add a custom text watermark to all pages of your PDF. Adjust opacity and rotation.",
+    color: "text-cyan-600",
+    bg: "bg-cyan-50",
+    activeBg: "active:bg-cyan-50",
+    hoverBorder: "hover:border-cyan-300",
+    badge: "New",
   },
   {
     name: "Split PDF",

@@ -1,10 +1,12 @@
+// src/app/sitemap.js
+
 export default function sitemap() {
   const baseUrl = "https://www.modifypdf.in";
 
   return [
     {
       url: baseUrl,
-      lastModified: new Date("2026-01-01"),
+      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1.0,
     },
@@ -19,9 +21,10 @@ export default function sitemap() {
       "jpg-to-pdf",
       "pdf-to-jpg",
       "rotate-pdf",
+      "add-watermark",
     ].map((slug) => ({
       url: `${baseUrl}/${slug}`,
-      lastModified: new Date("2026-01-01"),
+      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.9,
     })),
@@ -29,12 +32,12 @@ export default function sitemap() {
     // 📄 Static Pages
     ...["about", "contact", "privacy-policy", "terms"].map((slug) => ({
       url: `${baseUrl}/${slug}`,
-      lastModified: new Date("2025-12-01"),
+      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.5,
     })),
 
-    // ✍️ Blog
+    // ✍️ Blog Main Page
     {
       url: `${baseUrl}/blog`,
       lastModified: new Date(),
@@ -54,7 +57,7 @@ export default function sitemap() {
       "how-to-rotate-pdf-pages",
     ].map((slug) => ({
       url: `${baseUrl}/blog/${slug}`,
-      lastModified: new Date("2026-02-01"),
+      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.7,
     })),
