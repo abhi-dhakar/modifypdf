@@ -22,6 +22,8 @@ export default function sitemap() {
       "pdf-to-jpg",
       "rotate-pdf",
       "add-watermark",
+      "lock-pdf",
+      "unlock-pdf",
     ].map((slug) => ({
       url: `${baseUrl}/${slug}`,
       lastModified: new Date(),

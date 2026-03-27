@@ -15,6 +15,8 @@ import {
   Clock,
   ChevronRight,
   Stamp,
+  Lock,
+  Unlock,
 } from "lucide-react";
 import { getAllPosts } from "@/lib/mdx";
 
@@ -138,6 +140,31 @@ const tools = [
     bg: "bg-orange-50",
     activeBg: "active:bg-orange-50",
     hoverBorder: "hover:border-orange-300",
+  },
+  {
+    name: "Lock PDF",
+    path: "/lock-pdf",
+    icon: Lock,
+    desc: "Protect your PDF with a password.",
+    longDesc:
+      "Add a password to your PDF file to protect it. Prevent unauthorized access, copying, or editing.",
+    color: "text-red-600",
+    bg: "bg-red-50",
+    activeBg: "active:bg-red-50",
+    hoverBorder: "hover:border-red-300",
+  },
+
+  {
+    name: "Unlock PDF",
+    path: "/unlock-pdf",
+    icon: Unlock,
+    desc: "Remove password security from PDF.",
+    longDesc:
+      "Remove password protection from PDF files. Unlock and regain full access for viewing and editing.",
+    color: "text-emerald-600",
+    bg: "bg-emerald-50",
+    activeBg: "active:bg-emerald-50",
+    hoverBorder: "hover:border-emerald-300",
   },
 ];
 

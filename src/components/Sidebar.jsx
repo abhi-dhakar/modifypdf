@@ -22,6 +22,8 @@ import {
   Stamp,
   ChevronLeft,
   ChevronRight,
+  Lock,
+  Unlock,
 } from "lucide-react";
 import Image from "next/image";
 
@@ -35,6 +37,8 @@ const tools = [
   { name: "JPG to PDF", path: "/jpg-to-pdf", icon: FileImage },
   { name: "PDF to JPG", path: "/pdf-to-jpg", icon: FileImage },
   { name: "Rotate PDF", path: "/rotate-pdf", icon: RotateCw },
+  { name: "Lock PDF", path: "/lock-pdf", icon: Lock,},
+  { name: "Unlock PDF", path: "/unlock-pdf", icon: Unlock,},
 ];
 
 const footerLinks = [
