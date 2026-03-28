@@ -1,16 +1,7 @@
 // src/app/split-pdf/page.js
-"use client";
-
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { useDropzone } from "react-dropzone";
 import ToolLayout from "@/components/ToolLayout";
-import { setStoredFiles, setSplitSettings } from "@/lib/fileStore";
-import dynamic from "next/dynamic";
-
-const PageSelector = dynamic(() => import("@/components/PageSelector"), {
-  ssr: false,
-});
+import SplitPdfClient from "@/components/SplitPdfClient";
+import FaqAccordion from "@/components/FaqAccordion";
 import {
   ShieldCheck,
   Zap,
@@ -18,318 +9,142 @@ import {
   Scissors,
   FileStack,
   LayoutGrid,
-  ChevronDown,
   BookOpen,
   Briefcase,
   GraduationCap,
   Archive,
 } from "lucide-react";
 
+export const metadata = {
+  title: "Split PDF Online Free",
+  description:
+    "Split a PDF into multiple files instantly. Extract specific pages or divide by page ranges. Free, no sign-up required.",
+  keywords: [
+    "split pdf",
+    "divide pdf",
+    "extract pdf pages",
+    "split pdf online free",
+  ],
+  alternates: { canonical: "/split-pdf" },
+  openGraph: {
+    title: "Split PDF Online Free — ModifyPDF",
+    description:
+      "Split a PDF into multiple files or extract specific pages. Free, no sign-up.",
+    url: "/split-pdf",
+  },
+};
+
+const features = [
+  {
+    icon: Scissors,
+    title: "3 Split Modes",
+    desc: "Extract pages, split all into separate files, or define custom page ranges.",
+    color: "text-blue-600",
+    bg: "bg-blue-50",
+  },
+  {
+    icon: LayoutGrid,
+    title: "Visual Page Picker",
+    desc: "See thumbnails of every page and click to select exactly what you need.",
+    color: "text-purple-600",
+    bg: "bg-purple-50",
+  },
+  {
+    icon: FileStack,
+    title: "Range Splitting",
+    desc: "Define multiple page ranges — each range becomes its own separate PDF file.",
+    color: "text-indigo-600",
+    bg: "bg-indigo-50",
+  },
+  {
+    icon: ShieldCheck,
+    title: "100% Private",
+    desc: "Files are deleted immediately after processing. Never stored or shared.",
+    color: "text-green-600",
+    bg: "bg-green-50",
+  },
+  {
+    icon: Zap,
+    title: "Instant Processing",
+    desc: "Split large PDFs in seconds. Download results as a ZIP when splitting all.",
+    color: "text-yellow-600",
+    bg: "bg-yellow-50",
+  },
+  {
+    icon: Smartphone,
+    title: "Mobile Friendly",
+    desc: "Fully optimized for phones and tablets. No app or software required.",
+    color: "text-pink-600",
+    bg: "bg-pink-50",
+  },
+];
+
+const faqs = [
+  {
+    q: "What split modes are available?",
+    a: "Three modes: Extract Selected Pages (pick specific pages into one PDF), Split All Pages (every page becomes its own PDF in a ZIP), and Split By Ranges (define custom page ranges, each becomes a separate PDF).",
+  },
+  {
+    q: "Can I extract non-consecutive pages?",
+    a: "Yes! In Extract mode, click any pages in any order. You can select page 1, 5, and 12 for example — only those pages will be included in the output PDF.",
+  },
+  {
+    q: "How do page ranges work?",
+    a: "In Ranges mode, click a start page then an end page to define a range. Add as many ranges as you need. Each range is saved as a separate PDF file, all bundled in a ZIP download.",
+  },
+  {
+    q: "Will splitting affect the PDF quality?",
+    a: "No. Pages are extracted exactly as-is with no re-encoding or quality loss. Text, images, and formatting are fully preserved.",
+  },
+  {
+    q: "Is there a page limit?",
+    a: "No limit on number of pages. You can split PDFs up to 100MB in size.",
+  },
+  {
+    q: "Can I split a PDF on my phone?",
+    a: "Yes! ModifyPDF works perfectly on iOS and Android mobile browsers. No app download required.",
+  },
+];
+
+const useCases = [
+  {
+    icon: BookOpen,
+    label: "Chapters",
+    desc: "Split a book PDF into individual chapters",
+    color: "text-blue-600",
+    bg: "bg-blue-50",
+  },
+  {
+    icon: Briefcase,
+    label: "Contracts",
+    desc: "Extract specific clauses or annexures",
+    color: "text-purple-600",
+    bg: "bg-purple-50",
+  },
+  {
+    icon: GraduationCap,
+    label: "Assignments",
+    desc: "Extract pages for individual submissions",
+    color: "text-green-600",
+    bg: "bg-green-50",
+  },
+  {
+    icon: Archive,
+    label: "Archiving",
+    desc: "Separate a large PDF into smaller archives",
+    color: "text-yellow-600",
+    bg: "bg-yellow-50",
+  },
+];
 
 export default function SplitPDF() {
-  const [file, setFile] = useState(null);
-  const [selectedPages, setSelectedPages] = useState([]);
-  const [splitMode, setSplitMode] = useState("extract");
-  const [ranges, setRanges] = useState([]);
-  const [openFaq, setOpenFaq] = useState(null);
-  const router = useRouter();
-
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    onDrop: (acceptedFiles) => {
-      if (acceptedFiles.length > 0) {
-        setFile(acceptedFiles[0]);
-        setSelectedPages([]);
-        setRanges([]);
-      }
-    },
-    accept: { "application/pdf": [] },
-    multiple: false,
-  });
-
-  const handleSplit = () => {
-    if (!file) {
-      alert("Upload a PDF first");
-      return;
-    }
-    if (splitMode === "extract" && selectedPages.length === 0) {
-      alert("Select at least one page to extract");
-      return;
-    }
-    if (splitMode === "ranges" && ranges.length === 0) {
-      alert("Add at least one range");
-      return;
-    }
-    const rangeStrings = ranges.map((r) => `${r.start + 1}-${r.end + 1}`);
-    setStoredFiles([file]);
-    setSplitSettings({ mode: splitMode, selectedPages, ranges: rangeStrings });
-    router.push("/split-pdf/processing");
-  };
-
-  const handleModeChange = (newMode) => {
-    setSplitMode(newMode);
-    setSelectedPages([]);
-    setRanges([]);
-  };
-
-  const removeFile = () => {
-    setFile(null);
-    setSelectedPages([]);
-    setRanges([]);
-  };
-
-  const canSplit =
-    (splitMode === "extract" && selectedPages.length > 0) ||
-    splitMode === "split-all" ||
-    (splitMode === "ranges" && ranges.length > 0);
-
-  const features = [
-    {
-      icon: Scissors,
-      title: "3 Split Modes",
-      desc: "Extract pages, split all into separate files, or define custom page ranges.",
-      color: "text-blue-600",
-      bg: "bg-blue-50",
-    },
-    {
-      icon: LayoutGrid,
-      title: "Visual Page Picker",
-      desc: "See thumbnails of every page and click to select exactly what you need.",
-      color: "text-purple-600",
-      bg: "bg-purple-50",
-    },
-    {
-      icon: FileStack,
-      title: "Range Splitting",
-      desc: "Define multiple page ranges — each range becomes its own separate PDF file.",
-      color: "text-indigo-600",
-      bg: "bg-indigo-50",
-    },
-    {
-      icon: ShieldCheck,
-      title: "100% Private",
-      desc: "Files are deleted immediately after processing. Never stored or shared.",
-      color: "text-green-600",
-      bg: "bg-green-50",
-    },
-    {
-      icon: Zap,
-      title: "Instant Processing",
-      desc: "Split large PDFs in seconds. Download results as a ZIP when splitting all.",
-      color: "text-yellow-600",
-      bg: "bg-yellow-50",
-    },
-    {
-      icon: Smartphone,
-      title: "Mobile Friendly",
-      desc: "Fully optimized for phones and tablets. No app or software required.",
-      color: "text-pink-600",
-      bg: "bg-pink-50",
-    },
-  ];
-
-  const faqs = [
-    {
-      q: "What split modes are available?",
-      a: "Three modes: Extract Selected Pages (pick specific pages into one PDF), Split All Pages (every page becomes its own PDF in a ZIP), and Split By Ranges (define custom page ranges, each becomes a separate PDF).",
-    },
-    {
-      q: "Can I extract non-consecutive pages?",
-      a: "Yes! In Extract mode, click any pages in any order. You can select page 1, 5, and 12 for example — only those pages will be included in the output PDF.",
-    },
-    {
-      q: "How do page ranges work?",
-      a: "In Ranges mode, click a start page then an end page to define a range. Add as many ranges as you need. Each range is saved as a separate PDF file, all bundled in a ZIP download.",
-    },
-    {
-      q: "Will splitting affect the PDF quality?",
-      a: "No. Pages are extracted exactly as-is with no re-encoding or quality loss. Text, images, and formatting are fully preserved.",
-    },
-    {
-      q: "Is there a page limit?",
-      a: "No limit on number of pages. You can split PDFs up to 100MB in size.",
-    },
-    {
-      q: "Can I split a PDF on my phone?",
-      a: "Yes! ModifyPDF works perfectly on iOS and Android mobile browsers. No app download required.",
-    },
-  ];
-
-  const useCases = [
-    {
-      icon: BookOpen,
-      label: "Chapters",
-      desc: "Split a book PDF into individual chapters",
-      color: "text-blue-600",
-      bg: "bg-blue-50",
-    },
-    {
-      icon: Briefcase,
-      label: "Contracts",
-      desc: "Extract specific clauses or annexures",
-      color: "text-purple-600",
-      bg: "bg-purple-50",
-    },
-    {
-      icon: GraduationCap,
-      label: "Assignments",
-      desc: "Extract pages for individual submissions",
-      color: "text-green-600",
-      bg: "bg-green-50",
-    },
-    {
-      icon: Archive,
-      label: "Archiving",
-      desc: "Separate a large PDF into smaller archives",
-      color: "text-yellow-600",
-      bg: "bg-yellow-50",
-    },
-  ];
-
   return (
     <>
       <ToolLayout
         title="Split PDF"
         description="Extract pages or split a PDF into multiple files."
       >
-        {/* Upload area */}
-        {!file ? (
-          <div
-            {...getRootProps()}
-            className={`
-              border-2 border-dashed rounded-xl cursor-pointer
-              p-8 sm:p-12 lg:p-16 text-center
-              transition-colors duration-200
-              ${
-                isDragActive
-                  ? "border-blue-500 bg-blue-50"
-                  : "border-blue-400 bg-gray-100 hover:bg-gray-50"
-              }
-            `}
-          >
-            <input {...getInputProps()} />
-            <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">☁️</div>
-            <p className="font-medium text-sm sm:text-base">
-              Drag & drop a PDF file here
-            </p>
-            <p className="text-gray-500 mt-2 text-xs sm:text-sm">
-              or tap to select file
-            </p>
-            <p className="sm:hidden text-xs text-blue-500 mt-3 font-medium">
-              Tap anywhere to browse
-            </p>
-          </div>
-        ) : (
-          <div className="bg-white border rounded-lg p-4 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="font-medium text-sm sm:text-base truncate">
-                {file.name}
-              </p>
-              <p className="text-xs sm:text-sm text-gray-400">
-                {(file.size / 1024 / 1024).toFixed(2)} MB
-              </p>
-            </div>
-            <button
-              onClick={removeFile}
-              className="text-red-500 hover:text-red-700 text-sm underline shrink-0 touch-manipulation"
-            >
-              Remove
-            </button>
-          </div>
-        )}
-
-        {file && (
-          <>
-            {/* Split mode selector */}
-            <div className="mt-6 bg-white border rounded-lg p-4">
-              <p className="text-sm font-medium text-gray-700 mb-3">
-                Split Mode
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3">
-                {[
-                  {
-                    key: "extract",
-                    emoji: "📄",
-                    label: "Extract Selected Pages",
-                    desc: "Click pages to pick, get one PDF",
-                  },
-                  {
-                    key: "split-all",
-                    emoji: "📑",
-                    label: "Split All Pages",
-                    desc: "Each page becomes a separate PDF (ZIP)",
-                  },
-                  {
-                    key: "ranges",
-                    emoji: "✂️",
-                    label: "Split By Ranges",
-                    desc: "Click start page, then end page",
-                  },
-                ].map((mode) => (
-                  <button
-                    key={mode.key}
-                    onClick={() => handleModeChange(mode.key)}
-                    className={`flex-1 p-3 rounded-lg border-2 text-sm font-medium transition-all text-left touch-manipulation
-                      ${
-                        splitMode === mode.key
-                          ? "border-blue-500 bg-blue-50 text-blue-700"
-                          : "border-gray-200 hover:border-gray-400 text-gray-600"
-                      }`}
-                  >
-                    {mode.emoji} {mode.label}
-                    <span className="block text-xs font-normal mt-1 text-gray-400">
-                      {mode.desc}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Page selectors */}
-            {splitMode === "extract" && (
-              <PageSelector
-                file={file}
-                mode="extract"
-                selectedPages={selectedPages}
-                setSelectedPages={setSelectedPages}
-              />
-            )}
-            {splitMode === "ranges" && (
-              <PageSelector
-                file={file}
-                mode="ranges"
-                ranges={ranges}
-                setRanges={setRanges}
-              />
-            )}
-
-            {/* Split button */}
-            <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
-              <button
-                onClick={handleSplit}
-                disabled={!canSplit}
-                className={`px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg font-medium transition-colors
-                  text-sm sm:text-base touch-manipulation
-                  ${
-                    canSplit
-                      ? "bg-blue-600 text-white hover:bg-blue-700"
-                      : "bg-blue-600 text-white opacity-40 cursor-not-allowed"
-                  }`}
-              >
-                {splitMode === "extract"
-                  ? `Extract ${selectedPages.length} Page${selectedPages.length !== 1 ? "s" : ""}`
-                  : splitMode === "split-all"
-                    ? "Split All Pages"
-                    : `Split ${ranges.length} Range${ranges.length !== 1 ? "s" : ""}`}
-              </button>
-              <button
-                onClick={removeFile}
-                className="text-gray-500 hover:text-red-500 text-sm underline transition-colors touch-manipulation"
-              >
-                Start over
-              </button>
-            </div>
-          </>
-        )}
+        <SplitPdfClient />
       </ToolLayout>
 
       {/* ── SEO Content Section ── */}
@@ -440,7 +255,6 @@ export default function SplitPDF() {
                     viewBox="0 0 80 60"
                     className="w-16 h-12 mx-auto mb-3 opacity-90"
                   >
-                    {/* Big PDF being cut */}
                     <rect
                       x="10"
                       y="8"
@@ -487,7 +301,6 @@ export default function SplitPDF() {
                       strokeWidth="1.5"
                       strokeLinecap="round"
                     />
-                    {/* Scissors */}
                     <circle
                       cx="44"
                       cy="25"
@@ -545,7 +358,6 @@ export default function SplitPDF() {
                     viewBox="0 0 80 60"
                     className="w-16 h-12 mx-auto mb-3 opacity-90"
                   >
-                    {/* Two output PDFs */}
                     <rect
                       x="4"
                       y="10"
@@ -602,7 +414,6 @@ export default function SplitPDF() {
                       strokeWidth="1.2"
                       strokeLinecap="round"
                     />
-                    {/* Download arrow */}
                     <circle cx="63" cy="44" r="12" fill="#16a34a" />
                     <line
                       x1="63"
@@ -797,37 +608,7 @@ export default function SplitPDF() {
           <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
             Frequently Asked Questions
           </h2>
-          <div className="flex flex-col gap-3">
-            {faqs.map((item, i) => (
-              <div
-                key={i}
-                className="bg-white border rounded-xl overflow-hidden"
-              >
-                <button
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between gap-3 px-4 sm:px-5 py-4 text-left touch-manipulation"
-                >
-                  <div className="flex items-center gap-3">
-                    <Scissors size={15} className="text-blue-500 shrink-0" />
-                    <span className="font-medium text-sm sm:text-base text-gray-800">
-                      {item.q}
-                    </span>
-                  </div>
-                  <ChevronDown
-                    size={18}
-                    className={`text-gray-400 shrink-0 transition-transform duration-200 ${openFaq === i ? "rotate-180" : ""}`}
-                  />
-                </button>
-                {openFaq === i && (
-                  <div className="px-4 sm:px-5 pb-4 animate-fadeIn">
-                    <p className="text-xs sm:text-sm text-gray-500 leading-relaxed pl-7">
-                      {item.a}
-                    </p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+          <FaqAccordion faqs={faqs} />
         </section>
 
         {/* Footer note */}

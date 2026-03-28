@@ -1,12 +1,7 @@
 // src/app/merge-pdf/page.js
-"use client";
-
-import { useRouter } from "next/navigation";
-import { useState } from "react";
 import ToolLayout from "@/components/ToolLayout";
-import FileUploader from "@/components/FileUploader";
-import SortableFileList from "@/components/SortableFileList";
-import { setStoredFiles } from "@/lib/fileStore";
+import MergePdfClient from "@/components/MergePdfClient";
+import FaqAccordion from "@/components/FaqAccordion";
 import {
   ShieldCheck,
   Zap,
@@ -15,169 +10,140 @@ import {
   FilePlus2,
   ArrowDownToLine,
   Files,
-  ChevronDown,
   BookOpen,
   Briefcase,
   GraduationCap,
   Receipt,
 } from "lucide-react";
 
+export const metadata = {
+  title: "Merge PDF Online Free",
+  description:
+    "Combine multiple PDF files into one document instantly. Drag to reorder pages before merging. Free, no sign-up, no watermark.",
+  keywords: ["merge pdf", "combine pdf", "join pdf online", "merge pdf free"],
+  alternates: { canonical: "/merge-pdf" },
+  openGraph: {
+    title: "Merge PDF Online Free — ModifyPDF",
+    description:
+      "Combine multiple PDF files into one document instantly. Free, no sign-up.",
+    url: "/merge-pdf",
+  },
+};
+
+const features = [
+  {
+    icon: ShieldCheck,
+    title: "100% Private",
+    desc: "Files are deleted immediately after merging. Never stored on our servers.",
+    color: "text-green-600",
+    bg: "bg-green-50",
+  },
+  {
+    icon: Zap,
+    title: "Instant Merge",
+    desc: "Combine multiple PDFs in seconds. No waiting, no queues.",
+    color: "text-yellow-600",
+    bg: "bg-yellow-50",
+  },
+  {
+    icon: GripVertical,
+    title: "Drag to Reorder",
+    desc: "Rearrange your PDFs in any order before merging with simple drag and drop.",
+    color: "text-blue-600",
+    bg: "bg-blue-50",
+  },
+  {
+    icon: Files,
+    title: "Unlimited Files",
+    desc: "Merge as many PDFs as you need into a single, organized document.",
+    color: "text-purple-600",
+    bg: "bg-purple-50",
+  },
+  {
+    icon: Smartphone,
+    title: "Works on Mobile",
+    desc: "Fully optimized for phones and tablets. No app or software needed.",
+    color: "text-pink-600",
+    bg: "bg-pink-50",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Free Forever",
+    desc: "No sign-up, no watermarks, no limits. Completely free to use.",
+    color: "text-indigo-600",
+    bg: "bg-indigo-50",
+  },
+];
+
+const faqs = [
+  {
+    q: "How many PDFs can I merge at once?",
+    a: "You can merge as many PDFs as you need. There's no hard limit on the number of files \u2014 just upload them all and click Merge.",
+  },
+  {
+    q: "Will the merged PDF keep the original quality?",
+    a: "Yes. ModifyPDF merges PDFs without re-encoding content, so text, images, and formatting are fully preserved at original quality.",
+  },
+  {
+    q: "Can I change the order of pages before merging?",
+    a: "Absolutely. After uploading, drag the PDF cards to reorder them. The final merged PDF will follow your custom order.",
+  },
+  {
+    q: "Is there a file size limit per PDF?",
+    a: "Each PDF can be up to 100MB. For most documents this is more than sufficient.",
+  },
+  {
+    q: "Are my files safe when I upload them?",
+    a: "Yes. Files are processed on secure servers and deleted immediately after merging. We never store, read, or share your documents.",
+  },
+  {
+    q: "Can I merge PDFs on my phone?",
+    a: "Yes! ModifyPDF is fully optimized for mobile browsers on iOS and Android. No app download required.",
+  },
+];
+
+const useCases = [
+  {
+    icon: BookOpen,
+    label: "Reports",
+    desc: "Combine chapters into one document",
+    color: "text-blue-600",
+    bg: "bg-blue-50",
+  },
+  {
+    icon: Briefcase,
+    label: "Contracts",
+    desc: "Merge agreements and annexures",
+    color: "text-purple-600",
+    bg: "bg-purple-50",
+  },
+  {
+    icon: GraduationCap,
+    label: "Assignments",
+    desc: "Join multiple assignment PDFs",
+    color: "text-green-600",
+    bg: "bg-green-50",
+  },
+  {
+    icon: Receipt,
+    label: "Invoices",
+    desc: "Bundle invoices into one file",
+    color: "text-yellow-600",
+    bg: "bg-yellow-50",
+  },
+];
 
 export default function MergePDF() {
-  const [files, setFiles] = useState([]);
-  const [openFaq, setOpenFaq] = useState(null);
-  const router = useRouter();
-
-  const handleMerge = () => {
-    if (files.length < 2) {
-      alert("Upload at least 2 PDFs");
-      return;
-    }
-    setStoredFiles(files);
-    router.push("/merge-pdf/processing");
-  };
-
-  const features = [
-    {
-      icon: ShieldCheck,
-      title: "100% Private",
-      desc: "Files are deleted immediately after merging. Never stored on our servers.",
-      color: "text-green-600",
-      bg: "bg-green-50",
-    },
-    {
-      icon: Zap,
-      title: "Instant Merge",
-      desc: "Combine multiple PDFs in seconds. No waiting, no queues.",
-      color: "text-yellow-600",
-      bg: "bg-yellow-50",
-    },
-    {
-      icon: GripVertical,
-      title: "Drag to Reorder",
-      desc: "Rearrange your PDFs in any order before merging with simple drag and drop.",
-      color: "text-blue-600",
-      bg: "bg-blue-50",
-    },
-    {
-      icon: Files,
-      title: "Unlimited Files",
-      desc: "Merge as many PDFs as you need into a single, organized document.",
-      color: "text-purple-600",
-      bg: "bg-purple-50",
-    },
-    {
-      icon: Smartphone,
-      title: "Works on Mobile",
-      desc: "Fully optimized for phones and tablets. No app or software needed.",
-      color: "text-pink-600",
-      bg: "bg-pink-50",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Free Forever",
-      desc: "No sign-up, no watermarks, no limits. Completely free to use.",
-      color: "text-indigo-600",
-      bg: "bg-indigo-50",
-    },
-  ];
-
-  const faqs = [
-    {
-      q: "How many PDFs can I merge at once?",
-      a: "You can merge as many PDFs as you need. There's no hard limit on the number of files — just upload them all and click Merge.",
-    },
-    {
-      q: "Will the merged PDF keep the original quality?",
-      a: "Yes. ModifyPDF merges PDFs without re-encoding content, so text, images, and formatting are fully preserved at original quality.",
-    },
-    {
-      q: "Can I change the order of pages before merging?",
-      a: "Absolutely. After uploading, drag the PDF cards to reorder them. The final merged PDF will follow your custom order.",
-    },
-    {
-      q: "Is there a file size limit per PDF?",
-      a: "Each PDF can be up to 100MB. For most documents this is more than sufficient.",
-    },
-    {
-      q: "Are my files safe when I upload them?",
-      a: "Yes. Files are processed on secure servers and deleted immediately after merging. We never store, read, or share your documents.",
-    },
-    {
-      q: "Can I merge PDFs on my phone?",
-      a: "Yes! ModifyPDF is fully optimized for mobile browsers on iOS and Android. No app download required.",
-    },
-  ];
-
-  const useCases = [
-    {
-      icon: BookOpen,
-      label: "Reports",
-      desc: "Combine chapters into one document",
-      color: "text-blue-600",
-      bg: "bg-blue-50",
-    },
-    {
-      icon: Briefcase,
-      label: "Contracts",
-      desc: "Merge agreements and annexures",
-      color: "text-purple-600",
-      bg: "bg-purple-50",
-    },
-    {
-      icon: GraduationCap,
-      label: "Assignments",
-      desc: "Join multiple assignment PDFs",
-      color: "text-green-600",
-      bg: "bg-green-50",
-    },
-    {
-      icon: Receipt,
-      label: "Invoices",
-      desc: "Bundle invoices into one file",
-      color: "text-yellow-600",
-      bg: "bg-yellow-50",
-    },
-  ];
-
   return (
     <>
       <ToolLayout
         title="Merge PDF"
         description="Combine multiple PDF files into one document. Drag to reorder before merging."
       >
-        {/* Upload area */}
-        <FileUploader
-          accept={{ "application/pdf": [] }}
-          files={files}
-          setFiles={setFiles}
-        />
-
-        {/* Sortable file list */}
-        <SortableFileList files={files} setFiles={setFiles} />
-
-        {/* Merge button */}
-        {files.length > 1 && (
-          <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
-            <button
-              onClick={handleMerge}
-              className="bg-blue-600 text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg
-                         hover:bg-blue-700 font-medium transition-colors touch-manipulation
-                         text-sm sm:text-base"
-            >
-              Merge {files.length} PDFs
-            </button>
-            <button
-              onClick={() => setFiles([])}
-              className="text-gray-500 hover:text-red-500 text-sm underline transition-colors touch-manipulation"
-            >
-              Clear all
-            </button>
-          </div>
-        )}
+        <MergePdfClient />
       </ToolLayout>
 
-      {/* ── SEO Content Section ── */}
+      {/* \u2500\u2500 SEO Content Section \u2500\u2500 */}
       <div className="max-w-5xl mx-auto mt-12 sm:mt-16 px-1">
         {/* How it works */}
         <section className="mb-10 sm:mb-14">
@@ -539,43 +505,12 @@ export default function MergePDF() {
           <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
             Frequently Asked Questions
           </h2>
-          <div className="flex flex-col gap-3">
-            {faqs.map((item, i) => (
-              <div
-                key={i}
-                className="bg-white border rounded-xl overflow-hidden"
-              >
-                <button
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between gap-3
-                             px-4 sm:px-5 py-4 text-left touch-manipulation"
-                >
-                  <div className="flex items-center gap-3">
-                    <Files size={15} className="text-blue-500 shrink-0" />
-                    <span className="font-medium text-sm sm:text-base text-gray-800">
-                      {item.q}
-                    </span>
-                  </div>
-                  <ChevronDown
-                    size={18}
-                    className={`text-gray-400 shrink-0 transition-transform duration-200 ${openFaq === i ? "rotate-180" : ""}`}
-                  />
-                </button>
-                {openFaq === i && (
-                  <div className="px-4 sm:px-5 pb-4 animate-fadeIn">
-                    <p className="text-xs sm:text-sm text-gray-500 leading-relaxed pl-7">
-                      {item.a}
-                    </p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+          <FaqAccordion faqs={faqs} />
         </section>
 
         {/* Footer note */}
         <p className="text-xs text-gray-400 text-center pb-8">
-          ModifyPDF — Free online PDF tools. No sign-up required.
+          ModifyPDF \u2014 Free online PDF tools. No sign-up required.
         </p>
       </div>
     </>
