@@ -90,9 +90,9 @@ export default function Sidebar() {
     if (mainContent) {
       if (isCollapsed) {
         mainContent.classList.add("md:ml-[80px]");
-        mainContent.classList.remove("md:ml-[260px]");
+        mainContent.classList.remove("md:ml-[220px]");
       } else {
-        mainContent.classList.add("md:ml-[260px]");
+        mainContent.classList.add("md:ml-[220px]");
         mainContent.classList.remove("md:ml-[80px]");
       }
     }
@@ -105,7 +105,7 @@ export default function Sidebar() {
         className={`hidden md:flex flex-col h-screen fixed left-0 top-0 z-50
                    bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950
                    border-r border-white/[0.08] transition-all duration-300 ease-in-out
-                   ${isCollapsed ? "w-[80px]" : "w-[260px]"}`}
+                   ${isCollapsed ? "w-[80px]" : "w-[220px]"}`}
       >
         {/* Toggle Button */}
         <button
@@ -135,10 +135,10 @@ export default function Sidebar() {
             />
             {!isCollapsed && (
               <div className="flex flex-col justify-center min-w-[120px] transition-opacity duration-300">
-                <h1 className="text-xl leading-none font-bold bg-gradient-to-r from-blue-400 to-indigo-400 text-transparent bg-clip-text group-hover:opacity-80 transition-opacity tracking-tight whitespace-nowrap">
+                <h1 className="text-xl leading-none font-bold bg-gradient-to-r from-yellow-200 to-blue-200 text-transparent bg-clip-text group-hover:opacity-80 transition-opacity tracking-tight whitespace-nowrap">
                   ModifyPDF
                 </h1>
-                <p className="text-[10px] text-gray-500 mt-1 font-medium uppercase tracking-wide whitespace-nowrap">
+                <p className="text-[10px] text-gray-400 mt-1 font-medium uppercase tracking-wide whitespace-nowrap">
                   Free PDF Tools
                 </p>
               </div>
@@ -169,7 +169,7 @@ export default function Sidebar() {
                               ${
                                 isActive
                                   ? "bg-white/[0.1] text-white"
-                                  : "text-gray-400 hover:bg-white/[0.05] hover:text-gray-200"
+                                  : "text-gray-300 hover:bg-white/[0.1] hover:text-gray-100"
                               }
                               ${isCollapsed ? "justify-center" : ""}`}
                 >
@@ -275,7 +275,7 @@ export default function Sidebar() {
       </aside>
 
       {/* ━━ Mobile Header (Kept Identical) ━━ */}
-      <header className="md:hidden fixed top-0 left-0 right-0 z-40 bg-slate-500 border-b border-white/20 safe-top">
+      <header className="md:hidden fixed top-0 left-0 right-0 z-40 bg-slate-900 border-b border-white/20 safe-top">
         <div className="flex items-center justify-between px-3 h-[56px]">
           <div className="flex items-center gap-1">
             <button

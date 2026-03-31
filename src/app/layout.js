@@ -112,7 +112,7 @@ export default function RootLayout({ children }) {
 
       <body className="bg-gray-100">
         <Sidebar />
-        <main className="md:ml-[260px] p-4 sm:p-6 md:p-8 lg:p-10 min-h-screen pt-[80px] md:pt-8 lg:pt-10">
+        <main className="md:ml-[220px] p-4 sm:p-6 md:p-8 lg:p-10 min-h-screen pt-[80px] md:pt-8 lg:pt-10">
           {children}
         </main>
       </body>
