@@ -3,7 +3,7 @@ import Sidebar from "@/components/Sidebar";
 import Script from "next/script";
 
 export const viewport = {
-  themeColor: "#64748b",
+  themeColor: "#355872", // indigo
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -17,6 +17,7 @@ export const metadata = {
   description:
     "Free online PDF tools. Merge, split, compress, convert, rotate PDF files instantly. No sign-up, no watermark, no limits.",
 
+  // ✅ Google Search Console Verification added perfectly
   verification: {
     google: "PuGw_CntDTpfFe--4px7MrW36rnZxp7cVjwKhn4e9sk",
   },
@@ -43,6 +44,15 @@ export const metadata = {
       "Merge, split, compress, convert PDF files for free. No sign-up required.",
     url: "https://www.modifypdf.in",
     siteName: "ModifyPDF",
+    // ✅ FIXED: Added rich image preview for social media sharing
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "ModifyPDF - Free Online PDF Tools",
+      },
+    ],
     type: "website",
     locale: "en_IN",
   },
@@ -51,6 +61,8 @@ export const metadata = {
     card: "summary_large_image",
     title: "ModifyPDF — Free PDF Tools Online",
     description: "Merge, split, compress, convert PDF files for free.",
+    // ✅ FIXED: Added Twitter image card
+    images: ["/og-image.jpg"],
   },
 
   robots: {
@@ -88,7 +100,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        {/* Google Analytics */}
+        {/* Google Analytics - Loads after main content */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-KTR2RKPNGH"
           strategy="afterInteractive"
@@ -102,17 +114,20 @@ export default function RootLayout({ children }) {
           `}
         </Script>
 
-        {/* Google AdSense */}
-        <script
-          async
+        {/* ✅ CRITICAL INP FIX: Google AdSense changed to next/script with lazyOnload */}
+        {/* This ensures ads load in the background and DO NOT freeze your buttons! */}
+        <Script
+          id="adsense"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9024291771786234"
-          crossorigin="anonymous"
-        ></script>
+          strategy="lazyOnload"
+          crossOrigin="anonymous"
+        />
       </head>
 
-      <body className="bg-gray-100">
+      {/* ✅ Added text-gray-900 and antialiased for better font rendering across the site */}
+      <body className="bg-gray-100 text-gray-900 antialiased">
         <Sidebar />
-        <main className="md:ml-[220px] p-4 sm:p-6 md:p-8 lg:p-10 min-h-screen pt-[80px] md:pt-8 lg:pt-10">
+        <main className="md:ml-[220px] p-4 sm:p-6 md:p-8 lg:p-10 min-h-screen pt-[80px] md:pt-4 lg:pt-6">
           {children}
         </main>
       </body>

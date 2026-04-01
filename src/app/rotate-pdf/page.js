@@ -8,10 +8,12 @@ import ToolLayout from "@/components/ToolLayout";
 import { setStoredFiles, setRotateSettings } from "@/lib/fileStore";
 import dynamic from "next/dynamic";
 
+
 const RotatePageSelector = dynamic(
   () => import("@/components/RotatePageSelector"),
-  { ssr: false }
+  { ssr: false },
 );
+
 import {
   ShieldCheck,
   Zap,
@@ -24,8 +26,9 @@ import {
   Scan,
   Printer,
   Layout,
+  UploadCloud,
+  File as FileIcon,
 } from "lucide-react";
-
 
 export default function RotatePDF() {
   const [file, setFile] = useState(null);
@@ -40,7 +43,7 @@ export default function RotatePDF() {
         setRotations({});
       }
     },
-    accept: { "application/pdf": [] },
+    accept: { "application/pdf": [".pdf"] },
     multiple: false,
   });
 
@@ -50,7 +53,7 @@ export default function RotatePDF() {
       return;
     }
     if (Object.keys(rotations).length === 0) {
-      alert("Rotate at least one page");
+      alert("Please rotate at least one page");
       return;
     }
     setStoredFiles([file]);
@@ -62,6 +65,7 @@ export default function RotatePDF() {
     setFile(null);
     setRotations({});
   };
+
   const rotatedCount = Object.keys(rotations).length;
 
   const features = [
@@ -90,8 +94,8 @@ export default function RotatePDF() {
       icon: Zap,
       title: "Instant Processing",
       desc: "Rotations are applied in seconds regardless of document length.",
-      color: "text-yellow-600",
-      bg: "bg-yellow-50",
+      color: "text-amber-600",
+      bg: "bg-amber-50",
     },
     {
       icon: Smartphone,
@@ -130,10 +134,6 @@ export default function RotatePDF() {
       q: "Is there a page limit for rotation?",
       a: "No limit. You can rotate any number of pages in PDFs up to 100MB in size.",
     },
-    {
-      q: "Can I rotate a PDF on my phone?",
-      a: "Absolutely. ModifyPDF is fully optimized for iOS and Android mobile browsers. No app download needed.",
-    },
   ];
 
   const useCases = [
@@ -162,8 +162,8 @@ export default function RotatePDF() {
       icon: Layout,
       label: "Presentations",
       desc: "Fix slide orientation before sharing",
-      color: "text-yellow-600",
-      bg: "bg-yellow-50",
+      color: "text-amber-600",
+      bg: "bg-amber-50",
     },
   ];
 
@@ -171,368 +171,190 @@ export default function RotatePDF() {
     <>
       <ToolLayout
         title="Rotate PDF"
-        description="Rotate individual pages or all pages of your PDF."
+        description="Rotate individual pages or all pages of your PDF instantly."
       >
-        {/* Upload area */}
-        {!file ? (
-          <div
-            {...getRootProps()}
-            className={`
-              border-2 border-dashed rounded-xl cursor-pointer
-              p-8 sm:p-12 lg:p-16 text-center
-              transition-colors duration-200
-              ${
-                isDragActive
-                  ? "border-blue-500 bg-blue-50"
-                  : "border-blue-400 bg-gray-100 hover:bg-gray-50"
-              }
-            `}
-          >
-            <input {...getInputProps()} />
-            <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">☁️</div>
-            <p className="font-medium text-sm sm:text-base">
-              Drag & drop a PDF file here
-            </p>
-            <p className="text-gray-500 mt-2 text-xs sm:text-sm">
-              or tap to select file
-            </p>
-            <p className="sm:hidden text-xs text-blue-500 mt-3 font-medium">
-              Tap anywhere to browse
-            </p>
-          </div>
-        ) : (
-          <div className="bg-white border rounded-lg p-4 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="font-medium text-sm sm:text-base truncate">
-                {file.name}
-              </p>
-              <p className="text-xs sm:text-sm text-gray-400">
-                {(file.size / 1024 / 1024).toFixed(2)} MB
-              </p>
-            </div>
-            <button
-              onClick={removeFile}
-              className="text-red-500 hover:text-red-700 text-sm underline shrink-0 touch-manipulation"
+        <div className="w-full text-left">
+          {/* Upload area */}
+          {!file ? (
+            <div
+              {...getRootProps()}
+              className={`
+                border-2 border-dashed rounded-2xl cursor-pointer
+                p-10 sm:p-16 lg:p-20 text-center flex flex-col items-center justify-center
+                transition-colors duration-200 min-h-[250px]
+                ${
+                  isDragActive
+                    ? "border-[#53629E] bg-orange-50"
+                    : "border-gray-300 bg-gray-50 hover:bg-gray-100"
+                }
+              `}
             >
-              Remove
-            </button>
-          </div>
-        )}
-
-        {file && (
-          <>
-            <RotatePageSelector
-              file={file}
-              rotations={rotations}
-              setRotations={setRotations}
-            />
-
-            <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
-              <button
-                onClick={handleRotate}
-                disabled={rotatedCount === 0}
-                className={`px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg font-medium transition-colors
-                  text-sm sm:text-base touch-manipulation
-                  ${
-                    rotatedCount > 0
-                      ? "bg-blue-600 text-white hover:bg-blue-700"
-                      : "bg-blue-600 text-white opacity-40 cursor-not-allowed"
-                  }`}
-              >
-                Apply Rotation ({rotatedCount} page
-                {rotatedCount !== 1 ? "s" : ""})
-              </button>
-              <button
-                onClick={removeFile}
-                className="text-gray-500 hover:text-red-500 text-sm underline transition-colors touch-manipulation"
-              >
-                Start over
+              <input {...getInputProps()} aria-label="Upload PDF File" />
+              <div className="w-16 h-16 bg-white border border-gray-200 text-[#53629E] rounded-2xl flex items-center justify-center mb-4 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                <UploadCloud size={30} strokeWidth={2} />
+              </div>
+              <p className="font-bold text-lg sm:text-xl text-gray-900 mb-2">
+                Drag & drop a PDF file here
+              </p>
+              <p className="text-gray-500 text-sm sm:text-base">
+                or click to browse
+              </p>
+              <button className="mt-6 bg-[#53629E] text-white px-8 py-3 rounded-xl text-sm sm:text-base font-bold shadow-md pointer-events-none min-h-[48px]">
+                Select PDF File
               </button>
             </div>
-          </>
-        )}
+          ) : (
+            <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-4 min-w-0">
+                  <div className="w-12 h-12 bg-red-50 text-red-500 rounded-xl flex items-center justify-center shrink-0">
+                    <FileIcon size={24} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-bold text-gray-900 text-base truncate">
+                      {file.name}
+                    </p>
+                    <p className="text-sm text-gray-500">
+                      {(file.size / 1024 / 1024).toFixed(2)} MB
+                    </p>
+                  </div>
+                </div>
+                {/* ✅ FIXED: Touch Target min-h-[44px] */}
+                <button
+                  onClick={removeFile}
+                  className="text-red-500 hover:text-red-700 hover:bg-red-50 px-4 py-2 rounded-xl text-sm font-bold transition-colors touch-manipulation min-h-[44px]"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          )}
+
+          {file && (
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 mt-6">
+              <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-5 sm:p-6">
+                <RotatePageSelector
+                  file={file}
+                  rotations={rotations}
+                  setRotations={setRotations}
+                />
+              </div>
+
+              <div className="mt-6 flex flex-col sm:flex-row items-center gap-4">
+                {/* ✅ FIXED: Big touch target min-h-[54px] */}
+                <button
+                  onClick={handleRotate}
+                  disabled={rotatedCount === 0}
+                  className={`w-full sm:w-auto px-8 py-4 min-h-[54px] rounded-xl font-bold text-base transition-all touch-manipulation shadow-md flex items-center justify-center gap-2
+                    ${
+                      rotatedCount > 0
+                        ? "bg-[#53629E] text-white hover:bg-[#3a4a7d] active:scale-[0.98]"
+                        : "bg-gray-300 text-white cursor-not-allowed shadow-none"
+                    }`}
+                >
+                  <RotateCw size={18} />
+                  Apply Rotation ({rotatedCount} page
+                  {rotatedCount !== 1 ? "s" : ""})
+                </button>
+                <button
+                  onClick={removeFile}
+                  className="text-gray-500 hover:text-red-600 font-bold text-sm underline transition-colors touch-manipulation min-h-[48px] px-4"
+                >
+                  Start over
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </ToolLayout>
 
-      {/* ── SEO Content Section ── */}
-      <div className="max-w-5xl mx-auto mt-12 sm:mt-16 px-1">
+      {/* ━━ SEO Content Section ━━ */}
+      <article className="max-w-5xl mx-auto mt-12 sm:mt-16 px-4">
         {/* How it works */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             How to Rotate a PDF
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {[
               {
                 step: "1",
                 title: "Upload Your PDF",
                 desc: "Drag & drop your PDF or tap to browse. All pages load as visual thumbnails.",
+                icon: UploadCloud,
                 color: "text-blue-600",
                 bg: "bg-blue-50",
-                svg: (
-                  <svg
-                    viewBox="0 0 80 60"
-                    className="w-16 h-12 mx-auto mb-3 opacity-90"
-                  >
-                    <rect
-                      x="20"
-                      y="8"
-                      width="32"
-                      height="42"
-                      rx="4"
-                      fill="#dbeafe"
-                      stroke="#93c5fd"
-                      strokeWidth="2"
-                    />
-                    <line
-                      x1="28"
-                      y1="20"
-                      x2="44"
-                      y2="20"
-                      stroke="#93c5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="28"
-                      y1="26"
-                      x2="44"
-                      y2="26"
-                      stroke="#93c5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="28"
-                      y1="32"
-                      x2="38"
-                      y2="32"
-                      stroke="#93c5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="58" cy="46" r="10" fill="#3b82f6" />
-                    <line
-                      x1="58"
-                      y1="41"
-                      x2="58"
-                      y2="46"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="54"
-                      y1="44"
-                      x2="58"
-                      y2="48"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="62"
-                      y1="44"
-                      x2="58"
-                      y2="48"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ),
               },
               {
                 step: "2",
                 title: "Rotate Pages",
                 desc: "Click Left or Right on individual pages, or use 'All Left / All Right' for the whole document.",
+                icon: RotateCw,
                 color: "text-purple-600",
                 bg: "bg-purple-50",
-                svg: (
-                  <svg
-                    viewBox="0 0 80 60"
-                    className="w-16 h-12 mx-auto mb-3 opacity-90"
-                  >
-                    {/* Page being rotated */}
-                    <rect
-                      x="25"
-                      y="10"
-                      width="30"
-                      height="38"
-                      rx="3"
-                      fill="#ede9fe"
-                      stroke="#a78bfa"
-                      strokeWidth="2"
-                      transform="rotate(-15 40 29)"
-                    />
-                    <rect
-                      x="25"
-                      y="10"
-                      width="30"
-                      height="38"
-                      rx="3"
-                      fill="#ddd6fe"
-                      stroke="#8b5cf6"
-                      strokeWidth="2"
-                      transform="rotate(5 40 29)"
-                    />
-                    {/* Rotation arrow */}
-                    <path
-                      d="M15 20 Q10 30 15 40"
-                      stroke="#8b5cf6"
-                      strokeWidth="2.5"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M12 37 L15 41 L19 38"
-                      stroke="#8b5cf6"
-                      strokeWidth="2"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M65 20 Q70 30 65 40"
-                      stroke="#8b5cf6"
-                      strokeWidth="2.5"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M68 23 L65 19 L61 22"
-                      stroke="#8b5cf6"
-                      strokeWidth="2"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                ),
               },
               {
                 step: "3",
                 title: "Download PDF",
                 desc: "Click Apply Rotation and download your corrected PDF instantly — no quality loss.",
+                icon: Download,
                 color: "text-green-600",
                 bg: "bg-green-50",
-                svg: (
-                  <svg
-                    viewBox="0 0 80 60"
-                    className="w-16 h-12 mx-auto mb-3 opacity-90"
-                  >
-                    <rect
-                      x="22"
-                      y="6"
-                      width="32"
-                      height="42"
-                      rx="4"
-                      fill="#bbf7d0"
-                      stroke="#4ade80"
-                      strokeWidth="2"
-                    />
-                    <line
-                      x1="30"
-                      y1="18"
-                      x2="46"
-                      y2="18"
-                      stroke="#86efac"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="30"
-                      y1="24"
-                      x2="46"
-                      y2="24"
-                      stroke="#86efac"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="30"
-                      y1="30"
-                      x2="40"
-                      y2="30"
-                      stroke="#86efac"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="58" cy="46" r="10" fill="#16a34a" />
-                    <line
-                      x1="58"
-                      y1="40"
-                      x2="58"
-                      y2="46"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M54 44 L58 48 L62 44"
-                      stroke="white"
-                      strokeWidth="2"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <line
-                      x1="54"
-                      y1="50"
-                      x2="62"
-                      y2="50"
-                      stroke="white"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ),
               },
             ].map((item) => (
               <div
                 key={item.step}
-                className="bg-white border rounded-xl p-5 text-center"
+                className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 text-center hover:shadow-md transition-shadow"
               >
-                {item.svg}
                 <div
-                  className={`inline-flex items-center gap-1.5 ${item.bg} ${item.color} text-xs font-bold px-3 py-1 rounded-full mb-3`}
+                  className={`w-14 h-14 mx-auto ${item.bg} ${item.color} rounded-full flex items-center justify-center mb-4`}
+                >
+                  <item.icon size={28} />
+                </div>
+                <div
+                  className={`inline-flex items-center gap-1.5 ${item.bg} ${item.color} text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide`}
                 >
                   Step {item.step}
                 </div>
-                <h3 className="font-semibold text-gray-800 text-sm sm:text-base mb-1">
+                <h3 className="font-bold text-gray-900 text-lg mb-2">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-500">{item.desc}</p>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Features */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-2 text-center">
-            Why Use ModifyPDF to Rotate PDFs?
-          </h2>
-          <p className="text-gray-500 text-sm text-center mb-6">
-            Precise page-by-page rotation with a live visual preview.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <section className="mb-12 sm:mb-16">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              Why Use ModifyPDF to Rotate PDFs?
+            </h2>
+            <p className="text-gray-600 text-base sm:text-lg">
+              Precise page-by-page rotation with a live visual preview.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {features.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="bg-white border rounded-xl p-4 flex gap-3 items-start hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 rounded-2xl p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} p-2.5 rounded-lg shrink-0`}
+                    className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center shrink-0`}
                   >
-                    <Icon size={18} />
+                    <Icon size={24} />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-800 text-sm sm:text-base mb-0.5">
+                    <h3 className="font-bold text-gray-900 text-base mb-1">
                       {item.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-gray-500">
+                    <p className="text-sm text-gray-600 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -542,42 +364,12 @@ export default function RotatePDF() {
           </div>
         </section>
 
-        {/* Use cases */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
-            Popular Use Cases
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {useCases.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.label}
-                  className="bg-white border rounded-xl p-4 text-center hover:shadow-sm transition-shadow"
-                >
-                  <div
-                    className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3`}
-                  >
-                    <Icon size={22} />
-                  </div>
-                  <p className="font-semibold text-gray-800 text-xs sm:text-sm">
-                    {item.label}
-                  </p>
-                  <p className="text-xs text-gray-400 mt-1 hidden sm:block">
-                    {item.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
         {/* Rotation angles visual */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             Supported Rotation Angles
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
             {[
               {
                 angle: 0,
@@ -614,62 +406,95 @@ export default function RotatePDF() {
             ].map((item) => (
               <div
                 key={item.angle}
-                className={`bg-white border-2 ${item.border} rounded-xl p-4 text-center`}
+                className={`bg-white border-2 ${item.border} shadow-sm rounded-2xl p-5 text-center`}
               >
                 <div
-                  className={`w-12 h-16 mx-auto mb-3 ${item.bg} border-2 ${item.border} rounded-lg flex items-center justify-center`}
+                  className={`w-14 h-20 mx-auto mb-4 ${item.bg} border-2 ${item.border} rounded-xl flex items-center justify-center transition-transform duration-500`}
                   style={{ transform: `rotate(${item.angle}deg)` }}
                 >
-                  <div className="flex flex-col gap-1 w-7">
+                  <div className="flex flex-col gap-1.5 w-8">
                     <div
-                      className={`h-1 rounded ${item.color.replace("text", "bg")}`}
+                      className={`h-1.5 rounded-full ${item.color.replace("text", "bg")}`}
                     />
                     <div
-                      className={`h-1 rounded ${item.color.replace("text", "bg")} w-5`}
+                      className={`h-1.5 rounded-full ${item.color.replace("text", "bg")} w-5`}
                     />
                     <div
-                      className={`h-1 rounded ${item.color.replace("text", "bg")}`}
+                      className={`h-1.5 rounded-full ${item.color.replace("text", "bg")}`}
                     />
                   </div>
                 </div>
-                <p className={`font-bold text-lg ${item.color}`}>
+                <p className={`font-bold text-xl ${item.color}`}>
                   {item.label}
                 </p>
-                <p className="text-xs text-gray-500 mt-0.5">{item.desc}</p>
+                <p className="text-sm font-medium text-gray-500 mt-1">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
+        {/* Use cases */}
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
+            Popular Use Cases
+          </h2>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {useCases.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.label}
+                  className="bg-white border border-gray-200 rounded-2xl p-5 text-center hover:shadow-sm transition-shadow"
+                >
+                  <div
+                    className={`${item.bg} ${item.color} w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-3`}
+                  >
+                    <Icon size={26} />
+                  </div>
+                  <p className="font-bold text-gray-900 text-sm sm:text-base mb-1">
+                    {item.label}
+                  </p>
+                  <p className="text-sm text-gray-500 hidden sm:block">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         {/* FAQ */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             Frequently Asked Questions
           </h2>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 max-w-3xl mx-auto">
             {faqs.map((item, i) => (
               <div
                 key={i}
-                className="bg-white border rounded-xl overflow-hidden"
+                className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between gap-3 px-4 sm:px-5 py-4 text-left touch-manipulation"
+                  className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left touch-manipulation min-h-[54px]"
+                  aria-expanded={openFaq === i}
                 >
                   <div className="flex items-center gap-3">
-                    <RotateCw size={15} className="text-blue-500 shrink-0" />
-                    <span className="font-medium text-sm sm:text-base text-gray-800">
+                    <RotateCw size={20} className="text-blue-500 shrink-0" />
+                    <span className="font-bold text-base text-gray-900">
                       {item.q}
                     </span>
                   </div>
                   <ChevronDown
-                    size={18}
+                    size={20}
                     className={`text-gray-400 shrink-0 transition-transform duration-200 ${openFaq === i ? "rotate-180" : ""}`}
                   />
                 </button>
                 {openFaq === i && (
-                  <div className="px-4 sm:px-5 pb-4 animate-fadeIn">
-                    <p className="text-xs sm:text-sm text-gray-500 leading-relaxed pl-7">
+                  <div className="px-5 pb-5 pt-1 animate-in fade-in duration-200">
+                    <p className="text-sm sm:text-base text-gray-600 leading-relaxed pl-8">
                       {item.a}
                     </p>
                   </div>
@@ -680,10 +505,10 @@ export default function RotatePDF() {
         </section>
 
         {/* Footer note */}
-        <p className="text-xs text-gray-400 text-center pb-8">
+        <p className="text-sm text-gray-500 font-medium text-center pb-8 border-t border-gray-200 pt-8">
           ModifyPDF — Free online PDF tools. No sign-up required.
         </p>
-      </div>
+      </article>
     </>
   );
 }

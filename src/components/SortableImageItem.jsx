@@ -3,8 +3,8 @@
 
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { X, RotateCw } from "lucide-react";
-import { useState } from "react";
+import { X, RotateCw, Move } from "lucide-react";
+import { useState, useEffect } from "react";
 
 export default function SortableImageItem({
   id,
@@ -14,6 +14,14 @@ export default function SortableImageItem({
   onRotate,
 }) {
   const [rotation, setRotation] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   const {
     attributes,
@@ -43,14 +51,27 @@ export default function SortableImageItem({
       ref={setNodeRef}
       style={style}
       {...attributes}
-      {...listeners}
+      {...(!isMobile ? listeners : {})}
       className={`
         relative bg-white border rounded-lg overflow-hidden shadow-sm
-        cursor-grab active:cursor-grabbing select-none
-        transition-shadow duration-200
-        ${isDragging ? "opacity-50 shadow-xl ring-2 ring-blue-400 z-50 scale-105" : "hover:shadow-md"}
+        ${!isMobile ? "cursor-grab active:cursor-grabbing" : "cursor-default"}
+        select-none transition-shadow duration-200
+        ${isDragging ? "opacity-50 shadow-xl ring-2 ring-[#4A70A9] z-50 scale-105 touch-none" : "hover:shadow-md"}
       `}
     >
+      {/* Mobile Move Handle — 4 arrows icon for rearrangement */}
+      {isMobile && (
+        <div
+          {...listeners}
+          className="absolute bottom-1.5 left-1.5 w-8 h-8
+                     bg-[#4A70A9] text-white rounded-full
+                     flex items-center justify-center shadow-lg z-20
+                     cursor-grab active:cursor-grabbing touch-none"
+          title="Drag to rearrange"
+        >
+          <Move size={16} />
+        </div>
+      )}
       {/* Remove button — larger tap target on mobile */}
       <button
         onClick={(e) => {

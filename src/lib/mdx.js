@@ -1,8 +1,10 @@
+// src/lib/mdx.js
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import readingTime from "reading-time";
 
+// ✅ FINAL FIX: "content/blog" is now "content/blogs" to match your folder name exactly.
 const blogsDir = path.join(process.cwd(), "content/blogs");
 
 export function getAllPosts() {

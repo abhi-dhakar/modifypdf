@@ -1,6 +1,4 @@
-// src/lib/jpgToPdf.js
-
-import { PDFDocument } from "pdf-lib";
+import { PDFDocument, degrees } from "pdf-lib";
 
 const PAGE_SIZES = {
   fit: null,
@@ -19,11 +17,22 @@ const PAGE_SIZES = {
 };
 
 export async function jpgToPDF(imageFiles, settings = {}) {
-  const { pageSize = "fit", orientation = "auto", margin = 0 } = settings;
+  const {
+    pageSize = "fit",
+    orientation = "auto",
+    margin = 0,
+    rotations = {},
+  } = settings;
 
   const pdfDoc = await PDFDocument.create();
 
-  for (const file of imageFiles) {
+  for (let i = 0; i < imageFiles.length; i++) {
+    const file = imageFiles[i];
+    // The UI uses clockwise rotation, while pdf-lib uses counter-clockwise.
+    // We map clockwise to counter-clockwise here.
+    const userRotation = rotations[i] || 0;
+    const rotation = (360 - (userRotation % 360)) % 360;
+
     const arrayBuffer = await file.arrayBuffer();
     const uint8 = new Uint8Array(arrayBuffer);
 
@@ -45,17 +54,22 @@ export async function jpgToPDF(imageFiles, settings = {}) {
     const imgWidth = image.width;
     const imgHeight = image.height;
 
+    // Calculate effective dimensions based on rotation
+    const is90Step = rotation === 90 || rotation === 270;
+    const boxWidth = is90Step ? imgHeight : imgWidth;
+    const boxHeight = is90Step ? imgWidth : imgHeight;
+
     let pageWidth, pageHeight;
 
     if (pageSize === "fit") {
-      pageWidth = imgWidth + margin * 2;
-      pageHeight = imgHeight + margin * 2;
+      pageWidth = boxWidth + margin * 2;
+      pageHeight = boxHeight + margin * 2;
     } else {
       const size = PAGE_SIZES[pageSize] || PAGE_SIZES.a4;
 
       if (
         orientation === "landscape" ||
-        (orientation === "auto" && imgWidth > imgHeight)
+        (orientation === "auto" && boxWidth > boxHeight)
       ) {
         pageWidth = size.height;
         pageHeight = size.width;
@@ -76,22 +90,43 @@ export async function jpgToPDF(imageFiles, settings = {}) {
       drawWidth = imgWidth;
       drawHeight = imgHeight;
     } else {
-      const scaleX = availWidth / imgWidth;
-      const scaleY = availHeight / imgHeight;
+      const scaleX = availWidth / boxWidth;
+      const scaleY = availHeight / boxHeight;
       const scale = Math.min(scaleX, scaleY);
 
       drawWidth = imgWidth * scale;
       drawHeight = imgHeight * scale;
     }
 
-    const x = (pageWidth - drawWidth) / 2;
-    const y = (pageHeight - drawHeight) / 2;
+    // Bounding Box dimensions after scaling
+    const finalBoxWidth = is90Step ? drawHeight : drawWidth;
+    const finalBoxHeight = is90Step ? drawWidth : drawHeight;
+
+    // Center of the bounding box on the page
+    const bx = (pageWidth - finalBoxWidth) / 2;
+    const by = (pageHeight - finalBoxHeight) / 2;
+
+    // Calculate drawing (x, y) to pivot around the correct corner for pdf-lib
+    let x = bx;
+    let y = by;
+
+    if (rotation === 90) {
+      x = bx + finalBoxWidth;
+      y = by;
+    } else if (rotation === 180) {
+      x = bx + finalBoxWidth;
+      y = by + finalBoxHeight;
+    } else if (rotation === 270) {
+      x = bx;
+      y = by + finalBoxHeight;
+    }
 
     page.drawImage(image, {
       x,
       y,
       width: drawWidth,
       height: drawHeight,
+      rotate: degrees(rotation),
     });
   }
 

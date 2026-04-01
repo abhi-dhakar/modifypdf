@@ -3,7 +3,7 @@
 
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { X } from "lucide-react";
+import { X, Move } from "lucide-react";
 import dynamic from "next/dynamic";
 
 const PdfPreview = dynamic(() => import("./PdfPreview"), {
@@ -36,8 +36,9 @@ export default function SortableItem({ id, file, index, onRemove }) {
       {...listeners}
       className={`
         relative bg-white border rounded-lg p-2 sm:p-3 shadow-sm
-        cursor-grab active:cursor-grabbing select-none
-        transition-shadow duration-200 overflow-hidden
+        select-none overflow-hidden
+        transition-all duration-200
+        cursor-grab active:cursor-grabbing
         ${
           isDragging
             ? "opacity-50 shadow-xl ring-2 ring-blue-400 z-50 scale-105"
@@ -45,6 +46,21 @@ export default function SortableItem({ id, file, index, onRemove }) {
         }
       `}
     >
+      {/* 🔥 MOBILE ONLY DRAG HANDLE */}
+      <div
+        className="
+          absolute top-1.5 left-1.5 z-20
+          p-1.5 rounded-md bg-white/90 backdrop-blur
+          flex items-center justify-center
+          sm:hidden   /* 👈 ONLY MOBILE */
+        "
+        onPointerDown={(e) => e.stopPropagation()}
+        {...attributes}
+        {...listeners}
+      >
+        <Move size={16} className="touch-none" />
+      </div>
+
       {/* Remove button */}
       <button
         onClick={(e) => {
@@ -52,25 +68,32 @@ export default function SortableItem({ id, file, index, onRemove }) {
           onRemove(index);
         }}
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute top-1.5 right-1.5 w-6 h-6 sm:w-7 sm:h-7
-                   bg-red-500 text-white rounded-full
-                   flex items-center justify-center hover:bg-red-600
-                   shadow-md z-20 cursor-pointer touch-manipulation"
+        className="
+          absolute top-1.5 right-1.5 w-6 h-6 sm:w-7 sm:h-7
+          bg-red-500 text-white rounded-full
+          flex items-center justify-center hover:bg-red-600
+          shadow-md z-20 cursor-pointer touch-manipulation
+        "
       >
         <X size={12} />
       </button>
 
       {/* Order badge */}
       <div
-        className="absolute top-1.5 left-1.5 w-6 h-6 sm:w-7 sm:h-7
-                      bg-blue-600 text-white rounded-full
-                      flex items-center justify-center text-xs font-bold z-10"
+        className="
+    absolute top-1.5
+    left-8 sm:left-1.5   /* 👈 mobile right of icon, desktop back to left */
+    w-6 h-6 sm:w-7 sm:h-7
+    bg-blue-600 text-white rounded-full
+    flex items-center justify-center text-xs font-bold
+    z-30
+  "
       >
         {index + 1}
       </div>
 
       {/* PDF Preview */}
-      <div className="mt-5 sm:mt-6 pointer-events-none">
+      <div className="mt-6 sm:mt-7 pointer-events-none">
         <PdfPreview file={file} />
       </div>
 

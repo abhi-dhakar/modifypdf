@@ -1,6 +1,7 @@
+// src/app/blog/page.js
 import Link from "next/link";
 import { getAllPosts } from "@/lib/mdx";
-import { BookOpen, Clock, ArrowRight, Tag } from "lucide-react";
+import { BookOpen, Clock, ArrowRight, Tag, Star } from "lucide-react";
 
 export default function BlogPage() {
   const posts = getAllPosts();
@@ -10,15 +11,17 @@ export default function BlogPage() {
   return (
     <div className="max-w-4xl mx-auto">
       {/* Header */}
-      <div className="mb-10">
+      <div className="mb-10 mt-8 sm:mt-0">
         <div
           className="inline-flex items-center gap-2 bg-blue-50 text-blue-600
-                        text-xs font-semibold px-3 py-1.5 rounded-full mb-4"
+                        text-sm font-semibold px-4 py-2 rounded-full mb-5"
         >
-          <BookOpen size={13} /> PDF Guides & Tutorials
+          <BookOpen size={16} /> PDF Guides & Tutorials
         </div>
-        <h1 className="text-3xl font-bold text-gray-900 mb-3">Blog</h1>
-        <p className="text-gray-500 text-sm max-w-lg">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3 tracking-tight">
+          ModifyPDF Blog
+        </h1>
+        <p className="text-gray-600 text-base sm:text-lg max-w-2xl leading-relaxed">
           Practical guides to help you work smarter with PDF files. Free tips,
           tutorials, and tool walkthroughs.
         </p>
@@ -26,30 +29,36 @@ export default function BlogPage() {
 
       {/* Featured post */}
       {featured && (
-        <Link href={`/blog/${featured.slug}`} className="block mb-10 group">
+        <Link
+          href={`/blog/${featured.slug}`}
+          className="block mb-12 group"
+          aria-label={`Read featured post: ${featured.title}`}
+        >
           <div
             className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl
-                          p-7 text-white hover:shadow-lg transition-shadow"
+                          p-8 sm:p-10 text-white hover:shadow-xl transition-all duration-300"
           >
             <div
               className="inline-flex items-center gap-2 bg-white/20 text-white
-                            text-xs font-medium px-3 py-1 rounded-full mb-4"
+                            text-sm font-bold px-4 py-1.5 rounded-full mb-5"
             >
-              ⭐ Featured Post
+              {/* ✅ FIXED: Replaced emoji with icon */}
+              <Star size={14} className="fill-white" /> Featured Post
             </div>
             <h2
-              className="text-xl sm:text-2xl font-bold mb-3 group-hover:underline
-                           underline-offset-2"
+              className="text-2xl sm:text-3xl font-bold mb-4 group-hover:underline
+                           underline-offset-4 decoration-2"
             >
               {featured.title}
             </h2>
-            <p className="text-blue-100 text-sm leading-relaxed mb-5 max-w-2xl">
+            <p className="text-blue-100 text-base leading-relaxed mb-6 max-w-2xl">
               {featured.excerpt}
             </p>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4 text-xs text-blue-200">
-                <span className="flex items-center gap-1">
-                  <Clock size={12} /> {featured.readingTime}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              {/* ✅ FIXED: Increased font sizes for mobile */}
+              <div className="flex items-center gap-4 text-sm text-blue-200">
+                <span className="flex items-center gap-1.5">
+                  <Clock size={14} /> {featured.readingTime}
                 </span>
                 <span>
                   {new Date(featured.date).toLocaleDateString("en-IN", {
@@ -60,10 +69,10 @@ export default function BlogPage() {
                 </span>
               </div>
               <div
-                className="flex items-center gap-1 text-sm font-medium text-white
-                              group-hover:gap-2 transition-all"
+                className="flex items-center gap-1.5 text-base font-bold text-white
+                              group-hover:gap-2.5 transition-all"
               >
-                Read more <ArrowRight size={15} />
+                Read more <ArrowRight size={18} />
               </div>
             </div>
           </div>
@@ -73,52 +82,44 @@ export default function BlogPage() {
       {/* Rest of posts */}
       {rest.length > 0 && (
         <>
-          <h2 className="text-base font-semibold text-gray-700 mb-4">
-            All Articles
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+          <h2 className="text-xl font-bold text-gray-900 mb-6">All Articles</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-12">
             {rest.map((post) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="bg-white border border-gray-200 rounded-xl p-5
-                           hover:shadow-sm hover:border-blue-200 transition-all group"
+                className="bg-white border border-gray-200 rounded-2xl p-6
+                           hover:shadow-md hover:border-blue-300 transition-all group min-h-[48px]"
+                aria-label={`Read article: ${post.title}`}
               >
-                {/* Tag */}
                 {post.tag && (
                   <div
-                    className="inline-flex items-center gap-1 bg-blue-50 text-blue-600
-                                  text-xs font-medium px-2.5 py-1 rounded-full mb-3"
+                    className="inline-flex items-center gap-1.5 bg-blue-50 text-blue-600
+                                  text-xs font-bold px-3 py-1 rounded-full mb-4"
                   >
-                    <Tag size={10} /> {post.tag}
+                    <Tag size={12} /> {post.tag}
                   </div>
                 )}
                 <h3
-                  className="font-semibold text-gray-800 text-sm sm:text-base mb-2
+                  className="font-bold text-gray-900 text-lg mb-2
                                group-hover:text-blue-600 transition-colors leading-snug"
                 >
                   {post.title}
                 </h3>
-                <p className="text-xs text-gray-500 leading-relaxed mb-4 line-clamp-2">
+                <p className="text-sm text-gray-600 leading-relaxed mb-5 line-clamp-2">
                   {post.excerpt}
                 </p>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3 text-xs text-gray-400">
-                    <span className="flex items-center gap-1">
-                      <Clock size={11} /> {post.readingTime}
-                    </span>
-                    <span>
-                      {new Date(post.date).toLocaleDateString("en-IN", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                      })}
+                {/* ✅ FIXED: Increased font sizes & better spacing */}
+                <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+                  <div className="flex items-center gap-3 text-sm text-gray-500 font-medium">
+                    <span className="flex items-center gap-1.5">
+                      <Clock size={14} /> {post.readingTime}
                     </span>
                   </div>
                   <ArrowRight
-                    size={14}
-                    className="text-gray-300 group-hover:text-blue-500
-                                                    transition-colors"
+                    size={16}
+                    className="text-gray-300 group-hover:text-blue-500 group-hover:translate-x-1
+                                                    transition-all"
                   />
                 </div>
               </Link>
@@ -128,9 +129,9 @@ export default function BlogPage() {
       )}
 
       {/* Footer note */}
-      <p className="text-xs text-gray-400 text-center pb-8">
-        ModifyPDF — Free online PDF tools. No sign-up required.
-      </p>
+      <footer className="text-sm text-gray-500 text-center pb-12 pt-8 border-t border-gray-200">
+        © {new Date().getFullYear()} ModifyPDF — Free online PDF tools.
+      </footer>
     </div>
   );
 }

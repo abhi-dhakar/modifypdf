@@ -11,7 +11,6 @@ import {
   ShieldCheck,
   Zap,
   Smartphone,
-  Star,
   ImagePlus,
   SlidersHorizontal,
   Download,
@@ -20,8 +19,9 @@ import {
   Layers,
   RotateCw,
   Maximize2,
+  Image as ImageIcon,
+  Settings2,
 } from "lucide-react";
-
 
 export default function JpgToPDF() {
   const [files, setFiles] = useState([]);
@@ -87,8 +87,8 @@ export default function JpgToPDF() {
       icon: Zap,
       title: "Lightning Fast",
       desc: "Convert dozens of images to PDF in just seconds.",
-      color: "text-yellow-600",
-      bg: "bg-yellow-50",
+      color: "text-amber-600",
+      bg: "bg-amber-50",
     },
     {
       icon: Layers,
@@ -124,56 +124,67 @@ export default function JpgToPDF() {
     <>
       <ToolLayout
         title="JPG to PDF"
-        description="Convert JPG and PNG images into a PDF document."
+        description="Convert JPG and PNG images into a PDF document instantly."
       >
         {/* Upload area */}
         <div
           {...getRootProps()}
           className={`
-            border-2 border-dashed rounded-xl cursor-pointer
-            p-8 sm:p-12 lg:p-16 text-center
-            transition-colors duration-200
+            border-2 border-dashed rounded-2xl cursor-pointer
+            p-8 sm:p-14 lg:p-20 text-center flex flex-col items-center justify-center
+            transition-colors duration-200 min-h-[250px]
             ${
               isDragActive
-                ? "border-blue-500 bg-blue-50"
-                : "border-blue-400 bg-gray-100 hover:bg-gray-50"
+                ? "border-[#4A70A9] bg-blue-50"
+                : "border-gray-300 bg-gray-50 hover:bg-gray-100"
             }
           `}
         >
-          <input {...getInputProps()} />
-          <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">🖼️</div>
-          <p className="font-medium text-sm sm:text-base">
+          <input {...getInputProps()} aria-label="Upload Images" />
+          <div className="w-16 h-16 bg-white border border-gray-200 text-[#4A70A9] rounded-2xl flex items-center justify-center mb-4 shadow-sm group-hover:scale-105 transition-transform duration-300">
+            <ImageIcon size={30} strokeWidth={2} />
+          </div>
+          <p className="font-bold text-lg sm:text-xl text- mb-2">
             {files.length > 0 ? "Add more images" : "Drag & drop images here"}
           </p>
-          <p className="text-gray-500 mt-2 text-xs sm:text-sm">
-            Supports JPG, JPEG, PNG
+          <p className="text-gray-500 text-sm sm:text-base">
+            Supports JPG, JPEG, and PNG
           </p>
-          <p className="sm:hidden text-xs text-blue-500 mt-3 font-medium">
-            Tap anywhere to browse
-          </p>
+          <button className="mt-6 bg-[#4A70A9] text-white px-8 py-3 rounded-xl text-sm sm:text-base font-bold shadow-md pointer-events-none min-h-[48px]">
+            {files.length > 0 ? "Select More Images" : "Select Images"}
+          </button>
         </div>
 
         {/* Sortable image list */}
-        <SortableImageList
-          files={files}
-          setFiles={setFiles}
-          rotations={rotations}
-          setRotations={setRotations}
-        />
+        <div className="mt-6 text-left">
+          <SortableImageList
+            files={files}
+            setFiles={setFiles}
+            rotations={rotations}
+            setRotations={setRotations}
+          />
+        </div>
 
         {/* Settings */}
         {files.length > 0 && (
-          <div className="mt-6 bg-white border rounded-lg p-4 sm:p-5">
-            <p className="text-sm font-medium text-gray-700 mb-4">Settings</p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="mt-6 bg-white border border-gray-200 shadow-sm rounded-2xl p-5 sm:p-6 text-left animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="flex items-center gap-2 mb-4">
+              <Settings2 size={20} className="text-[#4A70A9]" />
+              <p className="text-base font-bold text-gray-900">
+                Document Settings
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               <div>
-                <label className="text-xs text-gray-500 block mb-1">
+                <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-2">
                   Page Size
                 </label>
+                {/* ✅ FIXED: text-base to prevent iOS Auto-zoom & min-h-[48px] */}
                 <select
                   value={pageSize}
                   onChange={(e) => setPageSize(e.target.value)}
-                  className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#4A70A9] bg-white min-h-[48px]"
                 >
                   <optgroup label="Auto">
                     <option value="fit">Fit to Image</option>
@@ -191,26 +202,19 @@ export default function JpgToPDF() {
                     <option value="letter">Letter — 8.5 × 11 in</option>
                     <option value="legal">Legal — 8.5 × 14 in</option>
                     <option value="tabloid">Tabloid — 11 × 17 in</option>
-                    <option value="executive">
-                      Executive — 7.25 × 10.5 in
-                    </option>
-                  </optgroup>
-                  <optgroup label="Photo Sizes">
-                    <option value="photo4x6">Photo 4 × 6 in</option>
-                    <option value="photo5x7">Photo 5 × 7 in</option>
-                    <option value="postcard">Postcard — 100 × 148 mm</option>
                   </optgroup>
                 </select>
               </div>
 
               <div>
-                <label className="text-xs text-gray-500 block mb-1">
+                <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-2">
                   Orientation
                 </label>
+                {/* ✅ FIXED: text-base to prevent iOS Auto-zoom & min-h-[48px] */}
                 <select
                   value={orientation}
                   onChange={(e) => setOrientation(e.target.value)}
-                  className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#4A70A9] bg-white min-h-[48px] disabled:bg-gray-100 disabled:text-gray-400"
                   disabled={pageSize === "fit"}
                 >
                   <option value="auto">Auto (based on image)</option>
@@ -220,46 +224,59 @@ export default function JpgToPDF() {
               </div>
 
               <div>
-                <label className="text-xs text-gray-500 block mb-1">
-                  Margin: {margin}px
+                <label className="flex justify-between text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+                  <span>Margin</span>
+                  <span className="text-black bg-blue-200 px-2 py-0.5 rounded-md">
+                    {margin}px
+                  </span>
                 </label>
-                <input
-                  type="range"
-                  min="0"
-                  max="50"
-                  value={margin}
-                  onChange={(e) => setMargin(Number(e.target.value))}
-                  className="w-full mt-1"
-                />
-                <div className="flex justify-between text-[10px] text-gray-400">
-                  <span>None</span>
-                  <span>Large</span>
+                <div className="py-2">
+                  {/* ✅ FIXED: Larger padding area for slider touch target */}
+                  <input
+                    type="range"
+                    min="0"
+                    max="50"
+                    value={margin}
+                    onChange={(e) => setMargin(Number(e.target.value))}
+                    className="w-full accent-[#4A70A9] h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                  />
+                  <div className="flex justify-between text-[11px] font-bold text-gray-400 mt-2 uppercase">
+                    <span>None</span>
+                    <span>Large</span>
+                  </div>
                 </div>
               </div>
             </div>
 
             {pageSize !== "fit" && (
-              <p className="text-xs text-gray-400 mt-3">
-                📐{" "}
-                {orientation === "landscape"
-                  ? "Landscape"
-                  : orientation === "portrait"
-                    ? "Portrait"
-                    : "Auto orientation"}{" "}
-                — images will be centered and scaled to fit within the page
-              </p>
+              <div className="mt-4 bg-blue-50 border border-blue-100 rounded-lg p-3 flex items-start gap-2">
+                <Maximize2
+                  size={16}
+                  className="text-[#4A70A9] shrink-0 mt-0.5"
+                />
+                <p className="text-sm font-medium text-[#4A70A9]">
+                  {orientation === "landscape"
+                    ? "Landscape"
+                    : orientation === "portrait"
+                      ? "Portrait"
+                      : "Auto orientation"}{" "}
+                  — images will be centered and scaled to fit neatly within the
+                  selected page size.
+                </p>
+              </div>
             )}
           </div>
         )}
 
         {/* Convert button */}
         {files.length > 0 && (
-          <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
+          <div className="mt-6 flex flex-col sm:flex-row items-center gap-4">
+            {/* ✅ FIXED: Big touch target min-h-[54px] */}
             <button
               onClick={handleConvert}
-              className="bg-blue-600 text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg
-                         hover:bg-blue-700 font-medium transition-colors touch-manipulation
-                         text-sm sm:text-base"
+              className="w-full sm:w-auto bg-[#4A70A9] text-white px-8 py-4 rounded-xl shadow-md min-h-[54px]
+                         hover:bg-[#3a5a80] font-bold transition-all touch-manipulation active:scale-[0.98]
+                         text-base flex items-center justify-center gap-2"
             >
               Convert {files.length} Image{files.length !== 1 ? "s" : ""} to PDF
             </button>
@@ -268,23 +285,23 @@ export default function JpgToPDF() {
                 setFiles([]);
                 setRotations({});
               }}
-              className="text-gray-500 hover:text-red-500 text-sm underline transition-colors touch-manipulation"
+              className="text-gray-500 hover:text-red-600 font-bold text-sm underline transition-colors touch-manipulation min-h-[48px] px-4"
             >
-              Clear all
+              Clear all images
             </button>
           </div>
         )}
       </ToolLayout>
 
-      {/* ── SEO Content Section ── */}
-      <div className="max-w-5xl mx-auto mt-12 sm:mt-16 px-1">
+      {/* ━━ SEO Content Section ━━ */}
+      <article className="max-w-5xl mx-auto mt-12 sm:mt-16 px-4">
         {/* How it works */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             How to Convert JPG to PDF
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {[
               {
                 icon: ImagePlus,
@@ -293,41 +310,6 @@ export default function JpgToPDF() {
                 desc: "Drag & drop your JPG or PNG files, or tap to browse. Add as many as you need.",
                 color: "text-blue-600",
                 bg: "bg-blue-50",
-                svg: (
-                  <svg
-                    viewBox="0 0 80 60"
-                    className="w-16 h-12 mx-auto mb-3 opacity-80"
-                  >
-                    <rect
-                      x="5"
-                      y="10"
-                      width="45"
-                      height="40"
-                      rx="4"
-                      fill="#dbeafe"
-                      stroke="#93c5fd"
-                      strokeWidth="2"
-                    />
-                    <rect
-                      x="20"
-                      y="18"
-                      width="45"
-                      height="40"
-                      rx="4"
-                      fill="#bfdbfe"
-                      stroke="#60a5fa"
-                      strokeWidth="2"
-                    />
-                    <circle cx="18" cy="25" r="5" fill="#93c5fd" />
-                    <path
-                      d="M10 42 L22 30 L32 40 L42 28 L55 42"
-                      stroke="#60a5fa"
-                      strokeWidth="2"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ),
               },
               {
                 icon: SlidersHorizontal,
@@ -336,67 +318,6 @@ export default function JpgToPDF() {
                 desc: "Drag to reorder pages, rotate images, and choose your page size and margin.",
                 color: "text-purple-600",
                 bg: "bg-purple-50",
-                svg: (
-                  <svg
-                    viewBox="0 0 80 60"
-                    className="w-16 h-12 mx-auto mb-3 opacity-80"
-                  >
-                    <rect
-                      x="8"
-                      y="8"
-                      width="28"
-                      height="36"
-                      rx="3"
-                      fill="#ede9fe"
-                      stroke="#a78bfa"
-                      strokeWidth="2"
-                    />
-                    <rect
-                      x="44"
-                      y="16"
-                      width="28"
-                      height="36"
-                      rx="3"
-                      fill="#ddd6fe"
-                      stroke="#8b5cf6"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M36 26 L44 26"
-                      stroke="#8b5cf6"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      markerEnd="url(#arr)"
-                    />
-                    <line
-                      x1="14"
-                      y1="20"
-                      x2="30"
-                      y2="20"
-                      stroke="#a78bfa"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="14"
-                      y1="26"
-                      x2="30"
-                      y2="26"
-                      stroke="#a78bfa"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="14"
-                      y1="32"
-                      x2="24"
-                      y2="32"
-                      stroke="#a78bfa"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ),
               },
               {
                 icon: Download,
@@ -405,78 +326,28 @@ export default function JpgToPDF() {
                 desc: "Click convert and instantly download your images merged into a single PDF.",
                 color: "text-green-600",
                 bg: "bg-green-50",
-                svg: (
-                  <svg
-                    viewBox="0 0 80 60"
-                    className="w-16 h-12 mx-auto mb-3 opacity-80"
-                  >
-                    <rect
-                      x="15"
-                      y="5"
-                      width="38"
-                      height="48"
-                      rx="4"
-                      fill="#dcfce7"
-                      stroke="#86efac"
-                      strokeWidth="2"
-                    />
-                    <rect
-                      x="20"
-                      y="5"
-                      width="38"
-                      height="48"
-                      rx="4"
-                      fill="#bbf7d0"
-                      stroke="#4ade80"
-                      strokeWidth="2"
-                    />
-                    <line
-                      x1="39"
-                      y1="18"
-                      x2="39"
-                      y2="36"
-                      stroke="#16a34a"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M31 30 L39 38 L47 30"
-                      stroke="#16a34a"
-                      strokeWidth="2.5"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <line
-                      x1="30"
-                      y1="42"
-                      x2="48"
-                      y2="42"
-                      stroke="#16a34a"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ),
               },
             ].map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.step}
-                  className={`bg-white border rounded-xl p-5 text-center`}
+                  className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 text-center hover:shadow-md transition-shadow"
                 >
-                  {item.svg}
                   <div
-                    className={`inline-flex items-center gap-1.5 ${item.bg} ${item.color} text-xs font-bold px-3 py-1 rounded-full mb-3`}
+                    className={`w-14 h-14 mx-auto ${item.bg} ${item.color} rounded-full flex items-center justify-center mb-4`}
                   >
-                    <Icon size={12} />
+                    <Icon size={28} />
+                  </div>
+                  <div
+                    className={`inline-flex items-center gap-1.5 ${item.bg} ${item.color} text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide`}
+                  >
                     Step {item.step}
                   </div>
-                  <h3 className="font-semibold text-gray-800 text-sm sm:text-base mb-1">
+                  <h3 className="font-bold text-gray-900 text-lg mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-gray-500">
+                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -486,32 +357,34 @@ export default function JpgToPDF() {
         </section>
 
         {/* Features */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-2 text-center">
-            Why Use ModifyPDF?
-          </h2>
-          <p className="text-gray-500 text-sm text-center mb-6">
-            The fastest and most flexible free JPG to PDF converter online.
-          </p>
+        <section className="mb-12 sm:mb-16">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              Why Use ModifyPDF?
+            </h2>
+            <p className="text-gray-600 text-base sm:text-lg">
+              The fastest and most flexible free JPG to PDF converter online.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {features.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="bg-white border rounded-xl p-4 flex gap-3 items-start hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 rounded-2xl p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} p-2.5 rounded-lg shrink-0`}
+                    className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center shrink-0`}
                   >
-                    <Icon size={18} />
+                    <Icon size={24} />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-800 text-sm sm:text-base mb-0.5">
+                    <h3 className="font-bold text-gray-900 text-base mb-1">
                       {item.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-gray-500">
+                    <p className="text-sm text-gray-600 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -521,256 +394,37 @@ export default function JpgToPDF() {
           </div>
         </section>
 
-        {/* Use cases */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
-            Popular Use Cases
-          </h2>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {[
-              {
-                svg: (
-                  <svg viewBox="0 0 48 48" className="w-10 h-10 mx-auto mb-2">
-                    <rect
-                      x="6"
-                      y="4"
-                      width="36"
-                      height="40"
-                      rx="4"
-                      fill="#dbeafe"
-                      stroke="#93c5fd"
-                      strokeWidth="2"
-                    />
-                    <line
-                      x1="13"
-                      y1="16"
-                      x2="35"
-                      y2="16"
-                      stroke="#60a5fa"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="13"
-                      y1="22"
-                      x2="35"
-                      y2="22"
-                      stroke="#60a5fa"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="13"
-                      y1="28"
-                      x2="25"
-                      y2="28"
-                      stroke="#60a5fa"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="34" cy="34" r="8" fill="#3b82f6" />
-                    <line
-                      x1="34"
-                      y1="30"
-                      x2="34"
-                      y2="34"
-                      stroke="white"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="34" cy="36" r="1" fill="white" />
-                  </svg>
-                ),
-                label: "Scan to PDF",
-                desc: "Turn scanned photos into shareable PDFs",
-              },
-              {
-                svg: (
-                  <svg viewBox="0 0 48 48" className="w-10 h-10 mx-auto mb-2">
-                    <rect
-                      x="4"
-                      y="8"
-                      width="18"
-                      height="14"
-                      rx="2"
-                      fill="#bbf7d0"
-                      stroke="#4ade80"
-                      strokeWidth="1.5"
-                    />
-                    <rect
-                      x="26"
-                      y="8"
-                      width="18"
-                      height="14"
-                      rx="2"
-                      fill="#bbf7d0"
-                      stroke="#4ade80"
-                      strokeWidth="1.5"
-                    />
-                    <rect
-                      x="4"
-                      y="26"
-                      width="18"
-                      height="14"
-                      rx="2"
-                      fill="#bbf7d0"
-                      stroke="#4ade80"
-                      strokeWidth="1.5"
-                    />
-                    <rect
-                      x="26"
-                      y="26"
-                      width="18"
-                      height="14"
-                      rx="2"
-                      fill="#bbf7d0"
-                      stroke="#4ade80"
-                      strokeWidth="1.5"
-                    />
-                    <path
-                      d="M22 18 L26 18"
-                      stroke="#16a34a"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M22 33 L26 33"
-                      stroke="#16a34a"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ),
-                label: "Photo Albums",
-                desc: "Combine holiday or event photos",
-              },
-              {
-                svg: (
-                  <svg viewBox="0 0 48 48" className="w-10 h-10 mx-auto mb-2">
-                    <rect
-                      x="8"
-                      y="6"
-                      width="32"
-                      height="36"
-                      rx="3"
-                      fill="#ede9fe"
-                      stroke="#a78bfa"
-                      strokeWidth="2"
-                    />
-                    <rect
-                      x="14"
-                      y="12"
-                      width="20"
-                      height="12"
-                      rx="2"
-                      fill="#ddd6fe"
-                    />
-                    <line
-                      x1="14"
-                      y1="28"
-                      x2="34"
-                      y2="28"
-                      stroke="#a78bfa"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="14"
-                      y1="33"
-                      x2="28"
-                      y2="33"
-                      stroke="#a78bfa"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ),
-                label: "Portfolios",
-                desc: "Package artwork and design work",
-              },
-              {
-                svg: (
-                  <svg viewBox="0 0 48 48" className="w-10 h-10 mx-auto mb-2">
-                    <rect
-                      x="6"
-                      y="8"
-                      width="36"
-                      height="28"
-                      rx="3"
-                      fill="#fef9c3"
-                      stroke="#fde047"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M14 22 L20 16 L26 22 L34 14"
-                      stroke="#ca8a04"
-                      strokeWidth="2"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="14" cy="22" r="2" fill="#ca8a04" />
-                    <line
-                      x1="10"
-                      y1="40"
-                      x2="38"
-                      y2="40"
-                      stroke="#fde047"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ),
-                label: "Reports",
-                desc: "Screenshots and charts into reports",
-              },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="bg-white border rounded-xl p-4 text-center hover:shadow-sm transition-shadow"
-              >
-                {item.svg}
-                <p className="font-semibold text-gray-800 text-xs sm:text-sm">
-                  {item.label}
-                </p>
-                <p className="text-xs text-gray-400 mt-1 hidden sm:block">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* FAQ */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             Frequently Asked Questions
           </h2>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 max-w-3xl mx-auto">
             {faqs.map((item, i) => (
               <div
                 key={i}
-                className="bg-white border rounded-xl overflow-hidden"
+                className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between gap-3
-                             px-4 sm:px-5 py-4 text-left touch-manipulation"
+                  // ✅ FIXED: Touch Target min-h-[54px]
+                  className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left touch-manipulation min-h-[54px]"
+                  aria-expanded={openFaq === i}
                 >
                   <div className="flex items-center gap-3">
-                    <FileImage size={16} className="text-blue-500 shrink-0" />
-                    <span className="font-medium text-sm sm:text-base text-gray-800">
+                    <FileImage size={20} className="text-blue-500 shrink-0" />
+                    <span className="font-bold text-base text-gray-900">
                       {item.q}
                     </span>
                   </div>
                   <ChevronDown
-                    size={18}
+                    size={20}
                     className={`text-gray-400 shrink-0 transition-transform duration-200 ${openFaq === i ? "rotate-180" : ""}`}
                   />
                 </button>
                 {openFaq === i && (
-                  <div className="px-4 sm:px-5 pb-4 animate-fadeIn">
-                    <p className="text-xs sm:text-sm text-gray-500 leading-relaxed pl-7">
+                  <div className="px-5 pb-5 pt-1 animate-in fade-in duration-200">
+                    <p className="text-sm sm:text-base text-gray-600 leading-relaxed pl-8">
                       {item.a}
                     </p>
                   </div>
@@ -781,10 +435,10 @@ export default function JpgToPDF() {
         </section>
 
         {/* Footer note */}
-        <p className="text-xs text-gray-400 text-center pb-8">
+        <p className="text-sm text-gray-500 font-medium text-center pb-8 border-t border-gray-200 pt-8">
           ModifyPDF — Free online PDF tools. No sign-up required.
         </p>
-      </div>
+      </article>
     </>
   );
 }

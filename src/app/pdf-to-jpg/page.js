@@ -6,10 +6,6 @@ import { useRouter } from "next/navigation";
 import { useDropzone } from "react-dropzone";
 import ToolLayout from "@/components/ToolLayout";
 import dynamic from "next/dynamic";
-
-const PageSelector = dynamic(() => import("@/components/PageSelector"), {
-  ssr: false,
-});
 import { setStoredFiles, setPdfToJpgSettings } from "@/lib/fileStore";
 import {
   ShieldCheck,
@@ -23,8 +19,18 @@ import {
   BookImage,
   ScanLine,
   Monitor,
+  UploadCloud,
+  File as FileIcon,
+  Settings2,
+  Image as ImageIcon,
+  CheckSquare,
+  Download,
 } from "lucide-react";
 
+
+const PageSelector = dynamic(() => import("@/components/PageSelector"), {
+  ssr: false,
+});
 
 export default function PdfToJPG() {
   const [file, setFile] = useState(null);
@@ -103,8 +109,8 @@ export default function PdfToJPG() {
       icon: Zap,
       title: "Fast Conversion",
       desc: "Convert entire PDF documents to images in seconds.",
-      color: "text-yellow-600",
-      bg: "bg-yellow-50",
+      color: "text-amber-600",
+      bg: "bg-amber-50",
     },
     {
       icon: SlidersHorizontal,
@@ -143,7 +149,7 @@ export default function PdfToJPG() {
     },
     {
       q: "What resolution should I choose?",
-      a: "144 DPI (2x) is recommended for most uses. Choose 288 DPI (4x) for printing or presentations where sharpness is critical.",
+      a: "144 DPI (Medium) is recommended for most uses. Choose 288 DPI (HD) for printing or presentations where sharpness is critical.",
     },
     {
       q: "Can I convert only specific pages?",
@@ -156,10 +162,6 @@ export default function PdfToJPG() {
     {
       q: "Will the converted images have watermarks?",
       a: "Never. ModifyPDF is completely free with no watermarks, no sign-up, and no limits on conversions.",
-    },
-    {
-      q: "Can I convert a PDF to JPG on my phone?",
-      a: "Yes! ModifyPDF is fully optimized for mobile browsers on iOS and Android. No app download required.",
     },
   ];
 
@@ -189,8 +191,8 @@ export default function PdfToJPG() {
       icon: Monitor,
       label: "Web Use",
       desc: "Embed PDF content directly on websites",
-      color: "text-yellow-600",
-      bg: "bg-yellow-50",
+      color: "text-amber-600",
+      bg: "bg-amber-50",
     },
   ];
 
@@ -198,492 +200,347 @@ export default function PdfToJPG() {
     <>
       <ToolLayout
         title="PDF to JPG"
-        description="Convert PDF pages to high-quality JPG or PNG images."
+        description="Convert PDF pages to high-quality JPG or PNG images instantly."
       >
         {/* Upload area */}
-        {!file ? (
-          <div
-            {...getRootProps()}
-            className={`
-              border-2 border-dashed rounded-xl cursor-pointer
-              p-8 sm:p-12 lg:p-16 text-center
-              transition-colors duration-200
-              ${
-                isDragActive
-                  ? "border-blue-500 bg-blue-50"
-                  : "border-blue-400 bg-gray-100 hover:bg-gray-50"
-              }
-            `}
-          >
-            <input {...getInputProps()} />
-            <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">📄</div>
-            <p className="font-medium text-sm sm:text-base">
-              Drag & drop a PDF file here
-            </p>
-            <p className="text-gray-500 mt-2 text-xs sm:text-sm">
-              or tap to select file
-            </p>
-            <p className="sm:hidden text-xs text-blue-500 mt-3 font-medium">
-              Tap anywhere to browse
-            </p>
-          </div>
-        ) : (
-          <div className="bg-white border rounded-lg p-4 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="font-medium text-sm sm:text-base truncate">
-                {file.name}
-              </p>
-              <p className="text-xs sm:text-sm text-gray-400">
-                {(file.size / 1024 / 1024).toFixed(2)} MB
-              </p>
-            </div>
-            <button
-              onClick={removeFile}
-              className="text-red-500 hover:text-red-700 text-sm underline shrink-0 touch-manipulation"
-            >
-              Remove
-            </button>
-          </div>
-        )}
-
-        {file && (
-          <>
-            {/* Settings */}
-            <div className="mt-6 bg-white border rounded-lg p-4 sm:p-5">
-              <p className="text-sm font-medium text-gray-700 mb-4">Settings</p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-                {/* Format */}
-                <div>
-                  <label className="text-xs text-gray-500 block mb-2">
-                    Format
-                  </label>
-                  <div className="flex gap-2">
-                    {["jpg", "png"].map((f) => (
-                      <button
-                        key={f}
-                        onClick={() => setFormat(f)}
-                        className={`flex-1 py-2 rounded-lg text-sm font-medium border-2 transition-all touch-manipulation
-                          ${
-                            format === f
-                              ? "border-blue-500 bg-blue-50 text-blue-700"
-                              : "border-gray-200 hover:border-gray-400 text-gray-600"
-                          }`}
-                      >
-                        {f.toUpperCase()}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Quality */}
-                <div>
-                  <label className="text-xs text-gray-500 block mb-2">
-                    Quality: {quality}% — {getQualityLabel(quality)}
-                  </label>
-                  <input
-                    type="range"
-                    min="10"
-                    max="100"
-                    value={quality}
-                    onChange={(e) => setQuality(Number(e.target.value))}
-                    className="w-full"
-                    disabled={format === "png"}
-                  />
-                  <div className="flex justify-between text-[10px] text-gray-400 mt-1">
-                    <span>Small file</span>
-                    <span>Best quality</span>
-                  </div>
-                  {format === "png" && (
-                    <p className="text-[10px] text-gray-400 mt-1">
-                      PNG is always lossless
-                    </p>
-                  )}
-                </div>
-
-                {/* Resolution */}
-                <div>
-                  <label className="text-xs text-gray-500 block mb-2">
-                    Resolution: {scaleLabels[scale]}
-                  </label>
-                  <input
-                    type="range"
-                    min="1"
-                    max="4"
-                    step="1"
-                    value={scale}
-                    onChange={(e) => setScale(Number(e.target.value))}
-                    className="w-full"
-                  />
-                  <div className="flex justify-between text-[10px] text-gray-400 mt-1">
-                    <span>72 DPI</span>
-                    <span>288 DPI</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Convert mode */}
-            <div className="mt-6 bg-white border rounded-lg p-4">
-              <p className="text-sm font-medium text-gray-700 mb-3">
-                Pages to Convert
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <button
-                  onClick={() => handleModeChange("all")}
-                  className={`flex-1 p-3 rounded-lg border-2 text-sm font-medium transition-all text-left touch-manipulation
-                    ${
-                      convertMode === "all"
-                        ? "border-blue-500 bg-blue-50 text-blue-700"
-                        : "border-gray-200 hover:border-gray-400 text-gray-600"
-                    }`}
-                >
-                  🖼️ All Pages
-                  <span className="block text-xs font-normal mt-1 text-gray-400">
-                    Convert every page to an image
-                  </span>
-                </button>
-                <button
-                  onClick={() => handleModeChange("selected")}
-                  className={`flex-1 p-3 rounded-lg border-2 text-sm font-medium transition-all text-left touch-manipulation
-                    ${
-                      convertMode === "selected"
-                        ? "border-blue-500 bg-blue-50 text-blue-700"
-                        : "border-gray-200 hover:border-gray-400 text-gray-600"
-                    }`}
-                >
-                  ✅ Selected Pages
-                  <span className="block text-xs font-normal mt-1 text-gray-400">
-                    Pick which pages to convert
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            {/* Page selector */}
-            {convertMode === "selected" && (
-              <PageSelector
-                file={file}
-                mode="extract"
-                selectedPages={selectedPages}
-                setSelectedPages={setSelectedPages}
-              />
-            )}
-
-            {/* Convert button */}
-            <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
-              <button
-                onClick={handleConvert}
-                disabled={
-                  convertMode === "selected" && selectedPages.length === 0
+        <div className="w-full text-left">
+          {!file ? (
+            <div
+              {...getRootProps()}
+              className={`
+                border-2 border-dashed rounded-2xl cursor-pointer
+                p-10 sm:p-16 lg:p-20 text-center flex flex-col items-center justify-center
+                transition-colors duration-200 min-h-[250px]
+                ${
+                  isDragActive
+                    ? "border-[#87BAC3] bg-blue-50"
+                    : "border-gray-300 bg-gray-50 hover:bg-gray-100"
                 }
-                className={`px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg font-medium transition-colors
-                  text-sm sm:text-base touch-manipulation
-                  ${
-                    convertMode === "all" || selectedPages.length > 0
-                      ? "bg-blue-600 text-white hover:bg-blue-700"
-                      : "bg-blue-600 text-white opacity-40 cursor-not-allowed"
-                  }`}
-              >
-                {convertMode === "all"
-                  ? `Convert All Pages to ${format.toUpperCase()}`
-                  : `Convert ${selectedPages.length} Page${selectedPages.length !== 1 ? "s" : ""} to ${format.toUpperCase()}`}
-              </button>
-              <button
-                onClick={removeFile}
-                className="text-gray-500 hover:text-red-500 text-sm underline transition-colors touch-manipulation"
-              >
-                Start over
+              `}
+            >
+              <input {...getInputProps()} aria-label="Upload PDF File" />
+              <div className="w-16 h-16 bg-white border border-gray-200 text-[#87BAC3] rounded-2xl flex items-center justify-center mb-4 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                <UploadCloud size={30} strokeWidth={2} />
+              </div>
+              <p className="font-bold text-lg sm:text-xl text-gray-900 mb-2">
+                Drag & drop a PDF file here
+              </p>
+              <p className="text-gray-500 text-sm sm:text-base">
+                or click to browse
+              </p>
+              <button className="mt-6 bg-[#87BAC3] text-black px-8 py-3 rounded-xl text-sm sm:text-base font-bold shadow-md pointer-events-none min-h-[48px]">
+                Select PDF File
               </button>
             </div>
-          </>
-        )}
+          ) : (
+            <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-4 min-w-0">
+                  <div className="w-12 h-12 bg-red-50 text-red-500 rounded-xl flex items-center justify-center shrink-0">
+                    <FileIcon size={24} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-bold text-gray-900 text-base truncate">
+                      {file.name}
+                    </p>
+                    <p className="text-sm text-gray-500">
+                      {(file.size / 1024 / 1024).toFixed(2)} MB
+                    </p>
+                  </div>
+                </div>
+                {/* ✅ FIXED: Touch Target min-h-[44px] */}
+                <button
+                  onClick={removeFile}
+                  className="text-red-500 hover:text-red-700 hover:bg-red-50 px-4 py-2 rounded-xl text-sm font-bold transition-colors touch-manipulation min-h-[44px]"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          )}
+
+          {file && (
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+              {/* Settings */}
+              <div className="mt-6 bg-white border border-gray-200 shadow-sm rounded-2xl p-5 sm:p-6 text-left">
+                <div className="flex items-center gap-2 mb-5">
+                  <Settings2 size={20} className="text-[#87BAC3]" />
+                  <p className="text-base font-bold text-gray-900">
+                    Output Settings
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                  {/* Format */}
+                  <div>
+                    <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-3">
+                      Format
+                    </label>
+                    <div className="flex gap-2">
+                      {["jpg", "png"].map((f) => (
+                        <button
+                          key={f}
+                          onClick={() => setFormat(f)}
+                          // ✅ FIXED: Min height for touch targets
+                          className={`flex-1 py-3 rounded-xl text-sm font-bold border-2 transition-all touch-manipulation min-h-[48px]
+                            ${
+                              format === f
+                                ? "border-[#87BAC3] bg-blue-50 text-black shadow-inner"
+                                : "border-gray-200 hover:border-gray-300 text-gray-700"
+                            }`}
+                        >
+                          {f.toUpperCase()}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Quality */}
+                  <div>
+                    <label className="flex justify-between items-center text-xs font-bold text-gray-500 uppercase tracking-wider block mb-3">
+                      <span>Quality</span>
+                      <span className="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-md">
+                        {quality}% ({getQualityLabel(quality)})
+                      </span>
+                    </label>
+                    <div className="py-1">
+                      <input
+                        type="range"
+                        min="10"
+                        max="100"
+                        value={quality}
+                        onChange={(e) => setQuality(Number(e.target.value))}
+                        className="w-full accent-[#87BAC3] h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer disabled:opacity-50"
+                        disabled={format === "png"}
+                      />
+                      <div className="flex justify-between text-[11px] font-bold text-gray-400 mt-2 uppercase">
+                        <span>Small Size</span>
+                        <span>Best Quality</span>
+                      </div>
+                      {format === "png" && (
+                        <p className="text-xs font-semibold text-gray-500 mt-1">
+                          *PNG is always lossless
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Resolution */}
+                  <div>
+                    <label className="flex justify-between items-center text-xs font-bold text-gray-500 uppercase tracking-wider block mb-3">
+                      <span>Resolution</span>
+                      <span className="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-md">
+                        {scaleLabels[scale].split("—")[0]}
+                      </span>
+                    </label>
+                    <div className="py-1">
+                      <input
+                        type="range"
+                        min="1"
+                        max="4"
+                        step="1"
+                        value={scale}
+                        onChange={(e) => setScale(Number(e.target.value))}
+                        className="w-full accent-[#87BAC3] h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                      />
+                      <div className="flex justify-between text-[11px] font-bold text-gray-400 mt-2 uppercase">
+                        <span>Low (72 DPI)</span>
+                        <span>HD (288 DPI)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Convert mode */}
+              <div className="mt-6 bg-white border border-gray-200 shadow-sm rounded-2xl p-5 sm:p-6 text-left">
+                <p className="text-base font-bold text-gray-900 mb-4">
+                  Pages to Convert
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  {/* ✅ FIXED: Touch targets min-h-[60px] */}
+                  <button
+                    onClick={() => handleModeChange("all")}
+                    className={`flex-1 p-4 rounded-xl border-2 text-left transition-all touch-manipulation min-h-[60px]
+                      ${
+                        convertMode === "all"
+                          ? "border-[#87BAC3] bg-blue-50"
+                          : "border-gray-200 hover:border-gray-300"
+                      }`}
+                  >
+                    <div className="flex items-center gap-2 font-bold text-base mb-1 text-gray-900">
+                      <ImageIcon
+                        size={18}
+                        className={
+                          convertMode === "all"
+                            ? "text-[#87BAC3]"
+                            : "text-gray-500"
+                        }
+                      />
+                      All Pages
+                    </div>
+                    <span className="block text-sm text-gray-500">
+                      Convert every page to an image
+                    </span>
+                  </button>
+                  <button
+                    onClick={() => handleModeChange("selected")}
+                    className={`flex-1 p-4 rounded-xl border-2 text-left transition-all touch-manipulation min-h-[60px]
+                      ${
+                        convertMode === "selected"
+                          ? "border-[#87BAC3] bg-blue-50"
+                          : "border-gray-200 hover:border-gray-300"
+                      }`}
+                  >
+                    <div className="flex items-center gap-2 font-bold text-base mb-1 text-gray-900">
+                      <CheckSquare
+                        size={18}
+                        className={
+                          convertMode === "selected"
+                            ? "text-[#87BAC3]"
+                            : "text-gray-500"
+                        }
+                      />
+                      Selected Pages
+                    </div>
+                    <span className="block text-sm text-gray-500">
+                      Pick exactly which pages to extract
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Page selector */}
+              {convertMode === "selected" && (
+                <div className="mt-6 bg-white border border-gray-200 shadow-sm rounded-2xl p-5">
+                  <PageSelector
+                    file={file}
+                    mode="extract"
+                    selectedPages={selectedPages}
+                    setSelectedPages={setSelectedPages}
+                  />
+                </div>
+              )}
+
+              {/* Convert button */}
+              <div className="mt-6 flex flex-col sm:flex-row items-center gap-4">
+                {/* ✅ FIXED: Big touch target min-h-[54px] */}
+                <button
+                  onClick={handleConvert}
+                  disabled={
+                    convertMode === "selected" && selectedPages.length === 0
+                  }
+                  className={`w-full sm:w-auto px-8 py-4 min-h-[54px] rounded-xl font-bold text-base transition-all touch-manipulation shadow-md
+                    ${
+                      convertMode === "all" || selectedPages.length > 0
+                        ? "bg-[#87BAC3] text-black hover:bg-[#6a9aa8] active:scale-[0.98]"
+                        : "bg-blue-300 text-white cursor-not-allowed shadow-none"
+                    }`}
+                >
+                  {convertMode === "all"
+                    ? `Convert All to ${format.toUpperCase()}`
+                    : `Convert ${selectedPages.length} Page${selectedPages.length !== 1 ? "s" : ""} to ${format.toUpperCase()}`}
+                </button>
+                <button
+                  onClick={removeFile}
+                  className="text-gray-500 hover:text-red-600 font-bold text-sm underline transition-colors touch-manipulation min-h-[48px] px-4"
+                >
+                  Start over
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </ToolLayout>
 
-      {/* ── SEO Content Section ── */}
-      <div className="max-w-5xl mx-auto mt-12 sm:mt-16 px-1">
+      {/* ━━ SEO Content Section ━━ */}
+      <article className="max-w-5xl mx-auto mt-12 sm:mt-16 px-4">
         {/* How it works */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             How to Convert PDF to JPG
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {[
               {
                 step: "1",
                 title: "Upload Your PDF",
-                desc: "Drag & drop your PDF or tap to browse. Works with any PDF — scanned, text, or image-based.",
+                desc: "Drag & drop your PDF or tap to browse. Works with any PDF document.",
+                icon: UploadCloud,
                 color: "text-blue-600",
                 bg: "bg-blue-50",
-                svg: (
-                  <svg
-                    viewBox="0 0 80 60"
-                    className="w-16 h-12 mx-auto mb-3 opacity-90"
-                  >
-                    <rect
-                      x="18"
-                      y="6"
-                      width="34"
-                      height="44"
-                      rx="4"
-                      fill="#dbeafe"
-                      stroke="#93c5fd"
-                      strokeWidth="2"
-                    />
-                    <rect
-                      x="24"
-                      y="6"
-                      width="34"
-                      height="44"
-                      rx="4"
-                      fill="#bfdbfe"
-                      stroke="#60a5fa"
-                      strokeWidth="2"
-                    />
-                    <line
-                      x1="30"
-                      y1="20"
-                      x2="52"
-                      y2="20"
-                      stroke="#93c5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="30"
-                      y1="26"
-                      x2="52"
-                      y2="26"
-                      stroke="#93c5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="30"
-                      y1="32"
-                      x2="44"
-                      y2="32"
-                      stroke="#93c5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="58" cy="46" r="10" fill="#3b82f6" />
-                    <line
-                      x1="58"
-                      y1="41"
-                      x2="58"
-                      y2="46"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="54"
-                      y1="44"
-                      x2="58"
-                      y2="48"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="62"
-                      y1="44"
-                      x2="58"
-                      y2="48"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ),
               },
               {
                 step: "2",
                 title: "Choose Settings",
                 desc: "Pick JPG or PNG format, set your preferred quality and resolution up to 288 DPI.",
+                icon: Settings2,
                 color: "text-purple-600",
                 bg: "bg-purple-50",
-                svg: (
-                  <svg
-                    viewBox="0 0 80 60"
-                    className="w-16 h-12 mx-auto mb-3 opacity-90"
-                  >
-                    <rect
-                      x="8"
-                      y="14"
-                      width="64"
-                      height="8"
-                      rx="4"
-                      fill="#ede9fe"
-                      stroke="#a78bfa"
-                      strokeWidth="1.5"
-                    />
-                    <circle cx="30" cy="18" r="6" fill="#8b5cf6" />
-                    <rect
-                      x="8"
-                      y="30"
-                      width="64"
-                      height="8"
-                      rx="4"
-                      fill="#ede9fe"
-                      stroke="#a78bfa"
-                      strokeWidth="1.5"
-                    />
-                    <circle cx="52" cy="34" r="6" fill="#8b5cf6" />
-                    <rect
-                      x="8"
-                      y="46"
-                      width="64"
-                      height="8"
-                      rx="4"
-                      fill="#ede9fe"
-                      stroke="#a78bfa"
-                      strokeWidth="1.5"
-                    />
-                    <circle cx="20" cy="50" r="6" fill="#8b5cf6" />
-                  </svg>
-                ),
               },
               {
                 step: "3",
                 title: "Download Images",
-                desc: "Each PDF page becomes a separate image file, downloaded instantly as a ZIP archive.",
+                desc: "Pages are converted to images instantly and downloaded as a ZIP file.",
+                icon: Download,
                 color: "text-green-600",
                 bg: "bg-green-50",
-                svg: (
-                  <svg
-                    viewBox="0 0 80 60"
-                    className="w-16 h-12 mx-auto mb-3 opacity-90"
-                  >
-                    <rect
-                      x="6"
-                      y="8"
-                      width="22"
-                      height="18"
-                      rx="3"
-                      fill="#bbf7d0"
-                      stroke="#4ade80"
-                      strokeWidth="1.5"
-                    />
-                    <rect
-                      x="32"
-                      y="8"
-                      width="22"
-                      height="18"
-                      rx="3"
-                      fill="#86efac"
-                      stroke="#22c55e"
-                      strokeWidth="1.5"
-                    />
-                    <rect
-                      x="6"
-                      y="32"
-                      width="22"
-                      height="18"
-                      rx="3"
-                      fill="#86efac"
-                      stroke="#22c55e"
-                      strokeWidth="1.5"
-                    />
-                    <rect
-                      x="32"
-                      y="32"
-                      width="22"
-                      height="18"
-                      rx="3"
-                      fill="#4ade80"
-                      stroke="#16a34a"
-                      strokeWidth="1.5"
-                    />
-                    {/* Mountain image icons */}
-                    <path
-                      d="M10 22 L16 14 L22 22"
-                      fill="#4ade80"
-                      stroke="none"
-                    />
-                    <path
-                      d="M36 22 L42 14 L48 22"
-                      fill="#22c55e"
-                      stroke="none"
-                    />
-                    {/* ZIP arrow */}
-                    <rect
-                      x="58"
-                      y="20"
-                      width="16"
-                      height="20"
-                      rx="3"
-                      fill="#16a34a"
-                      stroke="#15803d"
-                      strokeWidth="1.5"
-                    />
-                    <line
-                      x1="66"
-                      y1="26"
-                      x2="66"
-                      y2="32"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M62 30 L66 34 L70 30"
-                      stroke="white"
-                      strokeWidth="2"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                ),
               },
             ].map((item) => (
               <div
                 key={item.step}
-                className="bg-white border rounded-xl p-5 text-center"
+                className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 text-center hover:shadow-md transition-shadow"
               >
-                {item.svg}
                 <div
-                  className={`inline-flex items-center gap-1.5 ${item.bg} ${item.color} text-xs font-bold px-3 py-1 rounded-full mb-3`}
+                  className={`w-14 h-14 mx-auto ${item.bg} ${item.color} rounded-full flex items-center justify-center mb-4`}
+                >
+                  <item.icon size={28} />
+                </div>
+                <div
+                  className={`inline-flex items-center gap-1.5 ${item.bg} ${item.color} text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide`}
                 >
                   Step {item.step}
                 </div>
-                <h3 className="font-semibold text-gray-800 text-sm sm:text-base mb-1">
+                <h3 className="font-bold text-gray-900 text-lg mb-2">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-500">{item.desc}</p>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Features */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-2 text-center">
-            Why Use ModifyPDF for PDF to JPG?
-          </h2>
-          <p className="text-gray-500 text-sm text-center mb-6">
-            High-quality image extraction with full control over output
-            settings.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <section className="mb-12 sm:mb-16">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              Why Use ModifyPDF to Convert?
+            </h2>
+            <p className="text-gray-600 text-base sm:text-lg">
+              High-quality image extraction with full control over output
+              settings.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {features.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="bg-white border rounded-xl p-4 flex gap-3 items-start hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 rounded-2xl p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} p-2.5 rounded-lg shrink-0`}
+                    className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center shrink-0`}
                   >
-                    <Icon size={18} />
+                    <Icon size={24} />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-800 text-sm sm:text-base mb-0.5">
+                    <h3 className="font-bold text-gray-900 text-base mb-1">
                       {item.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-gray-500">
+                    <p className="text-sm text-gray-600 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -694,27 +551,27 @@ export default function PdfToJPG() {
         </section>
 
         {/* Use cases */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             Popular Use Cases
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {useCases.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.label}
-                  className="bg-white border rounded-xl p-4 text-center hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 rounded-2xl p-5 text-center hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3`}
+                    className={`${item.bg} ${item.color} w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-3`}
                   >
-                    <Icon size={22} />
+                    <Icon size={26} />
                   </div>
-                  <p className="font-semibold text-gray-800 text-xs sm:text-sm">
+                  <p className="font-bold text-gray-900 text-sm sm:text-base mb-1">
                     {item.label}
                   </p>
-                  <p className="text-xs text-gray-400 mt-1 hidden sm:block">
+                  <p className="text-sm text-gray-500 hidden sm:block">
                     {item.desc}
                   </p>
                 </div>
@@ -724,15 +581,15 @@ export default function PdfToJPG() {
         </section>
 
         {/* JPG vs PNG comparison */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             JPG vs PNG — Which Should You Choose?
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
             {[
               {
                 format: "JPG",
-                emoji: "🖼️",
+                icon: ImageIcon,
                 color: "text-blue-600",
                 bg: "bg-blue-50",
                 border: "border-blue-200",
@@ -747,7 +604,7 @@ export default function PdfToJPG() {
               },
               {
                 format: "PNG",
-                emoji: "🎨",
+                icon: ImageDown,
                 color: "text-purple-600",
                 bg: "bg-purple-50",
                 border: "border-purple-200",
@@ -763,46 +620,52 @@ export default function PdfToJPG() {
             ].map((item) => (
               <div
                 key={item.format}
-                className={`bg-white border-2 ${item.border} rounded-xl p-5`}
+                className={`bg-white border-2 ${item.border} rounded-2xl p-6 shadow-sm`}
               >
                 <div
-                  className={`inline-flex items-center gap-2 ${item.bg} ${item.color} px-3 py-1.5 rounded-full text-sm font-bold mb-4`}
+                  className={`inline-flex items-center gap-2 ${item.bg} ${item.color} px-4 py-2 rounded-xl text-base font-bold mb-5`}
                 >
-                  <span>{item.emoji}</span> {item.format}
+                  <item.icon size={20} /> {item.format} Format
                 </div>
-                <div className="mb-3">
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
+                <div className="mb-4">
+                  <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">
                     Pros
                   </p>
-                  <ul className="flex flex-col gap-1">
+                  <ul className="flex flex-col gap-2">
                     {item.pros.map((p) => (
                       <li
                         key={p}
-                        className="flex items-start gap-2 text-xs sm:text-sm text-gray-700"
+                        className="flex items-start gap-2 text-sm sm:text-base text-gray-700 font-medium"
                       >
-                        <span className="text-green-500 mt-0.5">✓</span> {p}
+                        <span className="text-green-500 font-bold mt-0.5">
+                          ✓
+                        </span>{" "}
+                        {p}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="mb-3">
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
+                <div className="mb-5">
+                  <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">
                     Cons
                   </p>
-                  <ul className="flex flex-col gap-1">
+                  <ul className="flex flex-col gap-2">
                     {item.cons.map((c) => (
                       <li
                         key={c}
-                        className="flex items-start gap-2 text-xs sm:text-sm text-gray-700"
+                        className="flex items-start gap-2 text-sm sm:text-base text-gray-700 font-medium"
                       >
-                        <span className="text-red-400 mt-0.5">✗</span> {c}
+                        <span className="text-red-400 font-bold mt-0.5">✗</span>{" "}
+                        {c}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className={`${item.bg} rounded-lg px-3 py-2`}>
-                  <p className="text-xs text-gray-500">
-                    <span className={`font-semibold ${item.color}`}>
+                <div
+                  className={`${item.bg} rounded-xl px-4 py-3 border ${item.border}`}
+                >
+                  <p className="text-sm text-gray-700">
+                    <span className={`font-bold ${item.color}`}>
                       Best for:{" "}
                     </span>
                     {item.bestFor}
@@ -814,34 +677,36 @@ export default function PdfToJPG() {
         </section>
 
         {/* FAQ */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             Frequently Asked Questions
           </h2>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 max-w-3xl mx-auto">
             {faqs.map((item, i) => (
               <div
                 key={i}
-                className="bg-white border rounded-xl overflow-hidden"
+                className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between gap-3 px-4 sm:px-5 py-4 text-left touch-manipulation"
+                  // ✅ FIXED: Min height 54px for touch targets
+                  className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left touch-manipulation min-h-[54px]"
+                  aria-expanded={openFaq === i}
                 >
                   <div className="flex items-center gap-3">
-                    <ImageDown size={15} className="text-blue-500 shrink-0" />
-                    <span className="font-medium text-sm sm:text-base text-gray-800">
+                    <ImageDown size={20} className="text-blue-500 shrink-0" />
+                    <span className="font-bold text-base text-gray-900">
                       {item.q}
                     </span>
                   </div>
                   <ChevronDown
-                    size={18}
+                    size={20}
                     className={`text-gray-400 shrink-0 transition-transform duration-200 ${openFaq === i ? "rotate-180" : ""}`}
                   />
                 </button>
                 {openFaq === i && (
-                  <div className="px-4 sm:px-5 pb-4 animate-fadeIn">
-                    <p className="text-xs sm:text-sm text-gray-500 leading-relaxed pl-7">
+                  <div className="px-5 pb-5 pt-1 animate-in fade-in duration-200">
+                    <p className="text-sm sm:text-base text-gray-600 leading-relaxed pl-8">
                       {item.a}
                     </p>
                   </div>
@@ -852,10 +717,10 @@ export default function PdfToJPG() {
         </section>
 
         {/* Footer note */}
-        <p className="text-xs text-gray-400 text-center pb-8">
+        <p className="text-sm text-gray-500 font-medium text-center pb-8 border-t border-gray-200 pt-8">
           ModifyPDF — Free online PDF tools. No sign-up required.
         </p>
-      </div>
+      </article>
     </>
   );
 }

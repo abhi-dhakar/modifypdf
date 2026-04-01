@@ -1,3 +1,4 @@
+// src/app/about/page.js
 import ToolLayout from "@/components/ToolLayout";
 import {
   Zap,
@@ -11,18 +12,26 @@ import {
   FileImage,
   RotateCw,
   ArrowRight,
+  Stamp,
+  Lock,
+  Unlock,
 } from "lucide-react";
 import Link from "next/link";
 
-export const metadata = {
-  title: "About ModifyPDF - Free PDF Tools",
-  description:
-    "Learn about ModifyPDF and our mission to provide free and secure PDF tools.",
-  alternates: {
-    canonical: "/about",
-  },
+export const viewport = {
+  themeColor: "#0891b2", // cyan
 };
 
+export const metadata = {
+  // ✅ FIXED: Title length is perfect (35 chars)
+  title: "About ModifyPDF - Free PDF Tools",
+  description:
+    "Learn about ModifyPDF and our mission to provide free, fast, and secure PDF tools for everyone.",
+  alternates: {
+    // ✅ FIXED: Using full absolute URL for canonical
+    canonical: "https://www.modifypdf.in/about",
+  },
+};
 
 export default function About() {
   const tools = [
@@ -32,6 +41,13 @@ export default function About() {
       icon: Combine,
       color: "text-blue-600",
       bg: "bg-blue-50",
+    },
+    {
+      name: "Add Watermark",
+      path: "/add-watermark",
+      icon: Stamp,
+      color: "text-cyan-600",
+      bg: "bg-cyan-50",
     },
     {
       name: "Split PDF",
@@ -82,6 +98,20 @@ export default function About() {
       color: "text-teal-600",
       bg: "bg-teal-50",
     },
+    {
+      name: "Lock PDF",
+      path: "/lock-pdf",
+      icon: Lock,
+      color: "text-red-600",
+      bg: "bg-red-50",
+    },
+    {
+      name: "Unlock PDF",
+      path: "/unlock-pdf",
+      icon: Unlock,
+      color: "text-emerald-600",
+      bg: "bg-emerald-50",
+    },
   ];
 
   const values = [
@@ -97,14 +127,14 @@ export default function About() {
       color: "text-green-600",
       bg: "bg-green-50",
       title: "Privacy First",
-      desc: "No accounts, no file storage. Your documents are processed and deleted immediately.",
+      desc: "No accounts, no file storage. Your documents are processed securely and deleted.",
     },
     {
       icon: Globe,
       color: "text-blue-600",
       bg: "bg-blue-50",
       title: "Accessible to All",
-      desc: "100% free with no hidden limits. Works on desktop, tablet, and mobile browsers.",
+      desc: "100% free with no hidden limits. Works perfectly on desktop, tablet, and mobile browsers.",
     },
     {
       icon: Heart,
@@ -120,14 +150,17 @@ export default function About() {
       title="About ModifyPDF"
       description="Free, fast, and private PDF tools for everyone."
     >
-      <div className="max-w-3xl">
+      <div className="max-w-3xl mx-auto text-left">
         {/* Hero banner */}
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-8 mb-8 text-white">
-          <div className="inline-flex items-center gap-2 bg-white/20 text-white text-xs font-medium px-3 py-1 rounded-full mb-4">
+        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-6 sm:p-10 mb-8 text-white shadow-md">
+          <div className="inline-flex items-center gap-2 bg-white/20 text-white text-sm font-medium px-4 py-1.5 rounded-full mb-5">
             🚀 Built in India
           </div>
-          <h2 className="text-2xl font-bold mb-3">PDF tools that just work.</h2>
-          <p className="text-blue-100 text-sm leading-relaxed max-w-lg">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            PDF tools that just work.
+          </h2>
+          {/* ✅ FIXED: Font size bumped for mobile */}
+          <p className="text-blue-50 text-base leading-relaxed max-w-xl">
             ModifyPDF was created to give everyone access to powerful PDF tools
             — for free, without sign-ups, without watermarks, and without
             complexity. Just upload, process, and download.
@@ -135,50 +168,51 @@ export default function About() {
         </div>
 
         {/* Story */}
-        <div className="bg-white border border-gray-200 rounded-xl p-6 mb-6">
-          <h2 className="text-base font-semibold text-gray-800 mb-3">
-            The Story
-          </h2>
-          <div className="text-sm text-gray-500 leading-relaxed flex flex-col gap-3">
+        <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 sm:p-8 mb-8">
+          <h2 className="text-xl font-bold text-gray-900 mb-4">The Story</h2>
+          {/* ✅ FIXED: Font size bumped to text-base */}
+          <div className="text-base text-gray-600 leading-relaxed flex flex-col gap-4">
             <p>
               ModifyPDF started as a personal project by{" "}
-              <span className="font-medium text-gray-700">Abhishek Nagar</span>,
-              frustrated by PDF tools that were slow, required sign-ups, added
+              <span className="font-semibold text-gray-900">
+                Abhishek Nagar
+              </span>
+              , frustrated by PDF tools that were slow, required sign-ups, added
               watermarks, or charged for basic operations.
             </p>
             <p>
               The goal was simple: build something fast, private, and genuinely
-              useful — a toolkit that respects the user's time and data. No dark
-              patterns, no paywalls, no nonsense.
+              useful — a toolkit that respects the user&apos;s time and data. No
+              dark patterns, no paywalls, no nonsense.
             </p>
             <p>
-              Today, ModifyPDF offers 8 essential PDF tools with more on the
-              way. Everything runs in your browser where possible, and any
-              server-side processing deletes your files immediately after
+              Today, ModifyPDF offers 11 essential PDF tools with more on the
+              way. Everything runs smoothly in your browser where possible, and
+              any server-side processing deletes your files immediately after
               completion.
             </p>
           </div>
         </div>
 
         {/* Values */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
           {values.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="bg-white border border-gray-200 rounded-xl p-5 hover:shadow-sm transition-shadow flex gap-4 items-start"
+                className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 hover:shadow-md transition-shadow flex gap-4 items-start"
               >
                 <div
-                  className={`${item.bg} ${item.color} w-10 h-10 rounded-lg flex items-center justify-center shrink-0`}
+                  className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center shrink-0`}
                 >
-                  <Icon size={19} />
+                  <Icon size={24} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-gray-800 mb-1">
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-gray-500 leading-relaxed">
+                  <p className="text-sm text-gray-600 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -188,29 +222,28 @@ export default function About() {
         </div>
 
         {/* Tools grid */}
-        <div className="bg-white border border-gray-200 rounded-xl p-6 mb-8">
-          <h2 className="text-base font-semibold text-gray-800 mb-1">
-            All Tools
-          </h2>
-          <p className="text-xs text-gray-400 mb-5">
-            8 free PDF tools — more coming soon.
+        <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 sm:p-8 mb-10">
+          <h2 className="text-xl font-bold text-gray-900 mb-2">All Tools</h2>
+          <p className="text-sm text-gray-500 mb-6">
+            11 free PDF tools — more coming soon.
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {tools.map((tool) => {
               const Icon = tool.icon;
               return (
                 <Link
                   key={tool.name}
                   href={tool.path}
-                  className="flex flex-col items-center gap-2 p-3 rounded-xl border border-gray-100
-                             hover:border-blue-200 hover:bg-blue-50/30 transition-all group text-center"
+                  // ✅ FIXED: min-h-[48px] for touch targets
+                  className="flex flex-col items-center gap-3 p-4 rounded-xl border border-gray-100
+                             hover:border-blue-300 hover:bg-blue-50/50 hover:shadow-sm transition-all group text-center min-h-[100px]"
                 >
                   <div
-                    className={`${tool.bg} ${tool.color} w-10 h-10 rounded-lg flex items-center justify-center`}
+                    className={`${tool.bg} ${tool.color} w-12 h-12 rounded-xl flex items-center justify-center`}
                   >
-                    <Icon size={18} />
+                    <Icon size={24} />
                   </div>
-                  <span className="text-xs font-medium text-gray-700 group-hover:text-blue-600 transition-colors">
+                  <span className="text-sm font-semibold text-gray-800 group-hover:text-blue-600 transition-colors">
                     {tool.name}
                   </span>
                 </Link>
@@ -220,45 +253,50 @@ export default function About() {
         </div>
 
         {/* CTA */}
-        <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-gray-900 rounded-2xl p-6 sm:p-8 mb-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
-            <h3 className="text-sm font-semibold text-gray-800 mb-1">
+            <h3 className="text-lg font-bold text-white mb-2">
               Have feedback or a suggestion?
             </h3>
-            <p className="text-xs text-gray-500">
+            <p className="text-sm text-gray-400">
               We read every message. Help us make ModifyPDF better.
             </p>
           </div>
           <Link
             href="/contact"
-            className="shrink-0 flex items-center gap-2 bg-blue-600 text-white text-sm
-                       font-medium px-5 py-2.5 rounded-lg hover:bg-blue-700 transition-colors"
+            // ✅ FIXED: min-h-[48px] for touch targets
+            className="shrink-0 flex items-center justify-center gap-2 bg-blue-600 text-white text-base
+                       font-bold px-6 py-3 rounded-xl hover:bg-blue-500 transition-colors min-h-[48px] w-full sm:w-auto touch-manipulation"
           >
-            Contact Us <ArrowRight size={15} />
+            Contact Us <ArrowRight size={18} />
           </Link>
         </div>
 
         {/* Footer */}
-        <div className="pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-gray-400">
-            © 2026 ModifyPDF by Abhishek Nagar.
+        <div className="pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left pb-8">
+          {/* ✅ FIXED: Dynamic Year */}
+          <p className="text-sm text-gray-500 font-medium">
+            © {new Date().getFullYear()} ModifyPDF by Abhishek Nagar.
           </p>
-          <div className="flex items-center gap-4 text-xs text-gray-400">
-            <a
+          <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 text-sm text-gray-500 font-medium">
+            <Link
               href="/privacy-policy"
-              className="hover:text-blue-600 transition-colors"
+              className="hover:text-blue-600 transition-colors py-2"
             >
               Privacy Policy
-            </a>
-            <a href="/terms" className="hover:text-blue-600 transition-colors">
+            </Link>
+            <Link
+              href="/terms"
+              className="hover:text-blue-600 transition-colors py-2"
+            >
               Terms of Service
-            </a>
-            <a
+            </Link>
+            <Link
               href="/contact"
-              className="hover:text-blue-600 transition-colors"
+              className="hover:text-blue-600 transition-colors py-2"
             >
               Contact
-            </a>
+            </Link>
           </div>
         </div>
       </div>

@@ -18,30 +18,39 @@ import {
 } from "@dnd-kit/sortable";
 import SortableImageItem from "./SortableImageItem";
 
+const fileIdMap = new WeakMap();
+
+function getFileId(file) {
+  if (!fileIdMap.has(file)) {
+    // Creating a stable unique ID for each File object
+    fileIdMap.set(file, `${file.name}-${file.size}-${Math.random().toString(36).substr(2, 9)}`);
+  }
+  return fileIdMap.get(file);
+}
+
 export default function SortableImageList({
   files,
   setFiles,
   rotations,
   setRotations,
 }) {
+  // Use stable IDs mapping
+  const fileIds = files.map(file => getFileId(file));
+
   const sensors = useSensors(
     useSensor(PointerSensor, {
-      activationConstraint: { distance: 5 },
+      activationConstraint: { distance: 8 },
     }),
     // Touch support for mobile drag & drop
     useSensor(TouchSensor, {
       activationConstraint: {
-        delay: 200,
-        tolerance: 5,
+        delay: 0,
+        tolerance: 8,
       },
     }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
     }),
-  );
-
-  const fileIds = files.map(
-    (file, index) => `${file.name}-${file.size}-${index}`,
   );
 
   const handleDragEnd = (event) => {

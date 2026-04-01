@@ -2,9 +2,24 @@
 import ToolLayout from "@/components/ToolLayout";
 import CompressPdfClient from "@/components/CompressPdfClient";
 import FaqAccordion from "@/components/FaqAccordion";
+import {
+  UploadCloud,
+  Settings2,
+  Download,
+  Shield,
+  Target,
+  Zap,
+  Smartphone,
+  CheckCircle2,
+  Image as ImageIcon,
+} from "lucide-react";
 
+export const viewport = {
+  themeColor: "#F5C857", //yellow
+};
 export const metadata = {
-  title: "Compress PDF Online Free",
+  // ✅ FIXED: Perfect title length
+  title: "Compress PDF Online Free - Reduce File Size | ModifyPDF",
   description:
     "Reduce PDF file size without losing quality. Compress large PDFs instantly for email, upload, or storage. Free, no sign-up.",
   keywords: [
@@ -13,19 +28,43 @@ export const metadata = {
     "pdf compressor",
     "compress pdf online free",
   ],
-  alternates: { canonical: "/compress-pdf" },
+  alternates: {
+    // ✅ FIXED: Absolute Canonical URL
+    canonical: "https://www.modifypdf.in/compress-pdf",
+  },
   openGraph: {
-    title: "Compress PDF Online Free — ModifyPDF",
+    title: "Compress PDF Online Free - Reduce File Size",
     description:
       "Reduce PDF file size without losing quality. Free, no sign-up.",
-    url: "/compress-pdf",
+    url: "https://www.modifypdf.in/compress-pdf",
+    // ✅ FIXED: Social Image Added
+    images: [{ url: "/og-image.jpg" }],
   },
 };
+
+function ToolJsonLd() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "ModifyPDF Compress Tool",
+    url: "https://www.modifypdf.in/compress-pdf",
+    description: "Reduce PDF file sizes instantly while maintaining quality.",
+    applicationCategory: "BrowserApplication",
+    operatingSystem: "All",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
 
 const faqs = [
   {
     q: "How much can I compress a PDF?",
-    a: "It depends on the content. PDFs with images can be compressed by 50\u201390%. Text-only PDFs compress less, typically 10\u201330%.",
+    a: "It depends on the content. PDFs with images can be compressed by 50–90%. Text-only PDFs compress less, typically 10–30%.",
   },
   {
     q: "Will compressing a PDF reduce its quality?",
@@ -41,7 +80,7 @@ const faqs = [
   },
   {
     q: "Can I compress a PDF on my phone?",
-    a: "Absolutely. ModifyPDF is fully optimized for mobile browsers on both iOS and Android \u2014 no app required.",
+    a: "Absolutely. ModifyPDF is fully optimized for mobile browsers on both iOS and Android — no app required.",
   },
   {
     q: "What is target file size compression?",
@@ -52,112 +91,122 @@ const faqs = [
 export default function CompressPDF() {
   return (
     <>
+      <ToolJsonLd />
       <ToolLayout
         title="Compress PDF"
-        description="Reduce PDF file size while maintaining quality."
+        description="Reduce PDF file size while maintaining maximum quality."
       >
         <CompressPdfClient />
       </ToolLayout>
 
-      {/* \u2500\u2500 SEO Content Section \u2500\u2500 */}
-      <div className="max-w-5xl mx-auto mt-12 sm:mt-16 px-1">
+      {/* ━━ SEO Content Section ━━ */}
+      <article className="max-w-5xl mx-auto mt-12 sm:mt-16 px-4">
         {/* How it works */}
-        <section className="mb-10 sm:mb-12">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-4">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">
             How to Compress a PDF
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {[
               {
                 step: "1",
                 title: "Upload your PDF",
                 desc: "Drag and drop your PDF file or tap to browse. No sign-up required.",
-                icon: "\ud83d\udcc2",
+                icon: UploadCloud,
+                color: "text-blue-600",
+                bg: "bg-blue-50",
               },
               {
                 step: "2",
                 title: "Choose compression",
                 desc: "Pick a preset level or set a custom target file size in MB or KB.",
-                icon: "\u2699\ufe0f",
+                icon: Settings2,
+                color: "text-purple-600",
+                bg: "bg-purple-50",
               },
               {
                 step: "3",
-                title: "Download compressed PDF",
+                title: "Download compressed",
                 desc: "Click compress and download your smaller PDF instantly.",
-                icon: "\u2b07\ufe0f",
+                icon: Download,
+                color: "text-green-600",
+                bg: "bg-green-50",
               },
             ].map((item) => (
               <div
                 key={item.step}
-                className="bg-white border rounded-xl p-4 sm:p-5 flex gap-4 items-start"
+                className="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-sm transition-shadow flex flex-col items-start"
               >
-                <div className="text-2xl sm:text-3xl shrink-0">{item.icon}</div>
-                <div>
-                  <p className="text-xs text-blue-600 font-semibold mb-1">
-                    Step {item.step}
-                  </p>
-                  <h3 className="font-semibold text-gray-800 text-sm sm:text-base mb-1">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-gray-500">
-                    {item.desc}
-                  </p>
+                <div
+                  className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center mb-4`}
+                >
+                  <item.icon size={24} strokeWidth={2} />
                 </div>
+                <p className="text-sm text-blue-600 font-bold mb-1 uppercase tracking-wide">
+                  Step {item.step}
+                </p>
+                <h3 className="font-bold text-gray-900 text-lg mb-2">
+                  {item.title}
+                </h3>
+                {/* ✅ FIXED: Font size bumped for mobile readability */}
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Features */}
-        <section className="mb-10 sm:mb-12">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-4">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">
             Why Use ModifyPDF to Compress PDFs?
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
               {
-                icon: "\ud83d\udd12",
+                icon: Shield,
                 title: "100% Private",
-                desc: "Your files are processed securely and never stored on our servers.",
+                desc: "Your files are processed securely and deleted instantly.",
               },
               {
-                icon: "\ud83c\udfaf",
+                icon: Target,
                 title: "Target File Size",
-                desc: "Unlike other tools, you can set an exact target size in MB or KB.",
+                desc: "Set an exact target size in MB or KB to hit strict upload limits.",
               },
               {
-                icon: "\u26a1",
+                icon: Zap,
                 title: "Fast Compression",
-                desc: "Compress large PDFs in seconds directly in your browser.",
+                desc: "Compress heavy, image-rich PDFs in seconds.",
               },
               {
-                icon: "\ud83d\udcf1",
+                icon: Smartphone,
                 title: "Works on Mobile",
-                desc: "Fully optimized for phones and tablets \u2014 no app download needed.",
+                desc: "Fully optimized for phones and tablets — no app needed.",
               },
               {
-                icon: "\ud83c\udd93",
+                icon: CheckCircle2,
                 title: "Completely Free",
-                desc: "No watermarks, no sign-up, no limits. Just upload and compress.",
+                desc: "No watermarks, no sign-up, no limits. Just compress.",
               },
               {
-                icon: "\ud83d\uddbc\ufe0f",
+                icon: ImageIcon,
                 title: "Preserves Quality",
-                desc: "Smart compression keeps text sharp and images readable.",
+                desc: "Smart compression keeps text sharp and images clear.",
               },
             ].map((item) => (
               <div
                 key={item.title}
-                className="bg-white border rounded-xl p-4 flex gap-3 items-start"
+                className="bg-white border border-gray-200 rounded-2xl p-5 flex gap-4 items-start"
               >
-                <span className="text-xl sm:text-2xl shrink-0">
-                  {item.icon}
-                </span>
+                <div className="text-blue-600 bg-blue-50 w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+                  <item.icon size={20} />
+                </div>
                 <div>
-                  <h3 className="font-semibold text-gray-800 text-sm sm:text-base mb-0.5">
+                  <h3 className="font-bold text-gray-900 text-base mb-1">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-gray-500">
+                  <p className="text-sm text-gray-600 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -167,18 +216,18 @@ export default function CompressPDF() {
         </section>
 
         {/* FAQ */}
-        <section className="mb-10 sm:mb-12">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-4">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">
             Frequently Asked Questions
           </h2>
           <FaqAccordion faqs={faqs} />
         </section>
 
         {/* Footer note */}
-        <p className="text-xs text-gray-400 text-center pb-8">
-          ModifyPDF \u2014 Free online PDF tools. No sign-up required.
+        <p className="text-sm text-gray-500 font-medium text-center pb-8 border-t border-gray-200 pt-8">
+          ModifyPDF — Free online PDF tools. No sign-up required.
         </p>
-      </div>
+      </article>
     </>
   );
 }

@@ -1,7 +1,7 @@
 // src/app/pdf-to-word/processing/page.js
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
   getStoredFiles,
@@ -21,6 +21,7 @@ export default function PdfToWordProcessingPage() {
   const [countdown, setCountdown] = useState(null);
   const [statusText, setStatusText] = useState("Starting conversion...");
   const router = useRouter();
+  const downloadRef = useRef(null);
 
   useEffect(() => {
     const files = getStoredFiles();
@@ -39,7 +40,7 @@ export default function PdfToWordProcessingPage() {
       if (convertComplete && timerComplete) {
         setProgress(100);
         setIsReady(true);
-        setStatusText("Done!");
+        setStatusText("Conversion complete!");
       }
     };
 
@@ -58,25 +59,22 @@ export default function PdfToWordProcessingPage() {
         const handleProgress = (p) => {
           setProgress((prev) => Math.max(prev, p));
 
-          if (p < 15) setStatusText("Loading PDF...");
-          else if (p < 40) setStatusText("Extracting text...");
-          else if (p < 60) setStatusText("Analyzing formatting...");
+          if (p < 15) setStatusText("Loading your PDF...");
+          else if (p < 40) setStatusText("Extracting text content...");
+          else if (p < 60) setStatusText("Analyzing document structure...");
           else if (p < 80) setStatusText("Building Word document...");
           else if (p < 90) setStatusText("Generating .docx file...");
           else setStatusText("Finalizing...");
         };
 
         const blob = await pdfToWord(file, settings, handleProgress);
-
         const url = URL.createObjectURL(blob);
 
-        // Generate filename from original PDF name
         const baseName = file.name.replace(/\.pdf$/i, "");
         const fileName = `${baseName}.docx`;
 
         setDownloadUrl(url);
         setDownloadName(fileName);
-
         setProgress(90);
         setStatusText("Almost ready...");
 
@@ -88,13 +86,15 @@ export default function PdfToWordProcessingPage() {
       } catch (err) {
         console.error("Conversion failed:", err);
         clearInterval(bgInterval);
-        setError("Failed to convert PDF to Word. Please try again.");
+        setError(
+          "Failed to convert PDF. Please try again with a different file.",
+        );
       }
     };
 
     doConvert();
 
-    // Timer
+    // Countdown timer
     let elapsed = 0;
     const countdownInterval = setInterval(() => {
       elapsed++;
@@ -119,87 +119,248 @@ export default function PdfToWordProcessingPage() {
     };
   }, [router]);
 
+  // Auto-focus download button when ready
+  useEffect(() => {
+    if (isReady && downloadRef.current) {
+      downloadRef.current.focus();
+    }
+  }, [isReady]);
+
   return (
-    <div className="max-w-xl mx-auto mt-20 text-center px-4">
-      <h1 className="text-2xl font-semibold mb-2">
-        {isReady ? "Your Word file is ready! ✅" : "Converting PDF to Word..."}
-      </h1>
-
-      <p className="text-gray-500 text-sm mb-6">
-        {isReady ? "Click below to download your .docx file." : statusText}
-      </p>
-
-      {/* Progress bar */}
-      <div className="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
-        <div
-          className={`h-4 rounded-full transition-all duration-500 ${
-            isReady ? "bg-green-500" : "bg-blue-600"
-          }`}
-          style={{ width: `${progress}%` }}
-        />
-      </div>
-      <p className="text-sm text-gray-500 mt-2">{progress}%</p>
-
-      {countdown && !isReady && (
-        <p className="text-sm text-gray-400 mt-1">
-          Ready in {countdown} second{countdown !== 1 ? "s" : ""}...
-        </p>
-      )}
-
-      {error && (
-        <div className="mt-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-          <p className="text-red-600">{error}</p>
-          <button
-            onClick={() => router.push("/pdf-to-word")}
-            className="mt-3 text-blue-600 underline"
+    <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white px-4 py-12 sm:py-20">
+      <div className="max-w-lg mx-auto">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <div
+            className={`
+              w-20 h-20 mx-auto mb-6 rounded-full flex items-center justify-center
+              transition-all duration-500
+              ${isReady ? "bg-green-100" : "bg-blue-100"}
+            `}
           >
-            Go back and try again
-          </button>
-        </div>
-      )}
+            {isReady ? (
+              <svg
+                className="w-10 h-10 text-green-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            ) : (
+              <svg
+                className="w-10 h-10 text-blue-600 animate-pulse"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                />
+              </svg>
+            )}
+          </div>
 
-      {/* Word icon */}
-      {isReady && (
-        <div className="mt-6 flex justify-center">
-          <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 inline-flex items-center gap-4">
-            <div className="w-14 h-14 bg-blue-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xl">W</span>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+            {isReady ? "Your Word File is Ready!" : "Converting PDF to Word..."}
+          </h1>
+          <p className="text-gray-600">
+            {isReady ? "Click below to download your document" : statusText}
+          </p>
+        </div>
+
+        {/* Progress Bar */}
+        <div className="mb-8">
+          <div className="flex justify-between text-sm text-gray-600 mb-2">
+            <span>Progress</span>
+            <span>{progress}%</span>
+          </div>
+          <div
+            className="w-full bg-gray-200 rounded-full h-3 overflow-hidden"
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div
+              className={`
+                h-full rounded-full transition-all duration-500 ease-out
+                ${isReady ? "bg-green-500" : "bg-blue-600"}
+              `}
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+
+          {countdown && !isReady && (
+            <p className="text-sm text-gray-500 mt-2 text-center">
+              Ready in {countdown} second{countdown !== 1 ? "s" : ""}...
+            </p>
+          )}
+        </div>
+
+        {/* Error State */}
+        {error && (
+          <div
+            className="mb-8 p-4 bg-red-50 border border-red-200 rounded-xl"
+            role="alert"
+          >
+            <div className="flex gap-3">
+              <span className="text-red-500 flex-shrink-0">⚠️</span>
+              <div>
+                <p className="text-red-800 font-medium">Conversion Failed</p>
+                <p className="text-red-600 text-sm mt-1">{error}</p>
+              </div>
             </div>
-            <div className="text-left">
-              <p className="font-medium text-gray-800">{downloadName}</p>
-              <p className="text-sm text-gray-400">Microsoft Word Document</p>
+            <button
+              onClick={() => router.push("/pdf-to-word")}
+              className="mt-4 w-full py-3 bg-red-600 text-white rounded-lg font-medium
+                       hover:bg-red-700 transition-colors"
+            >
+              Try Again
+            </button>
+          </div>
+        )}
+
+        {/* File Preview (when ready) */}
+        {isReady && (
+          <div className="mb-8 p-6 bg-white border border-gray-200 rounded-xl shadow-sm">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                <span className="text-white font-bold text-xl">W</span>
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-gray-900 truncate">
+                  {downloadName}
+                </p>
+                <p className="text-sm text-gray-500">Microsoft Word Document</p>
+              </div>
+              <svg
+                className="w-6 h-6 text-green-500 flex-shrink-0"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clipRule="evenodd"
+                />
+              </svg>
             </div>
           </div>
+        )}
+
+        {/* Ad Space */}
+        <div className="mb-8 border-2 border-dashed border-gray-300 rounded-xl p-8 bg-gray-50 text-center">
+          <p className="text-gray-400 text-sm">Advertisement</p>
         </div>
-      )}
 
-      {/* Ad space */}
-      <div className="mt-10 border-2 border-dashed border-gray-300 p-8 bg-gray-50 rounded-lg">
-        <p className="text-gray-400 text-sm">Advertisement</p>
-      </div>
+        {/* Download Button */}
+        <div className="text-center">
+          {isReady ? (
+            <a
+              ref={downloadRef}
+              href={downloadUrl}
+              download={downloadName}
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto
+                       px-8 py-4 bg-green-600 text-white rounded-xl
+                       font-semibold text-lg hover:bg-green-700 transition-all
+                       shadow-lg hover:shadow-xl active:scale-[0.98]
+                       focus:outline-none focus:ring-4 focus:ring-green-300"
+            >
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                />
+              </svg>
+              Download Word File
+            </a>
+          ) : (
+            <button
+              disabled
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto
+                       px-8 py-4 bg-gray-300 text-gray-500 rounded-xl
+                       font-semibold text-lg cursor-not-allowed"
+            >
+              <svg
+                className="w-6 h-6 animate-spin"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                />
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                />
+              </svg>
+              Processing...
+            </button>
+          )}
+        </div>
 
-      {/* Download button */}
-      <div className="mt-8">
-        {isReady ? (
-          <a
-            href={downloadUrl}
-            download={downloadName}
-            className="inline-block bg-green-600 text-white px-8 py-4 rounded-lg
-                       text-lg font-medium hover:bg-green-700 transition-all
-                       shadow-lg hover:shadow-xl"
-          >
-            ⬇ Download Word File
-          </a>
-        ) : (
-          <button
-            disabled
-            className="inline-block bg-green-600 text-white px-8 py-4 rounded-lg
-                       text-lg font-medium opacity-40 cursor-not-allowed"
-          >
-            ⬇ Download Word File
-          </button>
+        {/* Convert Another */}
+        {isReady && (
+          <div className="mt-6 text-center">
+            <button
+              onClick={() => router.push("/pdf-to-word")}
+              className="text-blue-600 hover:text-blue-800 font-medium transition-colors"
+            >
+              Convert another PDF →
+            </button>
+          </div>
+        )}
+
+        {/* Related Tools */}
+        {isReady && (
+          <div className="mt-12 pt-8 border-t border-gray-200">
+            <h2 className="text-lg font-semibold text-gray-900 text-center mb-4">
+              Other PDF Tools You Might Need
+            </h2>
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { name: "Compress PDF", href: "/compress-pdf", icon: "📦" },
+                { name: "Merge PDF", href: "/merge-pdf", icon: "📎" },
+                { name: "Split PDF", href: "/split-pdf", icon: "✂️" },
+                { name: "PDF to Image", href: "/pdf-to-image", icon: "🖼️" },
+              ].map((tool) => (
+                <a
+                  key={tool.href}
+                  href={tool.href}
+                  className="flex items-center gap-2 p-3 bg-gray-50 rounded-lg
+                           hover:bg-gray-100 transition-colors text-sm font-medium
+                           text-gray-700"
+                >
+                  <span>{tool.icon}</span>
+                  {tool.name}
+                </a>
+              ))}
+            </div>
+          </div>
         )}
       </div>
-    </div>
+    </main>
   );
 }

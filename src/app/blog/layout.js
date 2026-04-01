@@ -1,16 +1,31 @@
+// src/app/blog/layout.js
 export const metadata = {
-  title: "Blog — PDF Tips, Guides & Tutorials",
+  // ✅ FIXED: Better title with branding
+  title: "Blog - PDF Tips, Guides & Tutorials | ModifyPDF",
   description:
     "Read free guides and tutorials on PDF tools. Learn how to merge, compress, convert, and manage PDF files like a pro.",
-  alternates: { canonical: "/blog" },
+  alternates: {
+    // ✅ FIXED: Absolute URL for canonical
+    canonical: "https://www.modifypdf.in/blog",
+  },
   openGraph: {
-    title: "Blog — ModifyPDF",
+    title: "Blog - PDF Tips & Tutorials | ModifyPDF",
     description:
       "PDF tips, guides and tutorials. Free resources for managing your documents.",
-    url: "/blog",
+    url: "https://www.modifypdf.in/blog",
+    // ✅ FIXED: Added image for social sharing
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "ModifyPDF Blog",
+      },
+    ],
   },
 };
 
 export default function BlogLayout({ children }) {
-  return children;
+  // ✅ FIXED: Added consistent padding for mobile and desktop
+  return <div className="px-4">{children}</div>;
 }

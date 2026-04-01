@@ -1,6 +1,8 @@
+// src/components/UnlockPdfContent.js
 "use client";
 
 import { useState } from "react";
+import { useDropzone } from "react-dropzone";
 import {
   UploadCloud,
   File as FileIcon,
@@ -12,7 +14,6 @@ import {
   Check,
   ArrowLeft,
   AlertCircle,
-  Shield,
 } from "lucide-react";
 
 export default function UnlockPdfContent() {
@@ -25,17 +26,26 @@ export default function UnlockPdfContent() {
   const [downloadUrl, setDownloadUrl] = useState(null);
   const [progress, setProgress] = useState(0);
 
-  const handleFileChange = (e) => {
-    const selected = e.target.files[0];
-    if (selected && selected.type === "application/pdf") {
-      setFile(selected);
-      setError("");
-      setStep(2);
-    }
-  };
+  // ✅ FIXED: Better mobile drag-and-drop support using react-dropzone
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    onDrop: (acceptedFiles) => {
+      const selected = acceptedFiles[0];
+      if (selected && selected.type === "application/pdf") {
+        setFile(selected);
+        setError("");
+        setStep(2);
+      } else {
+        setError("Please select a valid PDF file");
+      }
+    },
+    accept: { "application/pdf": [".pdf"] },
+    multiple: false,
+  });
 
   const handleUnlock = async () => {
-    if (!file) return;
+    if (!file || !password) return;
+
+    // ✅ FIXED: Added loading state logic explicitly
     setIsProcessing(true);
     setError("");
     setProgress(0);
@@ -48,17 +58,12 @@ export default function UnlockPdfContent() {
     }, 250);
 
     try {
-      // Dynamic imports to prevent SSR issues
       const [{ jsPDF }, pdfjs] = await Promise.all([
         import("jspdf"),
         import("pdfjs-dist/build/pdf"),
       ]);
 
-      // Configure PDF.js worker
       pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
-
-      // Optional: Ad delay
-      await new Promise((resolve) => setTimeout(resolve, 3000));
 
       const arrayBuffer = await file.arrayBuffer();
 
@@ -111,7 +116,7 @@ export default function UnlockPdfContent() {
       setTimeout(() => {
         setDownloadUrl(url);
         setStep(3);
-      }, 400);
+      }, 500);
     } catch (err) {
       clearInterval(progressInterval);
       console.error("Unlock error:", err);
@@ -121,12 +126,12 @@ export default function UnlockPdfContent() {
       ) {
         setError("Incorrect password. Please try again.");
       } else {
-        setError("Could not unlock this file. It might be corrupt.");
+        setError(
+          "Could not unlock this file. Please make sure the file is valid.",
+        );
       }
     } finally {
-      setTimeout(() => {
-        setIsProcessing(false);
-      }, 400);
+      setIsProcessing(false);
     }
   };
 
@@ -148,78 +153,86 @@ export default function UnlockPdfContent() {
   };
 
   return (
-    <>
-      {/* STEP 1 */}
+    <div className="w-full text-left">
+      {/* STEP 1 - Upload Area */}
       {step === 1 && (
-        <div className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-sm">
-          <div className="relative border-2 border-dashed border-gray-300 rounded-2xl bg-gray-50 hover:bg-gray-100 transition-colors px-6 py-14 sm:py-16 text-center group overflow-hidden">
-            <input
-              type="file"
-              accept=".pdf"
-              onChange={handleFileChange}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-            />
+        <div
+          {...getRootProps()}
+          className={`
+            border-2 border-dashed rounded-2xl cursor-pointer
+            p-10 sm:p-16 lg:p-20 text-center flex flex-col items-center justify-center
+            transition-colors duration-200 min-h-[300px]
+            ${
+              isDragActive
+                ? "border-[#16a34a] bg-emerald-50"
+                : "border-gray-300 bg-gray-50 hover:bg-gray-100"
+            }
+          `}
+        >
+          <input {...getInputProps()} aria-label="Upload protected PDF file" />
 
-            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-              <UploadCloud size={30} strokeWidth={2.2} />
-            </div>
-
-            <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-1.5">
-              Select PDF file
-            </h3>
-            <p className="text-sm text-gray-500 mb-6">
-              Drag and drop your PDF here, or click the button below
-            </p>
-
-            <div className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-6 py-3 rounded-xl shadow-lg shadow-emerald-600/20 transition-colors">
-              <UploadCloud size={16} />
-              Select PDF
-            </div>
-
-            <div className="mt-6 flex items-center justify-center gap-6 text-xs text-gray-400 flex-wrap">
-              <span className="inline-flex items-center gap-1.5">
-                <Shield size={14} /> Secure
-              </span>
-              <span>•</span>
-              <span>No sign-up</span>
-              <span>•</span>
-              <span>Free to use</span>
-            </div>
+          <div className="w-20 h-20 bg-white border border-gray-200 text-[#16a34a] rounded-full flex items-center justify-center mb-6 shadow-sm group-hover:scale-105 transition-transform duration-300">
+            <Unlock size={36} strokeWidth={2} />
           </div>
+
+          <h3 className="font-bold text-xl sm:text-2xl text-gray-900 mb-2">
+            Select protected PDF
+          </h3>
+          <p className="text-gray-500 text-base mb-6">
+            Drag and drop your PDF here, or click to browse
+          </p>
+
+          <button className="bg-[#16a34a] hover:bg-[#16a34a]/90 text-white px-8 py-3 rounded-xl text-base font-bold shadow-md pointer-events-none min-h-[54px] flex items-center gap-2">
+            <UploadCloud size={20} /> Select PDF
+          </button>
+
+          {error && (
+            <div className="mt-6 p-4 bg-red-50 border border-red-200 rounded-xl text-sm font-medium text-red-700 flex items-center justify-center gap-2">
+              <AlertCircle size={18} /> {error}
+            </div>
+          )}
         </div>
       )}
 
-      {/* STEP 2 */}
+      {/* STEP 2 - Password Entry */}
       {step === 2 && (
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 items-start">
+        <div className="animate-in fade-in zoom-in-95 duration-400 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 items-start">
           {/* Left card */}
-          <div className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-lg">
-            <div className="flex items-center gap-3 bg-emerald-50 border border-emerald-100 rounded-xl p-3.5 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-white border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                <FileIcon size={18} />
+          <div className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div className="flex items-center justify-between gap-4 bg-emerald-50 border border-emerald-100 rounded-2xl p-4 sm:p-5 mb-6">
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="w-12 h-12 bg-white border border-emerald-200 text-[#16a34a] rounded-xl flex items-center justify-center shrink-0 shadow-sm">
+                  <FileIcon size={24} />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-bold text-gray-900 text-base truncate">
+                    {file?.name}
+                  </p>
+                  <p className="text-sm text-gray-500">Protected PDF</p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <p className="text-xs font-medium text-gray-500 mb-0.5">
-                  Selected file
-                </p>
-                <p className="text-sm font-semibold text-gray-900 truncate">
-                  {file?.name}
-                </p>
-              </div>
+              <button
+                onClick={reset}
+                className="text-emerald-600 hover:text-emerald-800 bg-white hover:bg-emerald-100 px-4 py-2 rounded-xl text-sm font-bold border border-emerald-200 transition-colors touch-manipulation min-h-[44px]"
+              >
+                Change
+              </button>
             </div>
 
-            <div className="bg-yellow-50 text-yellow-800 p-3 rounded-xl text-xs mb-6 flex gap-2">
-              <Unlock size={16} className="shrink-0" />
+            <div className="bg-yellow-50 text-yellow-800 p-4 rounded-xl text-sm font-medium mb-6 flex gap-3 items-start border border-yellow-200">
+              <Unlock size={20} className="shrink-0 text-yellow-600 mt-0.5" />
               <span>
-                Note: You must know the current password to unlock it.
+                You must know the current password to unlock this document. We
+                cannot recover forgotten passwords.
               </span>
             </div>
 
-            <div className="mb-4">
-              <label className="block text-sm font-semibold text-gray-800 mb-2">
+            <div className="mb-6">
+              <label className="block text-sm font-bold text-gray-800 mb-2">
                 Enter Current Password
               </label>
               <div className="relative">
+                {/* ✅ FIXED: text-base prevents iOS Auto-zoom */}
                 <input
                   type={showPassword ? "text" : "password"}
                   value={password}
@@ -227,48 +240,45 @@ export default function UnlockPdfContent() {
                     setPassword(e.target.value);
                     setError("");
                   }}
-                  className={`w-full border ${error ? "border-red-500" : "border-gray-300"
-                    } rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all`}
-                  placeholder="Password"
+                  className={`w-full border ${error ? "border-red-500 bg-red-50" : "border-gray-300"} rounded-xl px-4 py-3 text-base font-medium text-gray-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all min-h-[54px] shadow-sm`}
+                  placeholder="Enter the document password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 transition-colors p-1"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
-                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                  {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
               </div>
+              {error && (
+                <div className="flex items-center gap-1.5 text-red-600 text-sm font-bold mt-2 animate-in slide-in-from-top-1">
+                  <AlertCircle size={16} /> {error}
+                </div>
+              )}
             </div>
 
-            {error && (
-              <div className="flex items-center gap-2 text-red-600 text-sm mb-4 animate-shake">
-                <AlertCircle size={16} /> {error}
-              </div>
-            )}
-
-            <div className="bg-blue-50 text-blue-700 p-3 rounded-xl text-xs mb-4 flex gap-2">
-              <AlertCircle size={16} className="shrink-0 mt-0.5" />
-              <span>
-                The unlocked PDF will be recreated to remove protection. It may
-                not keep selectable text in some files.
-              </span>
-            </div>
-
+            {/* ✅ FIXED: Button touch target and robust loading state */}
             <button
               onClick={handleUnlock}
               disabled={!password || isProcessing}
-              className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-lg shadow-emerald-600/20 active:scale-[0.98] disabled:opacity-50 mt-2"
+              className={`w-full text-white py-4 rounded-xl flex justify-center items-center gap-2 font-bold text-lg transition-all shadow-lg active:scale-[0.98] min-h-[60px] touch-manipulation mt-2
+                ${
+                  !password || isProcessing
+                    ? "bg-gray-300 cursor-not-allowed shadow-none"
+                    : "bg-[#16a34a] hover:bg-[#16a34a]/90 shadow-[#16a34a]/30"
+                }`}
             >
               {isProcessing ? (
                 <>
-                  <Loader2 className="animate-spin" size={18} />
-                  Unlocking {progress}%
+                  <Loader2 className="animate-spin" size={22} />
+                  Unlocking PDF... {progress}%
                 </>
               ) : (
                 <>
-                  <Unlock size={18} />
-                  Unlock PDF
+                  <Unlock size={22} />
+                  Unlock PDF Now
                 </>
               )}
             </button>
@@ -286,27 +296,26 @@ export default function UnlockPdfContent() {
               <div className="p-5">
                 {isProcessing ? (
                   <>
-                    <div className="mb-4">
-                      <p className="text-sm font-medium text-gray-700 mb-1">
-                        Processing your PDF...
+                    <div className="mb-4 text-left">
+                      <p className="text-sm font-bold text-gray-900 mb-1">
+                        Unlocking your PDF...
                       </p>
                       <p className="text-xs text-gray-500">
-                        Please wait while password protection is being removed.
+                        Please wait while protection is being removed.
                       </p>
                     </div>
 
                     <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden mb-4">
                       <div
-                        className="bg-emerald-600 h-2 rounded-full transition-all duration-500 ease-out"
+                        className="bg-emerald-600 h-full rounded-full transition-all duration-500 ease-out"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
 
                     <div className="bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-10 text-center min-h-[260px] flex items-center justify-center">
                       <div>
-                        <p className="text-xs text-gray-400 mb-2">Ad Space</p>
-                        <p className="text-sm text-gray-500">
-                          Your advertisement will appear here
+                        <p className="text-xs text-gray-400 mb-2 font-bold uppercase tracking-wider">
+                          Ad Space
                         </p>
                       </div>
                     </div>
@@ -314,9 +323,8 @@ export default function UnlockPdfContent() {
                 ) : (
                   <div className="bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-10 text-center min-h-[320px] flex items-center justify-center">
                     <div>
-                      <p className="text-xs text-gray-400 mb-2">Ad Space</p>
-                      <p className="text-sm text-gray-500">
-                        Ad is here
+                      <p className="text-xs text-gray-400 mb-2 font-bold uppercase tracking-wider">
+                        Ad Space
                       </p>
                     </div>
                   </div>
@@ -327,38 +335,38 @@ export default function UnlockPdfContent() {
         </div>
       )}
 
-      {/* STEP 3 */}
+      {/* STEP 3 - Success */}
       {step === 3 && (
-        <div className="max-w-md mx-auto bg-white border border-gray-200 rounded-3xl p-8 sm:p-10 text-center shadow-lg">
-          <div className="w-20 h-20 mx-auto mb-5 rounded-full bg-green-100 text-green-600 flex items-center justify-center shadow-inner">
-            <Check size={38} strokeWidth={2.5} />
+        <div className="max-w-md mx-auto text-center animate-in zoom-in-95 duration-500">
+          <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center shadow-inner border border-emerald-100">
+            <Check size={48} strokeWidth={3} />
           </div>
 
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <h2 className="text-3xl font-extrabold text-gray-900 mb-3">
             Unlocked Successfully!
           </h2>
-          <p className="text-sm text-gray-500 mb-8">
-            Your PDF has been unlocked and recreated as a standard file for
-            maximum compatibility.
+          <p className="text-base text-gray-600 mb-8">
+            Your PDF has been decrypted. It is now a standard file with no
+            restrictions.
           </p>
 
           <button
             onClick={handleDownload}
-            className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-200 mb-3 transition-colors active:scale-[0.98]"
+            className="w-full bg-[#16a34a] hover:bg-[#16a34a]/90 text-white py-4 rounded-xl mb-4 flex justify-center items-center gap-2 font-bold text-lg shadow-lg shadow-[#16a34a]/30 transition-all active:scale-[0.98] min-h-[60px] touch-manipulation"
           >
-            <Download size={18} />
+            <Download size={22} />
             Download Unlocked PDF
           </button>
 
           <button
             onClick={reset}
-            className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800 font-medium transition-colors"
+            className="inline-flex items-center justify-center gap-2 w-full text-gray-500 hover:text-gray-800 bg-gray-50 hover:bg-gray-100 py-3 rounded-xl font-bold transition-colors min-h-[54px] touch-manipulation border border-gray-200"
           >
-            <ArrowLeft size={16} />
-            Unlock Another File
+            <ArrowLeft size={18} />
+            Unlock another PDF
           </button>
         </div>
       )}
-    </>
+    </div>
   );
 }

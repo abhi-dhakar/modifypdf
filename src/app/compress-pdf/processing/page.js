@@ -1,3 +1,4 @@
+// src/app/compress-pdf/processing/page.js
 "use client";
 
 import { useEffect, useState } from "react";
@@ -8,8 +9,10 @@ import {
   getCompressSettings,
   clearCompressSettings,
 } from "@/lib/fileStore";
+import { Loader2, Download, CheckCircle, Info, ArrowLeft } from "lucide-react";
+import Link from "next/link";
 
-const MINIMUM_DELAY = 10000;
+const MINIMUM_DELAY = 6000; // Slightly faster base delay for better UX
 
 export default function CompressProcessingPage() {
   const [progress, setProgress] = useState(0);
@@ -61,16 +64,16 @@ export default function CompressProcessingPage() {
         const { compressPDF, compressPDFToSize } =
           await import("@/lib/compressPdf");
 
-        setStatusText("Analyzing PDF...");
+        setStatusText("Analyzing PDF layout...");
 
         const handleProgress = (p) => {
           setProgress((prev) => Math.max(prev, p));
 
           if (p < 20) setStatusText("Analyzing pages...");
-          else if (p < 40) setStatusText("Testing compression levels...");
-          else if (p < 60) setStatusText("Compressing images...");
-          else if (p < 80) setStatusText("Optimizing quality...");
-          else setStatusText("Finalizing...");
+          else if (p < 40) setStatusText("Testing compression algorithms...");
+          else if (p < 60) setStatusText("Compressing images & objects...");
+          else if (p < 80) setStatusText("Optimizing final quality...");
+          else setStatusText("Finalizing output...");
         };
 
         let pdfBytes;
@@ -149,110 +152,116 @@ export default function CompressProcessingPage() {
   }, [router]);
 
   return (
-    <div className="max-w-xl mx-auto mt-20 text-center px-4">
-      {/* Floating PDF animation */}
-      {!isReady && (
-        <div className="relative h-32 mb-6 overflow-hidden">
-          {[0, 1, 2].map((i) => (
-            <div
-              key={i}
-              className="absolute left-1/2 -translate-x-1/2 w-16 h-20 bg-white border rounded shadow-lg animate-float"
-              style={{
-                top: `${i * 20}px`,
-                animationDelay: `${i * 0.6}s`,
-              }}
-            >
-              <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs">
-                PDF
-              </div>
+    <div className="max-w-2xl mx-auto mt-10 sm:mt-16 px-4">
+      <div className="bg-white border border-gray-200 shadow-sm rounded-3xl p-6 sm:p-12 text-center">
+        {/* Loading / Ready Icon */}
+        <div className="flex justify-center mb-6">
+          {!isReady ? (
+            <div className="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center">
+              <Loader2 size={40} className="text-[#F5C857] animate-spin" />
             </div>
-          ))}
+          ) : stats?.couldNotCompress ? (
+            <div className="w-20 h-20 bg-orange-50 rounded-full flex items-center justify-center">
+              <Info size={40} className="text-orange-500" />
+            </div>
+          ) : (
+            <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center">
+              <CheckCircle size={40} className="text-green-500" />
+            </div>
+          )}
         </div>
-      )}
 
-      <h1 className="text-2xl font-semibold mb-2 flex items-center justify-center gap-2">
-        {!isReady && <span className="animate-spin text-blue-500">⚙️</span>}
-        {isReady
-          ? stats?.couldNotCompress
-            ? "PDF Already Optimized ℹ️"
-            : "Your PDF is compressed! ✅"
-          : "Compressing your PDF..."}
-      </h1>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
+          {!isReady
+            ? "Compressing your PDF..."
+            : stats?.couldNotCompress
+              ? "PDF Already Optimized"
+              : "Your PDF is compressed! 🎉"}
+        </h1>
 
-      <p className="text-gray-500 text-sm mb-6">
-        {isReady
-          ? stats?.couldNotCompress
-            ? "This PDF is already very efficient."
-            : "Click below to download your compressed PDF."
-          : statusText}
-      </p>
-
-      {/* Progress bar */}
-      <div className="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
-        <div
-          className={`h-4 rounded-full transition-all duration-500 relative ${
-            isReady
-              ? stats?.couldNotCompress
-                ? "bg-yellow-500"
-                : "bg-green-500"
-              : "bg-blue-600 animate-pulse"
-          }`}
-          style={{ width: `${progress}%` }}
-        />
-      </div>
-
-      <p className="text-sm text-gray-500 mt-2">{progress}%</p>
-
-      {countdown && !isReady && (
-        <p className="text-sm text-gray-400 mt-1">
-          Ready in {countdown} second{countdown !== 1 ? "s" : ""}...
+        <p className="text-base text-gray-600 mb-8">
+          {isReady
+            ? stats?.couldNotCompress
+              ? "This PDF is already highly efficient and couldn't be reduced further."
+              : "Click the button below to download your smaller file."
+            : statusText}
         </p>
-      )}
 
-      {/* Compression Stats */}
-      {stats && isReady && (
-        <div className="mt-6 bg-white border rounded-lg p-5 animate-fadeIn">
-          <div className="grid grid-cols-3 gap-4 text-center">
-            <div>
-              <p className="text-xs text-gray-400">Original</p>
-              <p className="text-lg font-bold text-red-500">
-                {formatSize(stats.originalSize)}
-              </p>
+        {/* Progress bar */}
+        {!isReady && (
+          <div className="max-w-md mx-auto mb-8">
+            <div className="w-full bg-gray-100 rounded-full h-3 sm:h-4 overflow-hidden shadow-inner">
+              <div
+                className="bg-[#F5C857] h-full rounded-full transition-all duration-300 ease-out"
+                style={{ width: `${progress}%` }}
+              />
             </div>
-            <div>
-              <p className="text-xs text-gray-400">Reduced</p>
-              <p className="text-lg font-bold text-blue-600">
-                {stats.reduction}%
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-gray-400">Compressed</p>
-              <p className="text-lg font-bold text-green-600">
-                {formatSize(stats.compressedSize)}
-              </p>
+            <div className="flex justify-between items-center mt-2 px-1">
+              <p className="text-xs font-bold text-gray-400">Processing...</p>
+              <p className="text-sm font-bold text-black">{progress}%</p>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Ad */}
-      <div className="mt-10 border-2 border-dashed border-gray-300 p-8 bg-gray-50 rounded-lg">
-        <p className="text-gray-400 text-sm">Advertisement</p>
+        {/* Compression Stats */}
+        {stats && isReady && (
+          <div className="mt-8 bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8 animate-in fade-in zoom-in duration-500">
+            <div className="grid grid-cols-3 gap-4 text-center divide-x divide-gray-200">
+              <div>
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">
+                  Original
+                </p>
+                <p className="text-lg sm:text-xl font-bold text-gray-900">
+                  {formatSize(stats.originalSize)}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">
+                  Reduced
+                </p>
+                <p className="text-lg sm:text-xl font-bold text-blue-600">
+                  {stats.reduction}%
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">
+                  New Size
+                </p>
+                <p className="text-lg sm:text-xl font-bold text-green-600">
+                  {formatSize(stats.compressedSize)}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Action Buttons */}
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          {isReady && (
+            <a
+              href={downloadUrl}
+              download="compressed_document.pdf"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold text-base px-8 py-4 min-h-[54px] rounded-xl transition-all shadow-[0_4px_14px_0_rgba(22,163,74,0.39)] active:scale-[0.98] touch-manipulation"
+            >
+              <Download size={20} /> Download Compressed PDF
+            </a>
+          )}
+          {isReady && (
+            <Link
+              href="/compress-pdf"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#F5C857] border-2 border-[#F5C857] text-black hover:bg-[#E5B847] font-bold text-base px-8 py-4 min-h-[54px] rounded-xl transition-all active:scale-[0.98] touch-manipulation"
+            >
+              <ArrowLeft size={18} /> Compress Another
+            </Link>
+          )}
+        </div>
       </div>
 
-      {/* Download button */}
-      <div className="mt-8">
-        {isReady && (
-          <a
-            href={downloadUrl}
-            download="compressed.pdf"
-            className="inline-block bg-green-600 text-white px-8 py-4 rounded-lg
-                       text-lg font-medium hover:bg-green-700 transition-all
-                       shadow-lg hover:shadow-xl"
-          >
-            ⬇ Download Compressed PDF
-          </a>
-        )}
+      {/* Ad Space below the box to not ruin the UX */}
+      <div className="mt-8 border-2 border-dashed border-gray-300 p-8 bg-gray-50 rounded-2xl min-h-[250px] flex items-center justify-center">
+        <p className="text-gray-400 text-sm font-bold uppercase tracking-wider">
+          Advertisement Space
+        </p>
       </div>
     </div>
   );

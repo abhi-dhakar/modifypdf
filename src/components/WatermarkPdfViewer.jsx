@@ -7,7 +7,7 @@ import { Loader2 } from "lucide-react";
 // Configure PDF.js worker
 pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
-export default function WatermarkPdfViewer({ previewUrl, numPages, setNumPages }) {
+export default function WatermarkPdfViewer({ previewUrl, numPages, setNumPages, zoom = 1.0 }) {
   if (!previewUrl) {
     return (
       <div className="flex items-center justify-center h-full">
@@ -38,7 +38,7 @@ export default function WatermarkPdfViewer({ previewUrl, numPages, setNumPages }
           Array.from(new Array(numPages), (el, index) => (
             <div
               key={`page_${index + 1}`}
-              className="relative mb-6 group"
+              className="relative mb-6 group transition-all duration-300 ease-in-out"
             >
               {/* Page Number Indicator */}
               <div className="absolute -left-12 top-0 text-[10px] font-bold text-gray-400 hidden sm:block">
@@ -49,6 +49,7 @@ export default function WatermarkPdfViewer({ previewUrl, numPages, setNumPages }
                 pageNumber={index + 1}
                 renderTextLayer={false}
                 renderAnnotationLayer={false}
+                scale={zoom}
                 className="shadow-md transition-shadow group-hover:shadow-xl"
               />
             </div>

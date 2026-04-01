@@ -13,26 +13,12 @@ import {
   Briefcase,
   GraduationCap,
   Archive,
+  UploadCloud,
+  Settings2,
+  Download,
+  FileIcon,
+  CheckSquare,
 } from "lucide-react";
-
-export const metadata = {
-  title: "Split PDF Online Free",
-  description:
-    "Split a PDF into multiple files instantly. Extract specific pages or divide by page ranges. Free, no sign-up required.",
-  keywords: [
-    "split pdf",
-    "divide pdf",
-    "extract pdf pages",
-    "split pdf online free",
-  ],
-  alternates: { canonical: "/split-pdf" },
-  openGraph: {
-    title: "Split PDF Online Free — ModifyPDF",
-    description:
-      "Split a PDF into multiple files or extract specific pages. Free, no sign-up.",
-    url: "/split-pdf",
-  },
-};
 
 const features = [
   {
@@ -67,8 +53,8 @@ const features = [
     icon: Zap,
     title: "Instant Processing",
     desc: "Split large PDFs in seconds. Download results as a ZIP when splitting all.",
-    color: "text-yellow-600",
-    bg: "bg-yellow-50",
+    color: "text-amber-600",
+    bg: "bg-amber-50",
   },
   {
     icon: Smartphone,
@@ -100,10 +86,6 @@ const faqs = [
     q: "Is there a page limit?",
     a: "No limit on number of pages. You can split PDFs up to 100MB in size.",
   },
-  {
-    q: "Can I split a PDF on my phone?",
-    a: "Yes! ModifyPDF works perfectly on iOS and Android mobile browsers. No app download required.",
-  },
 ];
 
 const useCases = [
@@ -132,8 +114,8 @@ const useCases = [
     icon: Archive,
     label: "Archiving",
     desc: "Separate a large PDF into smaller archives",
-    color: "text-yellow-600",
-    bg: "bg-yellow-50",
+    color: "text-amber-600",
+    bg: "bg-amber-50",
   },
 ];
 
@@ -142,337 +124,79 @@ export default function SplitPDF() {
     <>
       <ToolLayout
         title="Split PDF"
-        description="Extract pages or split a PDF into multiple files."
+        description="Extract pages or split a PDF into multiple documents instantly."
       >
         <SplitPdfClient />
       </ToolLayout>
 
       {/* ── SEO Content Section ── */}
-      <div className="max-w-5xl mx-auto mt-12 sm:mt-16 px-1">
+      <article className="max-w-5xl mx-auto mt-12 sm:mt-16 px-4">
         {/* How it works */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             How to Split a PDF
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {[
               {
                 step: "1",
                 title: "Upload Your PDF",
                 desc: "Drag & drop your PDF or tap to browse. All pages load as visual thumbnails instantly.",
+                icon: UploadCloud,
                 color: "text-blue-600",
                 bg: "bg-blue-50",
-                svg: (
-                  <svg
-                    viewBox="0 0 80 60"
-                    className="w-16 h-12 mx-auto mb-3 opacity-90"
-                  >
-                    <rect
-                      x="20"
-                      y="6"
-                      width="32"
-                      height="44"
-                      rx="4"
-                      fill="#dbeafe"
-                      stroke="#93c5fd"
-                      strokeWidth="2"
-                    />
-                    <line
-                      x1="28"
-                      y1="18"
-                      x2="44"
-                      y2="18"
-                      stroke="#93c5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="28"
-                      y1="24"
-                      x2="44"
-                      y2="24"
-                      stroke="#93c5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="28"
-                      y1="30"
-                      x2="38"
-                      y2="30"
-                      stroke="#93c5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="28"
-                      y1="36"
-                      x2="44"
-                      y2="36"
-                      stroke="#93c5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="58" cy="46" r="10" fill="#3b82f6" />
-                    <line
-                      x1="58"
-                      y1="41"
-                      x2="58"
-                      y2="46"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="54"
-                      y1="44"
-                      x2="58"
-                      y2="48"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="62"
-                      y1="44"
-                      x2="58"
-                      y2="48"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ),
               },
               {
                 step: "2",
                 title: "Choose Split Mode",
                 desc: "Pick pages to extract, split all pages, or define custom ranges — each becoming a separate PDF.",
+                icon: Settings2,
                 color: "text-purple-600",
                 bg: "bg-purple-50",
-                svg: (
-                  <svg
-                    viewBox="0 0 80 60"
-                    className="w-16 h-12 mx-auto mb-3 opacity-90"
-                  >
-                    <rect
-                      x="10"
-                      y="8"
-                      width="26"
-                      height="44"
-                      rx="3"
-                      fill="#ede9fe"
-                      stroke="#a78bfa"
-                      strokeWidth="2"
-                    />
-                    <line
-                      x1="16"
-                      y1="18"
-                      x2="30"
-                      y2="18"
-                      stroke="#c4b5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="16"
-                      y1="23"
-                      x2="30"
-                      y2="23"
-                      stroke="#c4b5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="16"
-                      y1="28"
-                      x2="30"
-                      y2="28"
-                      stroke="#c4b5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="16"
-                      y1="33"
-                      x2="30"
-                      y2="33"
-                      stroke="#c4b5fd"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                    <circle
-                      cx="44"
-                      cy="25"
-                      r="5"
-                      fill="none"
-                      stroke="#8b5cf6"
-                      strokeWidth="2"
-                    />
-                    <circle
-                      cx="44"
-                      cy="37"
-                      r="5"
-                      fill="none"
-                      stroke="#8b5cf6"
-                      strokeWidth="2"
-                    />
-                    <line
-                      x1="48"
-                      y1="22"
-                      x2="68"
-                      y2="10"
-                      stroke="#8b5cf6"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="48"
-                      y1="40"
-                      x2="68"
-                      y2="52"
-                      stroke="#8b5cf6"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="44"
-                      y1="30"
-                      x2="44"
-                      y2="32"
-                      stroke="#8b5cf6"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ),
               },
               {
                 step: "3",
                 title: "Download Results",
                 desc: "Get your extracted PDF instantly, or download a ZIP file containing all split pages.",
+                icon: Download,
                 color: "text-green-600",
                 bg: "bg-green-50",
-                svg: (
-                  <svg
-                    viewBox="0 0 80 60"
-                    className="w-16 h-12 mx-auto mb-3 opacity-90"
-                  >
-                    <rect
-                      x="4"
-                      y="10"
-                      width="22"
-                      height="30"
-                      rx="3"
-                      fill="#bbf7d0"
-                      stroke="#4ade80"
-                      strokeWidth="1.5"
-                    />
-                    <rect
-                      x="30"
-                      y="16"
-                      width="22"
-                      height="30"
-                      rx="3"
-                      fill="#86efac"
-                      stroke="#22c55e"
-                      strokeWidth="1.5"
-                    />
-                    <line
-                      x1="10"
-                      y1="20"
-                      x2="20"
-                      y2="20"
-                      stroke="#4ade80"
-                      strokeWidth="1.2"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="10"
-                      y1="25"
-                      x2="20"
-                      y2="25"
-                      stroke="#4ade80"
-                      strokeWidth="1.2"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="36"
-                      y1="26"
-                      x2="46"
-                      y2="26"
-                      stroke="#22c55e"
-                      strokeWidth="1.2"
-                      strokeLinecap="round"
-                    />
-                    <line
-                      x1="36"
-                      y1="31"
-                      x2="46"
-                      y2="31"
-                      stroke="#22c55e"
-                      strokeWidth="1.2"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="63" cy="44" r="12" fill="#16a34a" />
-                    <line
-                      x1="63"
-                      y1="38"
-                      x2="63"
-                      y2="44"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M59 42 L63 46 L67 42"
-                      stroke="white"
-                      strokeWidth="2"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <line
-                      x1="59"
-                      y1="49"
-                      x2="67"
-                      y2="49"
-                      stroke="white"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ),
               },
             ].map((item) => (
               <div
                 key={item.step}
-                className="bg-white border rounded-xl p-5 text-center"
+                className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 text-center hover:shadow-md transition-shadow"
               >
-                {item.svg}
                 <div
-                  className={`inline-flex items-center gap-1.5 ${item.bg} ${item.color} text-xs font-bold px-3 py-1 rounded-full mb-3`}
+                  className={`w-14 h-14 mx-auto ${item.bg} ${item.color} rounded-full flex items-center justify-center mb-4`}
+                >
+                  <item.icon size={28} />
+                </div>
+                <div
+                  className={`inline-flex items-center gap-1.5 ${item.bg} ${item.color} text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide`}
                 >
                   Step {item.step}
                 </div>
-                <h3 className="font-semibold text-gray-800 text-sm sm:text-base mb-1">
+                <h3 className="font-bold text-gray-900 text-lg mb-2">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-500">{item.desc}</p>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Split modes explained */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             3 Ways to Split Your PDF
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-5xl mx-auto">
             {[
               {
-                emoji: "📄",
+                icon: FileIcon,
                 title: "Extract Pages",
                 color: "text-blue-600",
                 bg: "bg-blue-50",
@@ -485,7 +209,7 @@ export default function SplitPDF() {
                 ],
               },
               {
-                emoji: "📑",
+                icon: FileStack,
                 title: "Split All Pages",
                 color: "text-purple-600",
                 bg: "bg-purple-50",
@@ -498,7 +222,7 @@ export default function SplitPDF() {
                 ],
               },
               {
-                emoji: "✂️",
+                icon: Scissors,
                 title: "Split By Ranges",
                 color: "text-green-600",
                 bg: "bg-green-50",
@@ -513,20 +237,20 @@ export default function SplitPDF() {
             ].map((item) => (
               <div
                 key={item.title}
-                className={`bg-white border-2 ${item.border} rounded-xl p-5`}
+                className={`bg-white border-2 ${item.border} rounded-2xl p-6 shadow-sm`}
               >
                 <div
-                  className={`inline-flex items-center gap-2 ${item.bg} ${item.color} px-3 py-1.5 rounded-full text-sm font-bold mb-4`}
+                  className={`inline-flex items-center gap-2 ${item.bg} ${item.color} px-4 py-2 rounded-xl text-base font-bold mb-5`}
                 >
-                  <span>{item.emoji}</span> {item.title}
+                  <item.icon size={20} /> {item.title}
                 </div>
-                <ul className="flex flex-col gap-2">
+                <ul className="flex flex-col gap-3">
                   {item.points.map((p) => (
                     <li
                       key={p}
-                      className="flex items-start gap-2 text-xs sm:text-sm text-gray-600"
+                      className="flex items-start gap-2 text-sm sm:text-base text-gray-700 font-medium"
                     >
-                      <span className={`${item.color} mt-0.5 font-bold`}>
+                      <span className={`${item.color} font-bold mt-0.5`}>
                         ✓
                       </span>{" "}
                       {p}
@@ -539,31 +263,34 @@ export default function SplitPDF() {
         </section>
 
         {/* Features */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-2 text-center">
-            Why Use ModifyPDF to Split PDFs?
-          </h2>
-          <p className="text-gray-500 text-sm text-center mb-6">
-            The most flexible free PDF splitter with visual page selection.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <section className="mb-12 sm:mb-16">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              Why Use ModifyPDF to Split?
+            </h2>
+            <p className="text-gray-600 text-base sm:text-lg">
+              The most flexible free PDF splitter with live visual page
+              selection.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {features.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="bg-white border rounded-xl p-4 flex gap-3 items-start hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 rounded-2xl p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} p-2.5 rounded-lg shrink-0`}
+                    className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center shrink-0`}
                   >
-                    <Icon size={18} />
+                    <Icon size={24} />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-800 text-sm sm:text-base mb-0.5">
+                    <h3 className="font-bold text-gray-900 text-base mb-1">
                       {item.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-gray-500">
+                    <p className="text-sm text-gray-600 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -574,27 +301,27 @@ export default function SplitPDF() {
         </section>
 
         {/* Use cases */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             Popular Use Cases
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {useCases.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.label}
-                  className="bg-white border rounded-xl p-4 text-center hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 rounded-2xl p-5 text-center hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3`}
+                    className={`${item.bg} ${item.color} w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-3`}
                   >
-                    <Icon size={22} />
+                    <Icon size={26} />
                   </div>
-                  <p className="font-semibold text-gray-800 text-xs sm:text-sm">
+                  <p className="font-bold text-gray-900 text-sm sm:text-base mb-1">
                     {item.label}
                   </p>
-                  <p className="text-xs text-gray-400 mt-1 hidden sm:block">
+                  <p className="text-sm text-gray-500 hidden sm:block">
                     {item.desc}
                   </p>
                 </div>
@@ -604,18 +331,18 @@ export default function SplitPDF() {
         </section>
 
         {/* FAQ */}
-        <section className="mb-10 sm:mb-14">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 text-center">
+        <section className="mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             Frequently Asked Questions
           </h2>
           <FaqAccordion faqs={faqs} />
         </section>
 
         {/* Footer note */}
-        <p className="text-xs text-gray-400 text-center pb-8">
+        <p className="text-sm text-gray-500 font-medium text-center pb-8 border-t border-gray-200 pt-8">
           ModifyPDF — Free online PDF tools. No sign-up required.
         </p>
-      </div>
+      </article>
     </>
   );
 }

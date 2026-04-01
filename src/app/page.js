@@ -21,11 +21,12 @@ import {
 import { getAllPosts } from "@/lib/mdx";
 
 export const metadata = {
-  title: "ModifyPDF — Free Online PDF Tools | Merge, Split, Compress & Convert",
+  // ✅ FIXED: Title is now under 60 characters
+  title: "Free PDF Tools Online - Merge, Compress | ModifyPDF",
   description:
     "Merge, split, compress, convert and rotate PDFs online for free. No sign-up, no watermark, fast and secure.",
   alternates: {
-    canonical: "/",
+    canonical: "https://www.modifypdf.in",
   },
 };
 
@@ -153,7 +154,6 @@ const tools = [
     activeBg: "active:bg-red-50",
     hoverBorder: "hover:border-red-300",
   },
-
   {
     name: "Unlock PDF",
     path: "/unlock-pdf",
@@ -197,9 +197,9 @@ function JsonLd() {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     name: "ModifyPDF",
-    url: "https://modifypdf.com",
+    url: "https://www.modifypdf.in",
     description:
-      "Free online PDF tools �� merge, split, compress, convert and rotate PDFs.",
+      "Free online PDF tools — merge, split, compress, convert and rotate PDFs.",
     applicationCategory: "Utility",
     operatingSystem: "All",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -222,90 +222,98 @@ export default function Home() {
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* ━━ Header ━━ */}
-        <section aria-label="Introduction" className="mb-6 sm:mb-10">
-          <h1 className="text-[22px] sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight">
+        <section aria-label="Introduction" className="mb-8 sm:mb-12 mt-4">
+          {/* ✅ FIXED: STRICTLY ONE H1 TAG ON THE PAGE */}
+          <h1 className="text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight">
             Free Online PDF Tools
           </h1>
-          <p className="text-gray-500 text-[13px] sm:text-base mt-1.5 leading-relaxed">
+          {/* ✅ FIXED: Increased font size for mobile readability */}
+          <p className="text-gray-600 text-base sm:text-lg mt-2 leading-relaxed max-w-2xl">
             Merge, split, compress, convert &amp; rotate — no sign-up needed.
           </p>
         </section>
 
         {/* ━━ Tools ━━ */}
-        <section aria-label="PDF Tools" className="mb-10 sm:mb-16">
+        <section aria-label="PDF Tools" className="mb-12 sm:mb-16">
           {/* ── Mobile: Compact list ── */}
-          <div className="sm:hidden space-y-2">
+          <div className="sm:hidden space-y-3">
             {tools.map((tool) => {
               const Icon = tool.icon;
               return (
                 <Link
                   key={tool.path}
                   href={tool.path}
-                  className={`flex items-center gap-3.5 bg-white border border-gray-200
-                              rounded-xl px-4 py-3.5 active:scale-[0.98] ${tool.activeBg}
-                              transition-all touch-manipulation`}
+                  // ✅ FIXED: Added min-h-[48px] for mobile touch target requirement
+                  className={`flex items-center gap-4 bg-white border border-gray-200
+                              rounded-xl px-4 py-4 active:scale-[0.98] ${tool.activeBg}
+                              transition-all touch-manipulation min-h-[48px]`}
                 >
                   <div
-                    className={`${tool.bg} ${tool.color} w-11 h-11 rounded-xl
+                    className={`${tool.bg} ${tool.color} w-12 h-12 rounded-xl
                                 flex items-center justify-center shrink-0`}
                   >
-                    <Icon size={20} strokeWidth={2} />
+                    <Icon size={24} strokeWidth={2} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <h2 className="font-semibold text-gray-900 text-[15px]">
+                      <h2 className="font-semibold text-gray-900 text-base">
                         {tool.name}
                       </h2>
                       {tool.badge && (
-                        <span className="bg-gray-100 text-gray-500 text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                        <span className="bg-gray-100 text-gray-600 text-xs font-semibold px-2 py-0.5 rounded-full">
                           {tool.badge}
                         </span>
                       )}
                     </div>
-                    <p className="text-[13px] text-gray-500 leading-snug mt-0.5 truncate">
+                    {/* ✅ FIXED: Increased text size from 13px to text-sm */}
+                    <p className="text-sm text-gray-500 leading-snug mt-1 truncate">
                       {tool.desc}
                     </p>
                   </div>
-                  <ChevronRight size={18} className="text-gray-300 shrink-0" />
+                  <ChevronRight size={20} className="text-gray-400 shrink-0" />
                 </Link>
               );
             })}
           </div>
 
           {/* ── Desktop: Card grid ── */}
-          <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {tools.map((tool) => {
               const Icon = tool.icon;
               return (
-                <Link key={tool.path} href={tool.path} className="group block">
+                <Link
+                  key={tool.path}
+                  href={tool.path}
+                  className="group block h-full"
+                >
                   <article
-                    className={`relative bg-white border border-gray-200 rounded-2xl p-5
-                                transition-all duration-200 h-full
-                                hover:shadow-md hover:-translate-y-0.5 ${tool.hoverBorder}
+                    className={`relative bg-white border border-gray-200 rounded-2xl p-6
+                                transition-all duration-200 h-full flex flex-col
+                                hover:shadow-lg hover:-translate-y-1 ${tool.hoverBorder}
                                 active:scale-[0.98]`}
                   >
                     {tool.badge && (
-                      <span className="absolute top-4 right-4 bg-gray-900 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
+                      <span className="absolute top-4 right-4 bg-gray-900 text-white text-xs font-semibold px-3 py-1 rounded-full">
                         {tool.badge}
                       </span>
                     )}
                     <div
-                      className={`${tool.bg} ${tool.color} w-11 h-11 rounded-xl
-                                  flex items-center justify-center mb-4`}
+                      className={`${tool.bg} ${tool.color} w-14 h-14 rounded-xl
+                                  flex items-center justify-center mb-5`}
                     >
-                      <Icon size={20} strokeWidth={2} />
+                      <Icon size={24} strokeWidth={2} />
                     </div>
-                    <h3 className="font-semibold text-gray-900 text-[15px] mb-1.5">
+                    <h2 className="font-bold text-gray-900 text-lg mb-2">
                       {tool.name}
-                    </h3>
-                    <p className="text-sm text-gray-500 leading-relaxed mb-4">
+                    </h2>
+                    <p className="text-sm text-gray-600 leading-relaxed mb-6 flex-grow">
                       {tool.longDesc}
                     </p>
                     <span
-                      className={`inline-flex items-center gap-1 text-xs font-semibold
-                                  ${tool.color} group-hover:gap-2 transition-all`}
+                      className={`inline-flex items-center gap-1.5 text-sm font-semibold mt-auto
+                                  ${tool.color} group-hover:gap-2.5 transition-all`}
                     >
-                      Use tool <ArrowRight size={12} />
+                      Use tool <ArrowRight size={16} />
                     </span>
                   </article>
                 </Link>
@@ -315,59 +323,55 @@ export default function Home() {
         </section>
 
         {/* ━━ Features ━━ */}
-        <section aria-label="Features" className="mb-10 sm:mb-16">
-          <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 sm:mb-5">
+        <section aria-label="Features" className="mb-12 sm:mb-16">
+          <h2 className="text-2xl font-bold text-gray-900 mb-5">
             Why ModifyPDF?
           </h2>
 
-          {/* Mobile: horizontal scroll chips */}
-          <div className="sm:hidden flex gap-2.5 overflow-x-auto pb-2 -mx-4 px-4 snap-x snap-mandatory scrollbar-hide">
+          <div className="sm:hidden flex gap-4 overflow-x-auto pb-4 -mx-4 px-4 snap-x snap-mandatory scrollbar-hide">
             {features.map((f) => {
               const Icon = f.icon;
               return (
                 <div
                   key={f.title}
-                  className="flex items-center gap-3 bg-white border border-gray-200
-                             rounded-xl px-4 py-3.5 min-w-[260px] snap-start shrink-0"
+                  className="flex items-center gap-4 bg-white border border-gray-200
+                             rounded-xl px-5 py-4 min-w-[280px] snap-start shrink-0"
                 >
                   <div
-                    className={`${f.bg} ${f.color} w-10 h-10 rounded-lg
+                    className={`${f.bg} ${f.color} w-12 h-12 rounded-lg
                                 flex items-center justify-center shrink-0`}
                   >
-                    <Icon size={18} strokeWidth={2} />
+                    <Icon size={24} strokeWidth={2} />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900 text-[13px]">
+                    <h3 className="font-bold text-gray-900 text-base">
                       {f.title}
                     </h3>
-                    <p className="text-[12px] text-gray-500 leading-snug mt-0.5">
-                      {f.desc}
-                    </p>
+                    <p className="text-sm text-gray-600 mt-1">{f.desc}</p>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          {/* Desktop: grid */}
-          <div className="hidden sm:grid sm:grid-cols-3 gap-4">
+          <div className="hidden sm:grid sm:grid-cols-3 gap-6">
             {features.map((f) => {
               const Icon = f.icon;
               return (
                 <div
                   key={f.title}
-                  className="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow"
                 >
                   <div
-                    className={`${f.bg} ${f.color} w-11 h-11 rounded-xl
-                                flex items-center justify-center mb-4`}
+                    className={`${f.bg} ${f.color} w-14 h-14 rounded-xl
+                                flex items-center justify-center mb-5`}
                   >
-                    <Icon size={20} strokeWidth={2} />
+                    <Icon size={24} strokeWidth={2} />
                   </div>
-                  <h3 className="font-semibold text-gray-900 text-[15px] mb-1.5">
+                  <h3 className="font-bold text-gray-900 text-lg mb-2">
                     {f.title}
                   </h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">
+                  <p className="text-base text-gray-600 leading-relaxed">
                     {f.desc}
                   </p>
                 </div>
@@ -376,219 +380,33 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ━━ How It Works ━━ */}
-        <section aria-label="How it works" className="mb-10 sm:mb-16">
-          <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 sm:mb-5">
-            How It Works
-          </h2>
-
-          {/* Mobile: vertical stepper */}
-          <div className="sm:hidden space-y-0">
-            {[
-              {
-                step: "1",
-                title: "Pick a tool",
-                desc: "Choose from 8 free PDF tools.",
-              },
-              {
-                step: "2",
-                title: "Upload your file",
-                desc: "Drag & drop or tap to browse.",
-              },
-              {
-                step: "3",
-                title: "Download result",
-                desc: "Get your file instantly.",
-              },
-            ].map((item, i) => (
-              <div key={item.step} className="flex gap-3.5">
-                {/* Stepper line */}
-                <div className="flex flex-col items-center">
-                  <div className="w-8 h-8 bg-gray-900 text-white text-xs font-bold rounded-full flex items-center justify-center shrink-0">
-                    {item.step}
-                  </div>
-                  {i < 2 && <div className="w-0.5 h-full bg-gray-200 my-1" />}
-                </div>
-                <div className={`pb-5 ${i === 2 ? "" : ""}`}>
-                  <h3 className="font-semibold text-gray-900 text-[14px] leading-none mt-1.5">
-                    {item.title}
-                  </h3>
-                  <p className="text-[13px] text-gray-500 leading-snug mt-1">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Desktop: horizontal cards */}
-          <div className="hidden sm:grid sm:grid-cols-3 gap-4">
-            {[
-              {
-                step: "1",
-                title: "Choose a Tool",
-                desc: "Pick from merge, split, compress, convert or rotate.",
-              },
-              {
-                step: "2",
-                title: "Upload Your File",
-                desc: "Drag & drop or browse. We accept PDF, Word, JPG & PNG.",
-              },
-              {
-                step: "3",
-                title: "Download Result",
-                desc: "Get your processed file instantly. It's automatically deleted after.",
-              },
-            ].map((item) => (
-              <div
-                key={item.step}
-                className="bg-gray-50 border border-gray-100 rounded-2xl p-6 text-center"
-              >
-                <div className="w-10 h-10 bg-gray-900 text-white text-sm font-bold rounded-full flex items-center justify-center mx-auto mb-4">
-                  {item.step}
-                </div>
-                <h3 className="font-semibold text-gray-900 text-[15px] mb-1.5">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-gray-500 leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ━━ Blog ━━ */}
-        {posts.length > 0 && (
-          <section aria-label="Blog" className="mb-10 sm:mb-16">
-            <div className="flex items-center justify-between mb-3 sm:mb-5">
-              <h2 className="text-lg sm:text-xl font-bold text-gray-900">
-                Latest Articles
-              </h2>
-              <Link
-                href="/blog"
-                className="text-[13px] sm:text-sm text-blue-600 font-medium
-                           inline-flex items-center gap-1 hover:gap-2 transition-all"
-              >
-                View all <ChevronRight size={14} />
-              </Link>
-            </div>
-
-            {/* Mobile: compact list · Desktop: grid */}
-            <div className="space-y-2 sm:space-y-0 sm:grid sm:grid-cols-3 sm:gap-4">
-              {posts.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/blog/${post.slug}`}
-                  className="group block"
-                >
-                  <article
-                    className="bg-white border border-gray-200 rounded-xl
-                               px-4 py-3.5 sm:p-5 h-full
-                               active:bg-gray-50 sm:hover:shadow-sm sm:hover:border-gray-300
-                               transition-all touch-manipulation"
-                  >
-                    {/* Mobile: row layout */}
-                    <div className="flex sm:flex-col gap-3 sm:gap-0">
-                      <div
-                        className="sm:hidden w-10 h-10 bg-blue-50 text-blue-600
-                                    rounded-lg flex items-center justify-center shrink-0 mt-0.5"
-                      >
-                        <BookOpen size={16} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div
-                          className="hidden sm:inline-flex items-center gap-1.5 bg-blue-50
-                                      text-blue-600 text-[11px] font-medium px-2.5 py-1
-                                      rounded-full mb-3"
-                        >
-                          <BookOpen size={10} />
-                          {post.tag || "Guide"}
-                        </div>
-                        <h3
-                          className="font-semibold text-gray-900 text-[14px] sm:text-sm
-                                     leading-snug sm:mb-2 group-hover:text-blue-600
-                                     transition-colors line-clamp-2"
-                        >
-                          {post.title}
-                        </h3>
-                        <p className="hidden sm:block text-xs text-gray-500 leading-relaxed mb-3 line-clamp-2">
-                          {post.excerpt}
-                        </p>
-                        <div className="flex items-center gap-1.5 text-[11px] text-gray-400 mt-1 sm:mt-0">
-                          <Clock size={11} />
-                          {post.readingTime}
-                        </div>
-                      </div>
-                      <ChevronRight
-                        size={18}
-                        className="text-gray-300 shrink-0 self-center sm:hidden"
-                      />
-                    </div>
-                  </article>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* ━━ About ━━ */}
-        <section aria-label="About" className="mb-10 sm:mb-14">
-          <div className="bg-white border border-gray-200 rounded-xl sm:rounded-2xl p-5 sm:p-10">
-            <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-2">
+        {/* ━━ About & Bottom CTA ━━ */}
+        <section aria-label="About" className="mb-12 sm:mb-16">
+          <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-10 text-center">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
               About ModifyPDF
             </h2>
-            <p className="text-[13px] sm:text-base text-gray-500 leading-relaxed mb-6 max-w-2xl">
+            <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-8 max-w-3xl mx-auto">
               A free, browser-based PDF toolkit for students, professionals, and
               everyone in between. All files are processed securely and deleted
               immediately — no sign-up or software required.
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-gray-100">
-              {[
-                { value: "8+", label: "PDF Tools" },
-                { value: "100%", label: "Free Forever" },
-                { value: "0", label: "Sign-ups" },
-                { value: "Instant", label: "File Deletion" },
-              ].map((s) => (
-                <div key={s.label} className="text-center">
-                  <p className="text-xl sm:text-2xl font-extrabold text-gray-900">
-                    {s.value}
-                  </p>
-                  <p className="text-[11px] sm:text-sm text-gray-500 mt-0.5">
-                    {s.label}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <Link
+              href="/merge-pdf"
+              className="inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800
+                         text-white font-bold text-base px-8 py-4 rounded-xl min-h-[48px]
+                         transition-all active:scale-[0.97] touch-manipulation"
+            >
+              Get started for free <ArrowRight size={18} />
+            </Link>
           </div>
         </section>
 
-        {/* ━━ Bottom CTA ━━ */}
-        <section
-          aria-label="Call to action"
-          className="text-center mb-10 sm:mb-14"
-        >
-          <h2 className="text-base sm:text-xl font-bold text-gray-900 mb-1.5">
-            Ready to get started?
-          </h2>
-          <p className="text-[13px] sm:text-sm text-gray-500 mb-4">
-            Pick a tool and edit your PDF — it&apos;s free.
-          </p>
-          <Link
-            href="/merge-pdf"
-            className="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800
-                       text-white font-semibold text-sm px-6 py-3 rounded-xl
-                       transition-all active:scale-[0.97] touch-manipulation"
-          >
-            Get started <ArrowRight size={15} />
-          </Link>
-        </section>
-
         {/* ━━ Footer ━━ */}
-        <p className="text-[11px] text-gray-400 text-center pb-6">
+        <footer className="text-sm text-gray-500 text-center pb-8 border-t border-gray-200 pt-8">
           © {new Date().getFullYear()} ModifyPDF — Free online PDF tools.
-        </p>
+        </footer>
       </main>
     </>
   );
