@@ -258,17 +258,13 @@ export default function MergePDF() {
         </section>
 
         {/* FAQ */}
-        <section className="mb-12 sm:mb-16">
+        <section className="mb-0">
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             Frequently Asked Questions
           </h2>
           <FaqAccordion faqs={faqs} />
         </section>
 
-        {/* Footer note */}
-        <p className="text-sm text-gray-500 font-medium text-center pb-8 border-t border-gray-200 pt-8">
-          ModifyPDF — Free online PDF tools. No sign-up required.
-        </p>
       </article>
     </>
   );

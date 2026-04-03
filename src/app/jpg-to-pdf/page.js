@@ -133,10 +133,9 @@ export default function JpgToPDF() {
             border-2 border-dashed rounded-2xl cursor-pointer
             p-8 sm:p-14 lg:p-20 text-center flex flex-col items-center justify-center
             transition-colors duration-200 min-h-[250px]
-            ${
-              isDragActive
-                ? "border-[#4A70A9] bg-blue-50"
-                : "border-gray-300 bg-gray-50 hover:bg-gray-100"
+            ${isDragActive
+              ? "border-[#4A70A9] bg-blue-50"
+              : "border-gray-300 bg-gray-50 hover:bg-gray-100"
             }
           `}
         >
@@ -395,7 +394,7 @@ export default function JpgToPDF() {
         </section>
 
         {/* FAQ */}
-        <section className="mb-12 sm:mb-16">
+        <section className="mb-0">
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             Frequently Asked Questions
           </h2>
@@ -433,11 +432,6 @@ export default function JpgToPDF() {
             ))}
           </div>
         </section>
-
-        {/* Footer note */}
-        <p className="text-sm text-gray-500 font-medium text-center pb-8 border-t border-gray-200 pt-8">
-          ModifyPDF — Free online PDF tools. No sign-up required.
-        </p>
       </article>
     </>
   );

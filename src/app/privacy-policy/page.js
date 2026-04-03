@@ -209,7 +209,7 @@ Continued use of ModifyPDF after changes means you accept the updated Privacy Po
     title: "13. Contact Us",
     content: `If you have any questions or concerns about this Privacy Policy, please contact us:
 
-Email: abhidhakar001@gmail.com
+Email: modifypdfofficial@gmail.com
 Website: https://www.modifypdf.in`,
   },
 ];
@@ -239,10 +239,9 @@ export default function PrivacyPolicy() {
 
       <ToolLayout
         title="Privacy Policy"
-        description="Last Updated: March 19, 2026"
+        description="Last Updated: March 19, 2024"
       >
         <div className="max-w-4xl mx-auto text-left">
-          {/* Intro banner */}
           <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-6 sm:p-8 mb-8 text-white shadow-sm">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
@@ -257,7 +256,6 @@ export default function PrivacyPolicy() {
             </p>
           </div>
 
-          {/* Highlight badges */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
             {highlights.map((item) => {
               const Icon = item.icon;
@@ -279,7 +277,6 @@ export default function PrivacyPolicy() {
             })}
           </div>
 
-          {/* Sections */}
           <div className="flex flex-col gap-4">
             {sections.map((section) => {
               const Icon = section.icon;
@@ -306,7 +303,6 @@ export default function PrivacyPolicy() {
             })}
           </div>
 
-          {/* Footer */}
           <div className="mt-10 pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-sm text-gray-500">
               © {new Date().getFullYear()} ModifyPDF. All rights reserved.

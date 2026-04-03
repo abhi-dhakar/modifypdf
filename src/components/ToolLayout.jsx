@@ -3,7 +3,7 @@ export default function ToolLayout({ title, description, children }) {
   return (
     <div className="max-w-5xl mx-auto w-full">
       {/* ✅ FIXED: Now centered on mobile, but left-aligned on desktop */}
-      <div className="text-center sm:text-left mb-6 sm:mb-8 mt-2 sm:mt-0">
+      <div className="text-center sm:text-left mb-6 sm:mb-8 mt-0">
         <h1 className="text-3xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight mb-2 sm:mb-3">
           {title}
         </h1>

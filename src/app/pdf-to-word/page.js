@@ -314,7 +314,7 @@ export default function PdfToWord() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="mt-12 text-center pb-12 border-t border-gray-200 pt-12">
+      <section className="mt-12 text-center pb-0 border-t border-gray-200 pt-12">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4">
           Ready to Convert?
         </h2>

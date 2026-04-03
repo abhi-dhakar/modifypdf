@@ -210,7 +210,7 @@ export default function AddWatermarkPage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto pb-10">
+    <div className="max-w-6xl mx-auto">
       <style
         dangerouslySetInnerHTML={{
           __html: `

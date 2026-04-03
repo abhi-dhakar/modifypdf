@@ -2,7 +2,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
   Mail,
   MessageSquare,
@@ -38,7 +37,7 @@ export default function ContactPageClient({ faqs, socials }) {
       setForm({ name: "", email: "", message: "" });
     } catch (err) {
       alert(
-        "Something went wrong. Please email us directly at abhidhakar001@gmail.com",
+        "Something went wrong. Please email us directly at modifypdfofficial@gmail.com",
       );
     } finally {
       setLoading(false);
@@ -50,7 +49,7 @@ export default function ContactPageClient({ faqs, socials }) {
       {/* Intro banner */}
       <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-6 sm:p-8 mb-8 text-white shadow-sm">
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center">
+          <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
             <MessageSquare size={22} />
           </div>
           <h2 className="text-xl font-bold">Get in Touch</h2>
@@ -59,10 +58,10 @@ export default function ContactPageClient({ faqs, socials }) {
           We typically respond within 24–48 hours. For urgent issues, email us
           directly at{" "}
           <a
-            href="mailto:abhidhakar001@gmail.com"
-            className="underline text-white font-semibold"
+            href="mailto:modifypdfofficial@gmail.com"
+            className="underline text-white font-semibold hover:text-blue-200 transition-colors"
           >
-            abhidhakar001@gmail.com
+            modifypdfofficial@gmail.com
           </a>
         </p>
       </div>
@@ -82,7 +81,7 @@ export default function ContactPageClient({ faqs, socials }) {
                 Message Sent!
               </h3>
               <p className="text-base text-gray-600 max-w-md">
-                Thanks for reaching out. We&apos;ll get back to you within 24–48
+                Thanks for reaching out. We'll get back to you within 24–48
                 hours.
               </p>
               <button
@@ -104,7 +103,7 @@ export default function ContactPageClient({ faqs, socials }) {
                 <input
                   id="name"
                   type="text"
-                  placeholder="Abhishek Nagar"
+                  placeholder="e.g. Abhishek Nagar"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   autoComplete="name"
@@ -159,7 +158,6 @@ export default function ContactPageClient({ faqs, socials }) {
                 />
               </div>
 
-              {/* ✅ loading spinner button */}
               <button
                 type="submit"
                 disabled={loading}
@@ -187,16 +185,16 @@ export default function ContactPageClient({ faqs, socials }) {
           {/* Email card */}
           <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
             <div className="flex items-center gap-3 mb-3">
-              <div className="bg-blue-50 text-blue-600 w-11 h-11 rounded-xl flex items-center justify-center">
+              <div className="bg-blue-50 text-blue-600 w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
                 <Mail size={18} />
               </div>
               <h3 className="text-base font-bold text-gray-900">Email Us</h3>
             </div>
             <a
-              href="mailto:abhidhakar001@gmail.com"
+              href="mailto:modifypdfofficial@gmail.com"
               className="text-base text-blue-600 hover:underline break-all font-medium"
             >
-              abhidhakar001@gmail.com
+              modifypdfofficial@gmail.com
             </a>
             <p className="text-sm text-gray-500 mt-2">
               Usually replies within 24–48 hours
@@ -216,7 +214,7 @@ export default function ContactPageClient({ faqs, socials }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`flex items-center justify-between gap-3 border ${s.border} rounded-xl px-4 py-3
-                              hover:shadow-sm transition-all min-h-[54px]`}
+                              hover:shadow-sm transition-all min-h-[54px] group`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
@@ -225,7 +223,7 @@ export default function ContactPageClient({ faqs, socials }) {
                       {s.badge}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-gray-800">
+                      <p className="text-sm font-semibold text-gray-800 group-hover:text-blue-600 transition-colors">
                         {s.label}
                       </p>
                       <p className="text-sm text-gray-500 truncate">
@@ -233,7 +231,10 @@ export default function ContactPageClient({ faqs, socials }) {
                       </p>
                     </div>
                   </div>
-                  <ExternalLink size={16} className="text-gray-400 shrink-0" />
+                  <ExternalLink
+                    size={16}
+                    className="text-gray-400 shrink-0 group-hover:text-blue-500 transition-colors"
+                  />
                 </a>
               ))}
             </div>
@@ -242,7 +243,7 @@ export default function ContactPageClient({ faqs, socials }) {
       </div>
 
       {/* FAQ */}
-      <div className="mb-12">
+      <div className="mb-0">
         <h2 className="text-xl font-bold text-gray-900 mb-5">
           Frequently Asked Questions
         </h2>
@@ -254,10 +255,10 @@ export default function ContactPageClient({ faqs, socials }) {
             >
               <button
                 onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left min-h-[54px] touch-manipulation"
+                className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left min-h-[54px] touch-manipulation hover:bg-gray-50 transition-colors"
                 aria-expanded={openFaq === i}
               >
-                <span className="text-base font-semibold text-gray-900">
+                <span className="text-base font-semibold text-gray-900 pr-4">
                   {item.q}
                 </span>
                 <ChevronDown
@@ -268,7 +269,7 @@ export default function ContactPageClient({ faqs, socials }) {
                 />
               </button>
               {openFaq === i && (
-                <div className="px-5 pb-5 animate-fadeIn">
+                <div className="px-5 pb-5 pt-1 animate-fadeIn">
                   <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                     {item.a}
                   </p>
@@ -276,24 +277,6 @@ export default function ContactPageClient({ faqs, socials }) {
               )}
             </div>
           ))}
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div className="pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="text-sm text-gray-500">
-          © {new Date().getFullYear()} ModifyPDF. All rights reserved.
-        </p>
-        <div className="flex items-center gap-5 text-sm text-gray-500">
-          <Link
-            href="/privacy-policy"
-            className="hover:text-blue-600 transition-colors"
-          >
-            Privacy Policy
-          </Link>
-          <Link href="/terms" className="hover:text-blue-600 transition-colors">
-            Terms of Service
-          </Link>
         </div>
       </div>
     </div>

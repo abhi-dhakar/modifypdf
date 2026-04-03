@@ -31,7 +31,7 @@ export default function BlogPage() {
       {featured && (
         <Link
           href={`/blog/${featured.slug}`}
-          className="block mb-12 group"
+          className="block mb-0 group"
           aria-label={`Read featured post: ${featured.title}`}
         >
           <div
@@ -83,7 +83,7 @@ export default function BlogPage() {
       {rest.length > 0 && (
         <>
           <h2 className="text-xl font-bold text-gray-900 mb-6">All Articles</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-0">
             {rest.map((post) => (
               <Link
                 key={post.slug}
@@ -127,11 +127,6 @@ export default function BlogPage() {
           </div>
         </>
       )}
-
-      {/* Footer note */}
-      <footer className="text-sm text-gray-500 text-center pb-12 pt-8 border-t border-gray-200">
-        © {new Date().getFullYear()} ModifyPDF — Free online PDF tools.
-      </footer>
     </div>
   );
 }

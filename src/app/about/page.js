@@ -23,12 +23,10 @@ export const viewport = {
 };
 
 export const metadata = {
-  // ✅ FIXED: Title length is perfect (35 chars)
   title: "About ModifyPDF - Free PDF Tools",
   description:
     "Learn about ModifyPDF and our mission to provide free, fast, and secure PDF tools for everyone.",
   alternates: {
-    // ✅ FIXED: Using full absolute URL for canonical
     canonical: "https://www.modifypdf.in/about",
   },
 };
@@ -151,7 +149,6 @@ export default function About() {
       description="Free, fast, and private PDF tools for everyone."
     >
       <div className="max-w-3xl mx-auto text-left">
-        {/* Hero banner */}
         <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-6 sm:p-10 mb-8 text-white shadow-md">
           <div className="inline-flex items-center gap-2 bg-white/20 text-white text-sm font-medium px-4 py-1.5 rounded-full mb-5">
             🚀 Built in India
@@ -159,7 +156,6 @@ export default function About() {
           <h2 className="text-2xl sm:text-3xl font-bold mb-4">
             PDF tools that just work.
           </h2>
-          {/* ✅ FIXED: Font size bumped for mobile */}
           <p className="text-blue-50 text-base leading-relaxed max-w-xl">
             ModifyPDF was created to give everyone access to powerful PDF tools
             — for free, without sign-ups, without watermarks, and without
@@ -167,10 +163,8 @@ export default function About() {
           </p>
         </div>
 
-        {/* Story */}
         <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 sm:p-8 mb-8">
           <h2 className="text-xl font-bold text-gray-900 mb-4">The Story</h2>
-          {/* ✅ FIXED: Font size bumped to text-base */}
           <div className="text-base text-gray-600 leading-relaxed flex flex-col gap-4">
             <p>
               ModifyPDF started as a personal project by{" "}
@@ -194,7 +188,6 @@ export default function About() {
           </div>
         </div>
 
-        {/* Values */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
           {values.map((item) => {
             const Icon = item.icon;
@@ -221,7 +214,6 @@ export default function About() {
           })}
         </div>
 
-        {/* Tools grid */}
         <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 sm:p-8 mb-10">
           <h2 className="text-xl font-bold text-gray-900 mb-2">All Tools</h2>
           <p className="text-sm text-gray-500 mb-6">
@@ -234,7 +226,6 @@ export default function About() {
                 <Link
                   key={tool.name}
                   href={tool.path}
-                  // ✅ FIXED: min-h-[48px] for touch targets
                   className="flex flex-col items-center gap-3 p-4 rounded-xl border border-gray-100
                              hover:border-blue-300 hover:bg-blue-50/50 hover:shadow-sm transition-all group text-center min-h-[100px]"
                 >
@@ -252,7 +243,6 @@ export default function About() {
           </div>
         </div>
 
-        {/* CTA */}
         <div className="bg-gray-900 rounded-2xl p-6 sm:p-8 mb-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
             <h3 className="text-lg font-bold text-white mb-2">
@@ -264,7 +254,6 @@ export default function About() {
           </div>
           <Link
             href="/contact"
-            // ✅ FIXED: min-h-[48px] for touch targets
             className="shrink-0 flex items-center justify-center gap-2 bg-blue-600 text-white text-base
                        font-bold px-6 py-3 rounded-xl hover:bg-blue-500 transition-colors min-h-[48px] w-full sm:w-auto touch-manipulation"
           >
@@ -272,9 +261,7 @@ export default function About() {
           </Link>
         </div>
 
-        {/* Footer */}
         <div className="pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left pb-8">
-          {/* ✅ FIXED: Dynamic Year */}
           <p className="text-sm text-gray-500 font-medium">
             © {new Date().getFullYear()} ModifyPDF by Abhishek Nagar.
           </p>

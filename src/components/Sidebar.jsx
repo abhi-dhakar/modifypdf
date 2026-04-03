@@ -84,9 +84,9 @@ export default function Sidebar() {
     return () => window.removeEventListener("keydown", handleEsc);
   }, [mobileOpen, close]);
 
-  // Handle sidebar collapse and sync layout margin safely
+  // ✅ FIXED: Target the #main-content div instead of <main> to prevent double margins
   useEffect(() => {
-    const mainContent = document.querySelector("main");
+    const mainContent = document.getElementById("main-content");
     if (mainContent) {
       if (isCollapsed) {
         mainContent.classList.add("md:ml-[80px]");
@@ -123,7 +123,6 @@ export default function Sidebar() {
           } pt-5 pb-4 border-b border-white/[0.06] mb-3 mx-4 transition-all`}
         >
           <Link href="/" className="group flex items-center gap-3">
-            {/* ✅ FIXED: Added priority for faster LCP load */}
             <Image
               src="/logo.png"
               alt="ModifyPDF Logo"
@@ -266,7 +265,6 @@ export default function Sidebar() {
                 </Link>
               ))}
             </div>
-            {/* ✅ FIXED: Dynamic year */}
             <p className="text-xs text-gray-600 mt-3">
               © {new Date().getFullYear()} ModifyPDF
             </p>
@@ -278,7 +276,6 @@ export default function Sidebar() {
       <header className="md:hidden fixed top-0 left-0 right-0 z-40 bg-slate-900 border-b border-white/20 safe-top h-[60px] flex items-center">
         <div className="flex items-center justify-between px-3 w-full">
           <div className="flex items-center gap-1">
-            {/* ✅ FIXED: Mobile Touch Target w-12 h-12 */}
             <button
               onClick={() => setMobileOpen(true)}
               className="w-12 h-12 flex items-center justify-center rounded-xl
@@ -294,7 +291,6 @@ export default function Sidebar() {
               href="/"
               className="flex items-center gap-2 active:opacity-70 transition-opacity ml-1 py-2"
             >
-              {/* ✅ FIXED: Added priority for mobile LCP */}
               <Image
                 src="/logo.png"
                 alt="ModifyPDF Logo"
@@ -309,7 +305,6 @@ export default function Sidebar() {
             </Link>
           </div>
 
-          {/* ✅ FIXED: Increased size for mobile touch target */}
           <Link
             href="/merge-pdf"
             className="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 active:bg-white/20 
@@ -363,7 +358,6 @@ export default function Sidebar() {
               />
               <span className="text-lg font-bold text-white">ModifyPDF</span>
             </Link>
-            {/* ✅ FIXED: Mobile Touch Target w-12 h-12 */}
             <button
               onClick={close}
               className="w-12 h-12 flex items-center justify-center rounded-xl
@@ -379,7 +373,6 @@ export default function Sidebar() {
             className="flex-1 overflow-y-auto overscroll-contain py-3 px-3"
             style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}
           >
-            {/* ✅ FIXED: Font sizes scaled up */}
             <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-3 mb-2">
               Tools
             </p>
@@ -392,7 +385,6 @@ export default function Sidebar() {
                     key={tool.path}
                     href={tool.path}
                     onClick={close}
-                    // ✅ FIXED: Mobile Touch Target min-h-[48px]
                     className={`flex items-center gap-3 px-3 py-3 rounded-xl min-h-[48px]
                                 transition-colors touch-manipulation
                                 ${
@@ -435,7 +427,6 @@ export default function Sidebar() {
               <Link
                 href="/blog"
                 onClick={close}
-                // ✅ FIXED: Mobile Touch Target min-h-[48px]
                 className={`flex items-center gap-3 px-3 py-3 rounded-xl min-h-[48px]
                             transition-colors touch-manipulation
                             ${
@@ -477,7 +468,6 @@ export default function Sidebar() {
                     key={link.path}
                     href={link.path}
                     onClick={close}
-                    // ✅ FIXED: Increased height and font size for touching
                     className={`flex items-center gap-2 px-3 py-3 rounded-lg min-h-[44px]
                                 text-sm transition-colors touch-manipulation
                                 ${

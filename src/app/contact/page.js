@@ -98,7 +98,7 @@ function ContactJsonLd() {
       "@type": "Organization",
       name: "ModifyPDF",
       url: "https://www.modifypdf.in",
-      email: "abhidhakar001@gmail.com",
+      email: "modifypdfofficial@gmail.com",
     },
   };
 

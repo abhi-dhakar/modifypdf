@@ -211,10 +211,9 @@ export default function PdfToJPG() {
                 border-2 border-dashed rounded-2xl cursor-pointer
                 p-10 sm:p-16 lg:p-20 text-center flex flex-col items-center justify-center
                 transition-colors duration-200 min-h-[250px]
-                ${
-                  isDragActive
-                    ? "border-[#87BAC3] bg-blue-50"
-                    : "border-gray-300 bg-gray-50 hover:bg-gray-100"
+                ${isDragActive
+                  ? "border-[#87BAC3] bg-blue-50"
+                  : "border-gray-300 bg-gray-50 hover:bg-gray-100"
                 }
               `}
             >
@@ -283,10 +282,9 @@ export default function PdfToJPG() {
                           onClick={() => setFormat(f)}
                           // ✅ FIXED: Min height for touch targets
                           className={`flex-1 py-3 rounded-xl text-sm font-bold border-2 transition-all touch-manipulation min-h-[48px]
-                            ${
-                              format === f
-                                ? "border-[#87BAC3] bg-blue-50 text-black shadow-inner"
-                                : "border-gray-200 hover:border-gray-300 text-gray-700"
+                            ${format === f
+                              ? "border-[#87BAC3] bg-blue-50 text-black shadow-inner"
+                              : "border-gray-200 hover:border-gray-300 text-gray-700"
                             }`}
                         >
                           {f.toUpperCase()}
@@ -362,10 +360,9 @@ export default function PdfToJPG() {
                   <button
                     onClick={() => handleModeChange("all")}
                     className={`flex-1 p-4 rounded-xl border-2 text-left transition-all touch-manipulation min-h-[60px]
-                      ${
-                        convertMode === "all"
-                          ? "border-[#87BAC3] bg-blue-50"
-                          : "border-gray-200 hover:border-gray-300"
+                      ${convertMode === "all"
+                        ? "border-[#87BAC3] bg-blue-50"
+                        : "border-gray-200 hover:border-gray-300"
                       }`}
                   >
                     <div className="flex items-center gap-2 font-bold text-base mb-1 text-gray-900">
@@ -386,10 +383,9 @@ export default function PdfToJPG() {
                   <button
                     onClick={() => handleModeChange("selected")}
                     className={`flex-1 p-4 rounded-xl border-2 text-left transition-all touch-manipulation min-h-[60px]
-                      ${
-                        convertMode === "selected"
-                          ? "border-[#87BAC3] bg-blue-50"
-                          : "border-gray-200 hover:border-gray-300"
+                      ${convertMode === "selected"
+                        ? "border-[#87BAC3] bg-blue-50"
+                        : "border-gray-200 hover:border-gray-300"
                       }`}
                   >
                     <div className="flex items-center gap-2 font-bold text-base mb-1 text-gray-900">
@@ -431,10 +427,9 @@ export default function PdfToJPG() {
                     convertMode === "selected" && selectedPages.length === 0
                   }
                   className={`w-full sm:w-auto px-8 py-4 min-h-[54px] rounded-xl font-bold text-base transition-all touch-manipulation shadow-md
-                    ${
-                      convertMode === "all" || selectedPages.length > 0
-                        ? "bg-[#87BAC3] text-black hover:bg-[#6a9aa8] active:scale-[0.98]"
-                        : "bg-blue-300 text-white cursor-not-allowed shadow-none"
+                    ${convertMode === "all" || selectedPages.length > 0
+                      ? "bg-[#87BAC3] text-black hover:bg-[#6a9aa8] active:scale-[0.98]"
+                      : "bg-blue-300 text-white cursor-not-allowed shadow-none"
                     }`}
                 >
                   {convertMode === "all"
@@ -677,7 +672,7 @@ export default function PdfToJPG() {
         </section>
 
         {/* FAQ */}
-        <section className="mb-12 sm:mb-16">
+        <section className="mb-0">
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             Frequently Asked Questions
           </h2>
@@ -716,10 +711,6 @@ export default function PdfToJPG() {
           </div>
         </section>
 
-        {/* Footer note */}
-        <p className="text-sm text-gray-500 font-medium text-center pb-8 border-t border-gray-200 pt-8">
-          ModifyPDF — Free online PDF tools. No sign-up required.
-        </p>
       </article>
     </>
   );

@@ -15,10 +15,10 @@ function safeLocaleDate(date) {
   const d = new Date(date);
   return date && !isNaN(d)
     ? d.toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      })
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    })
     : "No date";
 }
 
@@ -164,7 +164,7 @@ export default async function BlogPost({ params }) {
 
         {/* Related */}
         {related.length > 0 && (
-          <div className="border-t pt-10 mb-12">
+          <div className="border-t pt-10 mb-0">
             <h2 className="text-xl font-bold mb-5">Related Articles</h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">

@@ -182,10 +182,9 @@ export default function RotatePDF() {
                 border-2 border-dashed rounded-2xl cursor-pointer
                 p-10 sm:p-16 lg:p-20 text-center flex flex-col items-center justify-center
                 transition-colors duration-200 min-h-[250px]
-                ${
-                  isDragActive
-                    ? "border-[#53629E] bg-orange-50"
-                    : "border-gray-300 bg-gray-50 hover:bg-gray-100"
+                ${isDragActive
+                  ? "border-[#53629E] bg-orange-50"
+                  : "border-gray-300 bg-gray-50 hover:bg-gray-100"
                 }
               `}
             >
@@ -246,10 +245,9 @@ export default function RotatePDF() {
                   onClick={handleRotate}
                   disabled={rotatedCount === 0}
                   className={`w-full sm:w-auto px-8 py-4 min-h-[54px] rounded-xl font-bold text-base transition-all touch-manipulation shadow-md flex items-center justify-center gap-2
-                    ${
-                      rotatedCount > 0
-                        ? "bg-[#53629E] text-white hover:bg-[#3a4a7d] active:scale-[0.98]"
-                        : "bg-gray-300 text-white cursor-not-allowed shadow-none"
+                    ${rotatedCount > 0
+                      ? "bg-[#53629E] text-white hover:bg-[#3a4a7d] active:scale-[0.98]"
+                      : "bg-gray-300 text-white cursor-not-allowed shadow-none"
                     }`}
                 >
                   <RotateCw size={18} />
@@ -466,7 +464,7 @@ export default function RotatePDF() {
         </section>
 
         {/* FAQ */}
-        <section className="mb-12 sm:mb-16">
+        <section className="mb-0">
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">
             Frequently Asked Questions
           </h2>
@@ -503,11 +501,6 @@ export default function RotatePDF() {
             ))}
           </div>
         </section>
-
-        {/* Footer note */}
-        <p className="text-sm text-gray-500 font-medium text-center pb-8 border-t border-gray-200 pt-8">
-          ModifyPDF — Free online PDF tools. No sign-up required.
-        </p>
       </article>
     </>
   );

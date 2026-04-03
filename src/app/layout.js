@@ -1,12 +1,15 @@
+// src/app/layout.js
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
+import Footer from "@/components/Footer";
+import CookieConsent from "@/components/CookieConsent";
 import Script from "next/script";
 
+// ✅ FIXED: Removed maximumScale: 1 (blocks zoom = accessibility violation)
 export const viewport = {
-  themeColor: "#355872", // indigo
+  themeColor: "#355872",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
 };
 
 export const metadata = {
@@ -17,7 +20,6 @@ export const metadata = {
   description:
     "Free online PDF tools. Merge, split, compress, convert, rotate PDF files instantly. No sign-up, no watermark, no limits.",
 
-  // ✅ Google Search Console Verification added perfectly
   verification: {
     google: "PuGw_CntDTpfFe--4px7MrW36rnZxp7cVjwKhn4e9sk",
   },
@@ -34,6 +36,8 @@ export const metadata = {
     "rotate pdf",
     "free pdf tools online",
     "pdf converter",
+    "online pdf editor",
+    "pdf tools india",
   ],
 
   metadataBase: new URL("https://www.modifypdf.in"),
@@ -44,7 +48,6 @@ export const metadata = {
       "Merge, split, compress, convert PDF files for free. No sign-up required.",
     url: "https://www.modifypdf.in",
     siteName: "ModifyPDF",
-    // ✅ FIXED: Added rich image preview for social media sharing
     images: [
       {
         url: "/og-image.jpg",
@@ -61,7 +64,6 @@ export const metadata = {
     card: "summary_large_image",
     title: "ModifyPDF — Free PDF Tools Online",
     description: "Merge, split, compress, convert PDF files for free.",
-    // ✅ FIXED: Added Twitter image card
     images: ["/og-image.jpg"],
   },
 
@@ -99,8 +101,19 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
-        {/* Google Analytics - Loads after main content */}
+      <body className="bg-gray-100 text-gray-900 antialiased">
+        {/* ✅ Accessibility: Skip to main content link */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4
+                     focus:z-[100] focus:bg-white focus:text-blue-700 focus:px-4
+                     focus:py-2 focus:rounded-lg focus:shadow-lg focus:font-semibold
+                     focus:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          Skip to main content
+        </a>
+
+        {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-KTR2RKPNGH"
           strategy="afterInteractive"
@@ -114,22 +127,31 @@ export default function RootLayout({ children }) {
           `}
         </Script>
 
-        {/* ✅ CRITICAL INP FIX: Google AdSense changed to next/script with lazyOnload */}
-        {/* This ensures ads load in the background and DO NOT freeze your buttons! */}
+        {/* Google AdSense */}
         <Script
           id="adsense"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9024291771786234"
           strategy="lazyOnload"
           crossOrigin="anonymous"
         />
-      </head>
 
-      {/* ✅ Added text-gray-900 and antialiased for better font rendering across the site */}
-      <body className="bg-gray-100 text-gray-900 antialiased">
         <Sidebar />
-        <main className="md:ml-[220px] p-4 sm:p-6 md:p-8 lg:p-10 min-h-screen pt-[80px] md:pt-4 lg:pt-6">
-          {children}
-        </main>
+
+        {/* ✅ FIXED: Changed from <main> to <div> to avoid nested <main> tags */}
+        {/* Each page already has its own <main> tag */}
+        <div
+          id="main-content"
+          className="md:ml-[220px] min-h-screen flex flex-col
+                     pt-[60px] md:pt-0"
+        >
+          <div className="flex-1 px-4 sm:px-6 md:px-8 lg:px-10 pt-2 sm:pt-4 pb-6 sm:pb-8">
+            {children}
+          </div>
+          <Footer />
+        </div>
+
+        {/* ✅ NEW: Cookie Consent for AdSense compliance */}
+        <CookieConsent />
       </body>
     </html>
   );
