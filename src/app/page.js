@@ -1,30 +1,27 @@
 // src/app/page.js
 import Link from "next/link";
 import {
-  Combine,
-  Scissors,
   Archive,
-  FileText,
-  FileImage,
-  RotateCw,
-  ShieldCheck,
-  Zap,
-  Smartphone,
   ArrowRight,
-  Clock,
-  ChevronRight,
-  Stamp,
+  ChevronDown,
+  Combine,
+  FileImage,
+  FileText,
   Lock,
+  RotateCw,
+  Scissors,
+  ShieldCheck,
+  Smartphone,
+  Stamp,
   Unlock,
+  Zap,
 } from "lucide-react";
-import { getAllPosts } from "@/lib/mdx";
+import HomeAnimations from "@/components/HomeAnimations";
 
-// ✅ FIXED: Added viewport theme color
 export const viewport = {
-  themeColor: "#0891b2",
+  themeColor: "#f6f5f1",
 };
 
-// ✅ FIXED: Added OpenGraph, Twitter meta tags
 export const metadata = {
   title: "Free PDF Tools Online - Merge, Compress | ModifyPDF",
   description:
@@ -58,199 +55,165 @@ export const metadata = {
   },
 };
 
-// ━━ Tool Data ━━
 const tools = [
   {
     name: "Merge PDF",
     path: "/merge-pdf",
     icon: Combine,
-    desc: "Combine multiple PDFs into one document.",
-    longDesc:
-      "Combine multiple PDFs into one document. Drag to reorder before merging.",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-    activeBg: "active:bg-blue-50",
-    hoverBorder: "hover:border-blue-300",
+    desc: "Combine multiple PDFs into one.",
     badge: "Popular",
   },
   {
     name: "Add Watermark",
     path: "/add-watermark",
     icon: Stamp,
-    desc: "Stamp text onto your PDF pages.",
-    longDesc:
-      "Add a custom text watermark to all pages of your PDF. Adjust opacity and rotation.",
-    color: "text-cyan-600",
-    bg: "bg-cyan-50",
-    activeBg: "active:bg-cyan-50",
-    hoverBorder: "hover:border-cyan-300",
+    desc: "Stamp text onto your pages.",
     badge: "New",
   },
   {
     name: "Split PDF",
     path: "/split-pdf",
     icon: Scissors,
-    desc: "Extract or split by page ranges.",
-    longDesc:
-      "Extract pages or split a PDF into multiple files by page ranges.",
-    color: "text-violet-600",
-    bg: "bg-violet-50",
-    activeBg: "active:bg-violet-50",
-    hoverBorder: "hover:border-violet-300",
+    desc: "Extract pages or split by range.",
   },
   {
     name: "Compress PDF",
     path: "/compress-pdf",
     icon: Archive,
-    desc: "Reduce file size, keep quality.",
-    longDesc:
-      "Reduce PDF file size while keeping quality. Set a target size in MB or KB.",
-    color: "text-amber-600",
-    bg: "bg-amber-50",
-    activeBg: "active:bg-amber-50",
-    hoverBorder: "hover:border-amber-300",
+    desc: "Reduce size, keep quality.",
     badge: "Smart",
   },
   {
     name: "PDF to Word",
     path: "/pdf-to-word",
     icon: FileText,
-    desc: "Convert PDF to editable .docx.",
-    longDesc:
-      "Convert PDF files to editable Word documents (.docx) with layout preserved.",
-    color: "text-indigo-600",
-    bg: "bg-indigo-50",
-    activeBg: "active:bg-indigo-50",
-    hoverBorder: "hover:border-indigo-300",
+    desc: "Convert to editable .docx.",
   },
   {
     name: "Word to PDF",
     path: "/word-to-pdf",
     icon: FileText,
     desc: "Convert .doc/.docx to PDF.",
-    longDesc:
-      "Convert Word documents (.doc, .docx) to PDF format. Preserves formatting.",
-    color: "text-sky-600",
-    bg: "bg-sky-50",
-    activeBg: "active:bg-sky-50",
-    hoverBorder: "hover:border-sky-300",
   },
   {
     name: "JPG to PDF",
     path: "/jpg-to-pdf",
     icon: FileImage,
     desc: "Convert images into a PDF.",
-    longDesc:
-      "Convert JPG and PNG images into a PDF. Reorder, rotate, and set page size.",
-    color: "text-emerald-600",
-    bg: "bg-emerald-50",
-    activeBg: "active:bg-emerald-50",
-    hoverBorder: "hover:border-emerald-300",
   },
   {
     name: "PDF to JPG",
     path: "/pdf-to-jpg",
     icon: FileImage,
-    desc: "Convert pages to JPG/PNG.",
-    longDesc:
-      "Convert PDF pages to high-quality JPG or PNG images. Control resolution.",
-    color: "text-rose-600",
-    bg: "bg-rose-50",
-    activeBg: "active:bg-rose-50",
-    hoverBorder: "hover:border-rose-300",
+    desc: "Convert pages to images.",
   },
   {
     name: "Rotate PDF",
     path: "/rotate-pdf",
     icon: RotateCw,
-    desc: "Rotate pages or fix scans.",
-    longDesc:
-      "Rotate individual pages or the entire PDF. Fix upside-down scans instantly.",
-    color: "text-orange-600",
-    bg: "bg-orange-50",
-    activeBg: "active:bg-orange-50",
-    hoverBorder: "hover:border-orange-300",
+    desc: "Fix upside-down scans.",
   },
   {
     name: "Lock PDF",
     path: "/lock-pdf",
     icon: Lock,
-    desc: "Protect your PDF with a password.",
-    longDesc:
-      "Add a password to your PDF file to protect it. Prevent unauthorized access, copying, or editing.",
-    color: "text-red-600",
-    bg: "bg-red-50",
-    activeBg: "active:bg-red-50",
-    hoverBorder: "hover:border-red-300",
+    desc: "Protect with a password.",
   },
   {
     name: "Unlock PDF",
     path: "/unlock-pdf",
     icon: Unlock,
-    desc: "Remove password security from PDF.",
-    longDesc:
-      "Remove password protection from PDF files. Unlock and regain full access for viewing and editing.",
-    color: "text-emerald-600",
-    bg: "bg-emerald-50",
-    activeBg: "active:bg-emerald-50",
-    hoverBorder: "hover:border-emerald-300",
+    desc: "Remove password security.",
   },
 ];
 
-// ━━ Feature Data ━━
 const features = [
   {
     icon: ShieldCheck,
     title: "100% Private",
-    desc: "Files deleted immediately after processing. We never store or read your documents.",
-    color: "text-emerald-600",
-    bg: "bg-emerald-50",
+    desc: "Files deleted immediately after processing. We never read or store your documents.",
   },
   {
     icon: Zap,
-    title: "Lightning Fast",
-    desc: "Get instant results with our optimized processing engine — no waiting around.",
-    color: "text-amber-600",
-    bg: "bg-amber-50",
+    title: "Lightning fast",
+    desc: "Optimised processing gives you results in seconds, every time.",
   },
   {
     icon: Smartphone,
-    title: "Works on Any Device",
-    desc: "Fully responsive — works perfectly on desktop, tablet, and mobile browsers.",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    title: "Works everywhere",
+    desc: "Fully responsive on desktop, tablet, and mobile browsers.",
   },
 ];
 
-// ━━ FAQ Data ━━
 const faqs = [
   {
     q: "Is ModifyPDF completely free?",
-    a: "Yes! All our PDF tools are 100% free to use. There are no hidden fees, no sign-up required, and no watermarks added to your files.",
+    a: "Yes. All PDF tools are free to use with no hidden fees, no sign-up, and no watermarks.",
   },
   {
-    q: "Are my files safe and private?",
-    a: "Absolutely. All files are processed securely using HTTPS encryption and deleted immediately after processing. We never store, read, or share your documents with anyone.",
+    q: "Are my files safe?",
+    a: "Files are processed securely and deleted immediately after processing. We never store, read, or share your documents.",
   },
   {
-    q: "Do I need to install any software?",
-    a: "No. ModifyPDF works entirely in your browser. There is nothing to download or install — it works on desktop, tablet, and mobile devices.",
+    q: "Do I need to install anything?",
+    a: "No. ModifyPDF works in your browser on desktop, tablet, and mobile devices.",
   },
   {
-    q: "What file formats are supported?",
-    a: "We support PDF, DOCX, DOC, JPG, and PNG formats. You can convert between these formats, merge PDFs, compress files, add watermarks, and much more.",
+    q: "What formats are supported?",
+    a: "ModifyPDF supports PDF, DOC, DOCX, JPG, and PNG formats across the available tools.",
   },
   {
-    q: "Is there a file size limit?",
-    a: "For most tools, you can upload files up to 100MB. Larger files may take slightly longer to process depending on your internet connection.",
+    q: "Can I merge and compress a PDF on the same website?",
+    a: "Yes. You can merge multiple PDFs, then use the Compress PDF tool to reduce the final file size before sharing or uploading it.",
   },
   {
-    q: "Can I use ModifyPDF on my phone?",
-    a: "Yes! ModifyPDF is fully responsive and works perfectly on all modern mobile browsers including Chrome, Safari, and Firefox on both Android and iOS.",
+    q: "Will my PDF get a watermark?",
+    a: "No. ModifyPDF does not add branding or watermarks to your downloaded files. You can add your own watermark only when you choose the Add Watermark tool.",
+  },
+  {
+    q: "Can I use these PDF tools for office and school documents?",
+    a: "Yes. ModifyPDF works well for assignments, resumes, invoices, reports, forms, scanned pages, certificates, and other everyday documents.",
   },
 ];
 
-// ━━ JSON-LD Schemas ━━
+const quickLinks = [
+  { label: "Merge PDF", href: "/merge-pdf" },
+  { label: "Compress PDF", href: "/compress-pdf" },
+  { label: "PDF to Word", href: "/pdf-to-word" },
+  { label: "Add Watermark", href: "/add-watermark" },
+];
+
+const workflowGroups = [
+  {
+    title: "Organize PDF pages",
+    desc: "Combine reports, remove unwanted pages, or fix scanned documents before sharing them.",
+    links: [
+      { label: "Merge PDF files", href: "/merge-pdf" },
+      { label: "Split PDF pages", href: "/split-pdf" },
+      { label: "Rotate PDF pages", href: "/rotate-pdf" },
+    ],
+  },
+  {
+    title: "Compress and share",
+    desc: "Make large PDFs easier to email, upload to forms, or send through messaging apps.",
+    links: [
+      { label: "Compress PDF online", href: "/compress-pdf" },
+      { label: "Add a watermark", href: "/add-watermark" },
+      { label: "Lock PDF with password", href: "/lock-pdf" },
+    ],
+  },
+  {
+    title: "Convert documents",
+    desc: "Turn PDFs into editable files or create clean PDFs from Word documents and images.",
+    links: [
+      { label: "PDF to Word", href: "/pdf-to-word" },
+      { label: "Word to PDF", href: "/word-to-pdf" },
+      { label: "JPG to PDF", href: "/jpg-to-pdf" },
+      { label: "PDF to JPG", href: "/pdf-to-jpg" },
+    ],
+  },
+];
+
 function JsonLd() {
   const schema = {
     "@context": "https://schema.org",
@@ -258,17 +221,18 @@ function JsonLd() {
     name: "ModifyPDF",
     url: "https://www.modifypdf.in",
     description:
-      "Free online PDF tools — merge, split, compress, convert and rotate PDFs. No sign-up required.",
+      "Free online PDF tools to merge, split, compress, convert, watermark, lock, unlock and rotate PDFs.",
     applicationCategory: "Utility",
     operatingSystem: "All",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    featureList: tools.map((t) => t.name),
+    featureList: tools.map((tool) => tool.name),
     creator: {
       "@type": "Organization",
       name: "ModifyPDF",
       url: "https://www.modifypdf.in",
     },
   };
+
   return (
     <script
       type="application/ld+json"
@@ -290,6 +254,7 @@ function FaqJsonLd() {
       },
     })),
   };
+
   return (
     <script
       type="application/ld+json"
@@ -298,479 +263,422 @@ function FaqJsonLd() {
   );
 }
 
-// ━━ Page Component ━━
-export default function Home() {
-  const posts = getAllPosts().slice(0, 3);
+function Brand() {
+  return (
+    <span className="font-serif text-2xl tracking-tight text-slate-950">
+      Modify<span className="text-cyan-700">PDF</span>
+    </span>
+  );
+}
 
+export default function Home() {
   return (
     <>
+      <HomeAnimations />
       <JsonLd />
       <FaqJsonLd />
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* ━━ Hero / Header ━━ */}
-        <section aria-label="Introduction" className="mb-8 sm:mb-12 mt-0">
-          <h1 className="text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight">
-            Free Online PDF Tools
-          </h1>
-          <p className="text-gray-600 text-base sm:text-lg mt-2 leading-relaxed max-w-2xl">
-            Merge, split, compress, convert &amp; rotate — no sign-up, no
-            watermarks, no software needed.
-          </p>
-        </section>
-
-        {/* ━━ Tools ━━ */}
-        <section aria-label="PDF Tools" className="mb-12 sm:mb-16">
-          {/* ── Mobile: Compact list ── */}
-          <div className="sm:hidden space-y-3">
-            {tools.map((tool) => {
-              const Icon = tool.icon;
-              return (
+      <main className="min-h-screen bg-[#f6f5f1] text-slate-950">
+        <header
+          data-reveal="fade"
+          className="relative z-[100] border-b border-slate-950/10 bg-[#f6f5f1]/95"
+        >
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+            <Link href="/" aria-label="ModifyPDF home">
+              <Brand />
+            </Link>
+            <nav className="hidden items-center gap-9 text-sm text-slate-600 sm:flex">
+              <div className="group relative">
                 <Link
-                  key={tool.path}
-                  href={tool.path}
-                  className={`flex items-center gap-4 bg-white border border-gray-200
-                              rounded-xl px-4 py-4 active:scale-[0.98] ${tool.activeBg}
-                              transition-all touch-manipulation min-h-[48px]`}
+                  href="#tools"
+                  className="inline-flex min-h-10 items-center gap-1 hover:text-cyan-700"
+                >
+                  Tools
+                  <ChevronDown
+                    size={14}
+                    className="transition duration-200 group-hover:rotate-180"
+                  />
+                </Link>
+                <div
+                  className="invisible absolute left-1/2 top-full z-[110] w-[520px]
+                             -translate-x-1/2 translate-y-2 pt-3 opacity-0
+                             transition duration-200
+                             group-hover:visible group-hover:translate-y-0 group-hover:opacity-100
+                             group-focus-within:visible group-focus-within:translate-y-0
+                             group-focus-within:opacity-100"
                 >
                   <div
-                    className={`${tool.bg} ${tool.color} w-12 h-12 rounded-xl
-                                flex items-center justify-center shrink-0`}
+                    className="grid grid-cols-2 gap-1 rounded-2xl border
+                               border-slate-950/10 bg-white p-3 shadow-2xl
+                               shadow-slate-900/10"
                   >
-                    <Icon size={24} strokeWidth={2} />
+                    {tools.map((tool) => {
+                      const Icon = tool.icon;
+                      return (
+                        <Link
+                          key={tool.path}
+                          href={tool.path}
+                          className="group/item flex items-center gap-3 rounded-xl p-3
+                                     transition hover:bg-cyan-50"
+                        >
+                          <span
+                            className="flex h-10 w-10 shrink-0 items-center justify-center
+                                       rounded-lg bg-cyan-50 text-cyan-700 transition
+                                       group-hover/item:bg-cyan-700 group-hover/item:text-white"
+                          >
+                            <Icon size={16} />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block font-bold text-slate-950">
+                              {tool.name}
+                            </span>
+                            <span className="block truncate text-xs text-slate-500">
+                              {tool.desc}
+                            </span>
+                          </span>
+                        </Link>
+                      );
+                    })}
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <h2 className="font-semibold text-gray-900 text-base">
-                        {tool.name}
-                      </h2>
+                </div>
+              </div>
+              <Link href="/blog" className="hover:text-cyan-700">
+                Blog
+              </Link>
+              <Link href="/about" className="hover:text-cyan-700">
+                About
+              </Link>
+            </nav>
+            <Link
+              href="/merge-pdf"
+              className="inline-flex min-h-10 items-center justify-center rounded-xl bg-slate-950 px-5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-lg"
+            >
+              Get started <span className="ml-1">-&gt;</span>
+            </Link>
+          </div>
+        </header>
+
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-20">
+          <section
+            aria-label="Introduction"
+            className="grid items-center gap-12 lg:grid-cols-[1fr_320px]"
+          >
+            <div data-reveal style={{ "--reveal-delay": "100ms" }}>
+              <p className="mb-8 text-xs font-black uppercase tracking-[0.28em] text-cyan-700">
+                Free - no sign-up - no watermarks
+              </p>
+              <h1 className="max-w-xl font-serif text-6xl font-black leading-[0.92] tracking-tight text-slate-950 sm:text-7xl">
+                Your PDF,
+                <br />
+                <span className="italic text-cyan-700">modified.</span>
+              </h1>
+              <p className="mt-8 max-w-xl text-lg leading-8 text-slate-600">
+                Merge, split, compress, convert - 11 tools to handle any PDF
+                task, right in your browser.
+              </p>
+              <div className="mt-9 flex max-w-lg flex-wrap gap-3">
+                {quickLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="rounded-full border border-slate-300 bg-white/60 px-5 py-2 text-sm text-slate-600 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-cyan-700 hover:bg-white hover:text-cyan-700 hover:shadow-md"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+                <Link
+                  href="#tools"
+                  className="rounded-full border border-slate-300 bg-white/60 px-5 py-2 text-sm text-slate-600 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-cyan-700 hover:bg-white hover:text-cyan-700 hover:shadow-md"
+                >
+                  + 7 more
+                </Link>
+              </div>
+            </div>
+
+            <div
+              data-reveal="scale"
+              style={{ "--reveal-delay": "260ms" }}
+              className="group relative mx-auto hidden h-64 w-64 lg:block"
+            >
+              <div className="absolute left-16 top-12 h-36 w-36 rounded-xl border border-slate-300 bg-white shadow-sm transition duration-500 group-hover:translate-x-2 group-hover:translate-y-1" />
+              <div className="absolute left-10 top-4 h-44 w-40 rounded-xl border border-slate-300 bg-white shadow-sm transition duration-500 group-hover:-translate-y-2 group-hover:shadow-xl">
+                <div className="absolute right-0 top-0 h-10 w-10 rounded-bl-xl border-b border-l border-slate-300 bg-[#f6f5f1]" />
+                <div className="m-5 h-3 w-11 rounded bg-cyan-700" />
+                <div className="mx-5 mt-7 h-1.5 w-24 rounded bg-slate-200" />
+                <div className="mx-5 mt-4 h-1.5 w-28 rounded bg-slate-200" />
+                <div className="mx-5 mt-4 h-1.5 w-18 rounded bg-cyan-100" />
+                <div className="mx-5 mt-4 h-1.5 w-22 rounded bg-slate-200" />
+              </div>
+              <div className="absolute bottom-8 right-7 flex h-14 w-14 items-center justify-center rounded-full bg-slate-950 text-white shadow-lg transition duration-500 group-hover:rotate-12 group-hover:scale-110">
+                <Scissors size={26} />
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="tools"
+            aria-label="All tools"
+            className="mt-16"
+            data-reveal
+          >
+            <p className="mb-6 text-xs font-black uppercase tracking-[0.28em] text-slate-400">
+              All tools
+            </p>
+            <div className="overflow-hidden rounded-3xl border border-slate-950/15 bg-white/75 shadow-sm">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3">
+                {tools.map((tool) => {
+                  const Icon = tool.icon;
+                  return (
+                    <Link
+                      key={tool.path}
+                      href={tool.path}
+                      className="group relative min-h-40 border-b border-slate-950/10 p-8 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl lg:border-r [&:nth-child(3n)]:lg:border-r-0"
+                    >
                       {tool.badge && (
-                        <span className="bg-gray-100 text-gray-600 text-xs font-semibold px-2 py-0.5 rounded-full">
+                        <span className="absolute right-5 top-5 rounded-full bg-slate-700 px-3 py-1 text-[10px] font-black uppercase tracking-wide text-white">
                           {tool.badge}
                         </span>
                       )}
-                    </div>
-                    <p className="text-sm text-gray-500 leading-snug mt-1 truncate">
-                      {tool.desc}
-                    </p>
-                  </div>
-                  <ChevronRight size={20} className="text-gray-400 shrink-0" />
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* ── Desktop: Card grid ── */}
-          <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {tools.map((tool) => {
-              const Icon = tool.icon;
-              return (
-                <Link
-                  key={tool.path}
-                  href={tool.path}
-                  className="group block h-full"
-                >
-                  <article
-                    className={`relative bg-white border border-gray-200 rounded-2xl p-6
-                                transition-all duration-200 h-full flex flex-col
-                                hover:shadow-lg hover:-translate-y-1 ${tool.hoverBorder}
-                                active:scale-[0.98]`}
-                  >
-                    {tool.badge && (
-                      <span className="absolute top-4 right-4 bg-gray-900 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                        {tool.badge}
-                      </span>
-                    )}
-                    <div
-                      className={`${tool.bg} ${tool.color} w-14 h-14 rounded-xl
-                                  flex items-center justify-center mb-5`}
-                    >
-                      <Icon size={24} strokeWidth={2} />
-                    </div>
-                    <h2 className="font-bold text-gray-900 text-lg mb-2">
-                      {tool.name}
-                    </h2>
-                    <p className="text-sm text-gray-600 leading-relaxed mb-6 flex-grow">
-                      {tool.longDesc}
-                    </p>
-                    <span
-                      className={`inline-flex items-center gap-1.5 text-sm font-semibold mt-auto
-                                  ${tool.color} group-hover:gap-2.5 transition-all`}
-                    >
-                      Use tool <ArrowRight size={16} />
-                    </span>
-                  </article>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ━━ Features ━━ */}
-        <section aria-label="Features" className="mb-12 sm:mb-16">
-          <h2 className="text-2xl font-bold text-gray-900 mb-5">
-            Why Choose ModifyPDF?
-          </h2>
-
-          {/* Mobile: Scroll row */}
-          <div className="sm:hidden flex gap-4 overflow-x-auto pb-4 -mx-4 px-4 snap-x snap-mandatory scrollbar-hide">
-            {features.map((f) => {
-              const Icon = f.icon;
-              return (
-                <div
-                  key={f.title}
-                  className="flex items-center gap-4 bg-white border border-gray-200
-                             rounded-xl px-5 py-4 min-w-[280px] snap-start shrink-0"
-                >
-                  <div
-                    className={`${f.bg} ${f.color} w-12 h-12 rounded-lg
-                                flex items-center justify-center shrink-0`}
-                  >
-                    <Icon size={24} strokeWidth={2} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900 text-base">
-                      {f.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 mt-1">{f.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Desktop: Grid */}
-          <div className="hidden sm:grid sm:grid-cols-3 gap-6">
-            {features.map((f) => {
-              const Icon = f.icon;
-              return (
-                <div
-                  key={f.title}
-                  className="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow"
-                >
-                  <div
-                    className={`${f.bg} ${f.color} w-14 h-14 rounded-xl
-                                flex items-center justify-center mb-5`}
-                  >
-                    <Icon size={24} strokeWidth={2} />
-                  </div>
-                  <h3 className="font-bold text-gray-900 text-lg mb-2">
-                    {f.title}
-                  </h3>
-                  <p className="text-base text-gray-600 leading-relaxed">
-                    {f.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ━━ FAQ ━━ */}
-        <section
-          aria-label="Frequently Asked Questions"
-          className="mb-12 sm:mb-16"
-        >
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-3">
-            {faqs.map((faq, i) => (
-              <details
-                key={i}
-                className="group bg-white border border-gray-200 rounded-xl
-                           overflow-hidden hover:shadow-sm transition-shadow"
-              >
-                <summary
-                  className="flex items-center justify-between cursor-pointer
-                             px-5 py-4 text-base font-semibold text-gray-900
-                             min-h-[48px] select-none list-none
-                             [&::-webkit-details-marker]:hidden"
-                >
-                  <span className="pr-4">{faq.q}</span>
-                  <ChevronRight
-                    size={18}
-                    className="text-gray-400 transition-transform duration-200
-                               group-open:rotate-90 shrink-0"
-                  />
-                </summary>
-                <div className="px-5 pb-4 text-sm sm:text-base text-gray-600 leading-relaxed">
-                  {faq.a}
-                </div>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        {/* ━━ Latest Blog Posts ━━ */}
-        {posts.length > 0 && (
-          <section aria-label="Latest Blog Posts" className="mb-12 sm:mb-16">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-900">
-                Latest from Our Blog
-              </h2>
-              <Link
-                href="/blog"
-                className="text-sm font-semibold text-blue-600 hover:text-blue-700
-                           inline-flex items-center gap-1 transition-colors"
-              >
-                View all <ArrowRight size={16} />
-              </Link>
+                      <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 transition duration-300 group-hover:scale-110 group-hover:bg-cyan-700 group-hover:text-white">
+                        <Icon size={18} />
+                      </div>
+                      <h2 className="text-lg font-black text-slate-950">
+                        {tool.name}
+                      </h2>
+                      <p className="mt-3 text-sm leading-6 text-slate-500">
+                        {tool.desc}
+                      </p>
+                    </Link>
+                  );
+                })}
+                <div className="hidden min-h-40 bg-gradient-to-br from-[#ecebe7] to-[#d8d6d0] lg:block" />
+              </div>
             </div>
+          </section>
 
-            {/* Mobile: Scroll row */}
-            <div
-              className="sm:hidden flex gap-4 overflow-x-auto pb-4 -mx-4 px-4
-                          snap-x snap-mandatory scrollbar-hide"
-            >
-              {posts.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/blog/${post.slug}`}
-                  className="bg-white border border-gray-200 rounded-xl p-5
-                             min-w-[280px] snap-start shrink-0 active:scale-[0.98]
-                             transition-transform touch-manipulation"
+          <section aria-label="Statistics" className="mt-20" data-reveal>
+            <div className="grid overflow-hidden rounded-2xl border border-slate-950/15 bg-white/75 sm:grid-cols-4">
+              {[
+                ["11+", "PDF tools"],
+                ["100%", "Free forever"],
+                ["0", "Sign-ups needed"],
+                ["0", "Watermarks added"],
+              ].map(([value, label]) => (
+                <div
+                  key={label}
+                  className="group border-b border-slate-950/10 px-6 py-8 text-center transition duration-300 hover:bg-white sm:border-b-0 sm:border-r last:border-r-0"
                 >
-                  <div className="flex items-center gap-2 text-xs text-gray-400 mb-3">
-                    <Clock size={14} />
-                    <time dateTime={post.date}>
-                      {new Date(post.date).toLocaleDateString("en-IN", {
-                        year: "numeric",
-                        month: "short",
-                        day: "numeric",
-                      })}
-                    </time>
-                    {post.readingTime && (
-                      <>
-                        <span>·</span>
-                        <span>{post.readingTime}</span>
-                      </>
-                    )}
+                  <div className="font-serif text-4xl text-cyan-700 transition duration-300 group-hover:-translate-y-1 group-hover:scale-105">
+                    {value}
                   </div>
-                  <h3 className="font-bold text-gray-900 text-base leading-snug mb-2 line-clamp-2">
-                    {post.title}
-                  </h3>
-                  <p className="text-sm text-gray-500 leading-relaxed line-clamp-2">
-                    {post.description}
-                  </p>
-                </Link>
-              ))}
-            </div>
-
-            {/* Desktop: Grid */}
-            <div className="hidden sm:grid sm:grid-cols-3 gap-6">
-              {posts.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/blog/${post.slug}`}
-                  className="group block"
-                >
-                  <article
-                    className="bg-white border border-gray-200 rounded-2xl p-6
-                               h-full flex flex-col hover:shadow-lg hover:-translate-y-1
-                               hover:border-blue-200 transition-all duration-200"
-                  >
-                    <div className="flex items-center gap-2 text-xs text-gray-400 mb-4">
-                      <Clock size={14} />
-                      <time dateTime={post.date}>
-                        {new Date(post.date).toLocaleDateString("en-IN", {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                        })}
-                      </time>
-                      {post.readingTime && (
-                        <>
-                          <span>·</span>
-                          <span>{post.readingTime}</span>
-                        </>
-                      )}
-                    </div>
-                    <h3
-                      className="font-bold text-gray-900 text-lg leading-snug mb-3
-                                 line-clamp-2 group-hover:text-blue-600 transition-colors"
-                    >
-                      {post.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed flex-grow line-clamp-3">
-                      {post.description}
-                    </p>
-                    <span
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold
-                                 text-blue-600 mt-4 group-hover:gap-2.5 transition-all"
-                    >
-                      Read more <ArrowRight size={16} />
-                    </span>
-                  </article>
-                </Link>
+                  <p className="mt-3 text-sm text-slate-400">{label}</p>
+                </div>
               ))}
             </div>
           </section>
-        )}
 
-        {/* ━━ About & CTA ━━ */}
-        <section aria-label="About" className="mb-12 sm:mb-16">
-          <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-10">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4 text-center">
-              About ModifyPDF
-            </h2>
-            <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-4 max-w-3xl mx-auto text-center">
-              ModifyPDF is a free, browser-based PDF toolkit designed for
-              students, professionals, and everyone in between. Whether you need
-              to merge multiple PDFs, compress large files for email, convert
-              documents between formats, or add watermarks for security — we
-              have got you covered.
-            </p>
-            <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-8 max-w-3xl mx-auto text-center">
-              All files are processed securely and deleted immediately after
-              use. No sign-up, no software installation, no watermarks — just
-              fast, reliable PDF tools that work on any device.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/merge-pdf"
-                className="inline-flex items-center justify-center gap-2 bg-gray-900
-                           hover:bg-gray-800 text-white font-bold text-base px-8 py-4
-                           rounded-xl min-h-[48px] transition-all active:scale-[0.97]
-                           touch-manipulation"
-              >
-                Get started for free <ArrowRight size={18} />
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center justify-center gap-2 bg-white
-                           border border-gray-300 hover:border-gray-400 text-gray-700
-                           font-semibold text-base px-8 py-4 rounded-xl min-h-[48px]
-                           transition-all active:scale-[0.97] touch-manipulation"
-              >
-                Learn more about us
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ━━ How It Works ━━ */}
-        <section aria-label="How It Works" className="mb-12 sm:mb-16">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-            How It Works
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {[
-              {
-                step: "1",
-                title: "Choose a Tool",
-                desc: "Pick from our collection of free PDF tools — merge, split, compress, convert, and more.",
-                color: "text-blue-600",
-                bg: "bg-blue-50",
-                border: "border-blue-200",
-              },
-              {
-                step: "2",
-                title: "Upload Your File",
-                desc: "Drag and drop your PDF, Word, or image files. We support PDF, DOCX, JPG, and PNG formats.",
-                color: "text-violet-600",
-                bg: "bg-violet-50",
-                border: "border-violet-200",
-              },
-              {
-                step: "3",
-                title: "Download Result",
-                desc: "Your processed file is ready instantly. Download it and your original files are deleted automatically.",
-                color: "text-emerald-600",
-                bg: "bg-emerald-50",
-                border: "border-emerald-200",
-              },
-            ].map((item) => (
-              <div
-                key={item.step}
-                className={`bg-white border ${item.border} rounded-2xl p-6 text-center
-                            hover:shadow-md transition-shadow`}
-              >
-                <div
-                  className={`${item.bg} ${item.color} w-14 h-14 rounded-full
-                              flex items-center justify-center mx-auto mb-4
-                              text-xl font-extrabold`}
-                >
-                  {item.step}
-                </div>
-                <h3 className="font-bold text-gray-900 text-lg mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                  {item.desc}
+          <section
+            aria-label="Free online PDF tools"
+            className="mt-20"
+            data-reveal
+          >
+            <div className="grid gap-10 rounded-3xl border border-slate-950/15 bg-white/65 p-8 sm:p-10 lg:grid-cols-[0.95fr_1.05fr]">
+              <div>
+                <p className="mb-5 text-xs font-black uppercase tracking-[0.28em] text-slate-400">
+                  Online PDF editor
+                </p>
+                <h2 className="font-serif text-4xl font-black leading-tight tracking-tight text-slate-950 sm:text-5xl">
+                  Everything you need to modify PDF files online.
+                </h2>
+              </div>
+              <div className="space-y-5 text-base leading-8 text-slate-600">
+                <p>
+                  ModifyPDF is built for quick document work: merge PDF files
+                  into one document, split a PDF into selected pages, compress a
+                  PDF for email, convert PDF to Word, turn Word or JPG files
+                  into PDFs, rotate pages, add a watermark, and protect files
+                  with a password.
+                </p>
+                <p>
+                  The tools run in your browser and are designed for everyday
+                  tasks from school assignments and office reports to invoices,
+                  scanned documents, application forms, and client files. You do
+                  not need an account, and your output files do not include a
+                  ModifyPDF watermark.
                 </p>
               </div>
-            ))}
-          </div>
-        </section>
+            </div>
+          </section>
 
-        {/* ━━ Trusted By / Stats ━━ */}
-        <section aria-label="Statistics" className="mb-12 sm:mb-16">
-          <div
-            className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl
-                        p-6 sm:p-10 text-center text-white"
+          <section
+            aria-label="Popular PDF workflows"
+            className="mt-20"
+            data-reveal
           >
-            <h2 className="text-2xl font-bold mb-2">
-              Trusted by Thousands of Users
-            </h2>
-            <p className="text-gray-400 text-base mb-8 max-w-xl mx-auto">
-              Simple, fast, and secure PDF tools — used by students,
-              professionals, and businesses across India and worldwide.
+            <p className="mb-6 text-xs font-black uppercase tracking-[0.28em] text-slate-400">
+              Popular PDF workflows
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {[
-                { value: "11+", label: "PDF Tools" },
-                { value: "100%", label: "Free Forever" },
-                { value: "0", label: "Sign-ups Required" },
-                { value: "∞", label: "Files Processed" },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <div className="text-3xl sm:text-4xl font-extrabold text-white mb-1">
-                    {stat.value}
+            <div className="grid gap-8 lg:grid-cols-3">
+              {workflowGroups.map((group) => (
+                <article
+                  key={group.title}
+                  className="rounded-2xl border border-slate-950/15 bg-white/65 p-8 transition duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-xl"
+                >
+                  <h2 className="text-xl font-black text-slate-950">
+                    {group.title}
+                  </h2>
+                  <p className="mt-3 text-sm leading-6 text-slate-500">
+                    {group.desc}
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    {group.links.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-700 hover:text-cyan-700 hover:shadow-md"
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
                   </div>
-                  <div className="text-sm text-gray-400">{stat.label}</div>
-                </div>
+                </article>
               ))}
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ━━ Final CTA ━━ */}
-        <section aria-label="Call to Action" className="mb-0">
-          <div
-            className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl
-                        p-6 sm:p-10 text-center text-white"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold mb-3">
-              Ready to Modify Your PDFs?
-            </h2>
-            <p className="text-blue-100 text-base sm:text-lg mb-6 max-w-xl mx-auto">
-              No sign-up, no watermarks, no limits. Start using our free PDF
-              tools right now.
+          <section aria-label="How it works" className="mt-20" data-reveal>
+            <p className="mb-6 text-xs font-black uppercase tracking-[0.28em] text-slate-400">
+              How it works
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/merge-pdf"
-                className="inline-flex items-center justify-center gap-2 bg-white
-                           text-blue-700 font-bold text-base px-8 py-4 rounded-xl
-                           min-h-[48px] hover:bg-blue-50 transition-all
-                           active:scale-[0.97] touch-manipulation"
-              >
-                Merge PDF <ArrowRight size={18} />
-              </Link>
-              <Link
-                href="/compress-pdf"
-                className="inline-flex items-center justify-center gap-2
-                           bg-white/10 hover:bg-white/20 text-white border border-white/30
-                           font-semibold text-base px-8 py-4 rounded-xl min-h-[48px]
-                           transition-all active:scale-[0.97] touch-manipulation"
-              >
-                Compress PDF <ArrowRight size={18} />
-              </Link>
+            <div className="grid gap-8 md:grid-cols-3">
+              {[
+                {
+                  number: "1",
+                  title: "Pick a tool",
+                  desc: "Choose from 11 free PDF tools above - merge, convert, compress, and more.",
+                },
+                {
+                  number: "2",
+                  title: "Upload your file",
+                  desc: "Drag and drop or browse. Supports PDF, DOCX, JPG, and PNG up to 100 MB.",
+                },
+                {
+                  number: "3",
+                  title: "Download instantly",
+                  desc: "Your file is processed and ready to download. Originals are deleted automatically.",
+                },
+              ].map((item) => (
+                <article
+                  key={item.number}
+                  className="group rounded-2xl border border-slate-950/15 bg-white/65 p-8 transition duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-xl"
+                >
+                  <div className="font-serif text-5xl text-stone-300 transition duration-300 group-hover:text-cyan-700">
+                    {item.number}
+                  </div>
+                  <h3 className="mt-4 text-lg font-black text-slate-950">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-base leading-7 text-slate-500">
+                    {item.desc}
+                  </p>
+                </article>
+              ))}
             </div>
-          </div>
-        </section>
+          </section>
+
+          <section aria-label="Why ModifyPDF" className="mt-20" data-reveal>
+            <p className="mb-6 text-xs font-black uppercase tracking-[0.28em] text-slate-400">
+              Why ModifyPDF
+            </p>
+            <div className="grid gap-8 md:grid-cols-3">
+              {features.map((feature) => {
+                const Icon = feature.icon;
+                return (
+                  <article
+                    key={feature.title}
+                    className="group flex gap-6 rounded-2xl border border-slate-950/15 bg-white/65 p-8 transition duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-xl"
+                  >
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 transition duration-300 group-hover:scale-110 group-hover:bg-cyan-700 group-hover:text-white">
+                      <Icon size={18} />
+                    </div>
+                    <div>
+                      <h3 className="font-black text-slate-950">
+                        {feature.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-6 text-slate-500">
+                        {feature.desc}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          <section
+            aria-label="Frequently asked questions"
+            className="mt-20"
+            data-reveal
+          >
+            <p className="mb-6 text-xs font-black uppercase tracking-[0.28em] text-slate-400">
+              FAQ
+            </p>
+            <div className="space-y-3">
+              {faqs.map((faq) => (
+                <details
+                  key={faq.q}
+                  className="group rounded-2xl border border-slate-950/15 bg-white/75 px-6 py-4 transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-md"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between text-base font-black text-slate-950 [&::-webkit-details-marker]:hidden">
+                    {faq.q}
+                    <ChevronDown
+                      size={16}
+                      className="text-slate-400 transition group-open:rotate-180"
+                    />
+                  </summary>
+                  <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-500">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section aria-label="Call to action" className="mt-20" data-reveal>
+            <div className="rounded-3xl bg-slate-950 px-6 py-16 text-center text-white shadow-2xl transition duration-500 hover:-translate-y-1 hover:shadow-cyan-950/30 sm:px-10">
+              <h2 className="font-serif text-4xl font-black tracking-tight sm:text-5xl">
+                Ready to modify your PDF?
+              </h2>
+              <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-400">
+                No account needed. Works in your browser. Done in seconds.
+              </p>
+              <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <Link
+                  href="/merge-pdf"
+                  className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-white px-7 text-sm font-black text-slate-950 transition duration-300 hover:-translate-y-0.5 hover:bg-cyan-50 hover:shadow-lg sm:w-auto"
+                >
+                  Merge PDF
+                </Link>
+                <Link
+                  href="/compress-pdf"
+                  className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-cyan-700 px-7 text-sm font-black text-white transition duration-300 hover:-translate-y-0.5 hover:bg-cyan-600 hover:shadow-lg sm:w-auto"
+                >
+                  Compress PDF{" "}
+                  <ArrowRight
+                    size={16}
+                    className="transition duration-300 group-hover:translate-x-1"
+                  />
+                </Link>
+                <Link
+                  href="#tools"
+                  className="inline-flex min-h-12 w-full items-center justify-center rounded-xl px-7 text-sm font-bold text-slate-400 transition hover:text-white sm:w-auto"
+                >
+                  Browse all tools
+                </Link>
+              </div>
+            </div>
+          </section>
+        </div>
       </main>
     </>
   );

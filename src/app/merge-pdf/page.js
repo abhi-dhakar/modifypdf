@@ -264,7 +264,6 @@ export default function MergePDF() {
           </h2>
           <FaqAccordion faqs={faqs} />
         </section>
-
       </article>
     </>
   );

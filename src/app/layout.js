@@ -1,7 +1,6 @@
 // src/app/layout.js
 import "./globals.css";
-import Sidebar from "@/components/Sidebar";
-import Footer from "@/components/Footer";
+import AppShell from "@/components/AppShell";
 import CookieConsent from "@/components/CookieConsent";
 import Script from "next/script";
 
@@ -135,21 +134,10 @@ export default function RootLayout({ children }) {
           crossOrigin="anonymous"
         />
 
-        <Sidebar />
+        <AppShell>{children}</AppShell>
 
         {/* ✅ FIXED: Changed from <main> to <div> to avoid nested <main> tags */}
         {/* Each page already has its own <main> tag */}
-        <div
-          id="main-content"
-          className="md:ml-[220px] min-h-screen flex flex-col
-                     pt-[60px] md:pt-0"
-        >
-          <div className="flex-1 px-4 sm:px-6 md:px-8 lg:px-10 pt-2 sm:pt-4 pb-6 sm:pb-8">
-            {children}
-          </div>
-          <Footer />
-        </div>
-
         {/* ✅ NEW: Cookie Consent for AdSense compliance */}
         <CookieConsent />
       </body>

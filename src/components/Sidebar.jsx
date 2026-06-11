@@ -53,6 +53,8 @@ export default function Sidebar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const drawerRef = useRef(null);
+  const isToolActive = (path) =>
+    pathname === path || pathname.startsWith(`${path}/`);
 
   const close = useCallback(() => setMobileOpen(false), []);
 
@@ -103,14 +105,14 @@ export default function Sidebar() {
       {/* ━━ Desktop Sidebar (Collapsible) ━━ */}
       <aside
         className={`hidden md:flex flex-col h-screen fixed left-0 top-0 z-50
-                   bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950
-                   border-r border-white/[0.08] transition-all duration-300 ease-in-out
+                   bg-[#101820] border-r border-white/[0.08]
+                   shadow-2xl shadow-slate-950/20 transition-all duration-300 ease-in-out
                    ${isCollapsed ? "w-[80px]" : "w-[220px]"}`}
         aria-label="Desktop Navigation"
       >
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="absolute -right-3 top-9 bg-slate-800 text-slate-400 hover:text-white border border-slate-700 rounded-full p-1 shadow-lg transition-colors z-50"
+          className="absolute -right-3 top-8 z-50 rounded-full border border-white/10 bg-white p-1 text-slate-600 shadow-lg transition hover:scale-105 hover:text-cyan-700"
           title={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
           aria-expanded={!isCollapsed}
         >
@@ -120,9 +122,9 @@ export default function Sidebar() {
         <div
           className={`shrink-0 flex items-center ${
             isCollapsed ? "justify-center" : "justify-center"
-          } pt-5 pb-4 border-b border-white/[0.06] mb-3 mx-4 transition-all`}
+          } pt-5 pb-5 border-b border-white/[0.08] mb-4 mx-4 transition-all`}
         >
-          <Link href="/" className="group flex items-center gap-3">
+          <Link href="/" className="group flex items-center gap-3 rounded-2xl">
             <Image
               src="/logo.png"
               alt="ModifyPDF Logo"
@@ -135,10 +137,10 @@ export default function Sidebar() {
             />
             {!isCollapsed && (
               <div className="flex flex-col justify-center min-w-[120px] transition-opacity duration-300">
-                <span className="text-xl leading-none font-bold bg-gradient-to-r from-yellow-200 to-blue-200 text-transparent bg-clip-text group-hover:opacity-80 transition-opacity tracking-tight whitespace-nowrap">
+                <span className="text-xl leading-none font-serif tracking-tight text-white transition-colors group-hover:text-cyan-100 whitespace-nowrap">
                   ModifyPDF
                 </span>
-                <span className="text-xs text-gray-400 mt-1 font-medium uppercase tracking-wide whitespace-nowrap">
+                <span className="text-[11px] text-cyan-200/60 mt-1 font-bold uppercase tracking-[0.18em] whitespace-nowrap">
                   Free PDF Tools
                 </span>
               </div>
@@ -151,36 +153,39 @@ export default function Sidebar() {
           style={{ scrollbarWidth: "none" }}
         >
           {!isCollapsed && (
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-3 mb-2 transition-opacity duration-300">
+            <p className="text-[11px] font-black text-cyan-100/40 uppercase tracking-[0.22em] px-3 mb-2 transition-opacity duration-300">
               Tools
             </p>
           )}
           <div className="space-y-1">
             {tools.map((tool) => {
               const Icon = tool.icon;
-              const isActive = pathname === tool.path;
+              const isActive = isToolActive(tool.path);
               return (
                 <Link
                   key={tool.path}
                   href={tool.path}
                   className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-xl
-                              transition-all duration-150 min-h-[44px]
+                              transition-all duration-200 min-h-[44px]
                               ${
                                 isActive
-                                  ? "bg-white/[0.1] text-white"
-                                  : "text-gray-300 hover:bg-white/[0.1] hover:text-gray-100"
+                                  ? "bg-white text-slate-950 shadow-lg shadow-slate-950/20"
+                                  : "text-slate-300 hover:translate-x-1 hover:bg-white/[0.07] hover:text-white"
                               }
                               ${isCollapsed ? "justify-center" : ""}`}
                 >
+                  {isActive && !isCollapsed && (
+                    <span className="absolute left-0 top-1/2 h-7 w-1 -translate-y-1/2 rounded-r-full bg-cyan-600" />
+                  )}
                   <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors
                                 ${
                                   isActive
-                                    ? "bg-blue-900"
-                                    : "bg-white/[0.06] group-hover:bg-white/[0.08]"
+                                    ? "bg-cyan-50 text-cyan-700"
+                                    : "bg-white/[0.06] text-cyan-100/70 group-hover:bg-cyan-500/15 group-hover:text-cyan-100"
                                 }`}
                   >
-                    <Icon size={18} className={isActive ? "text-white" : ""} />
+                    <Icon size={18} />
                   </div>
 
                   {!isCollapsed && (
@@ -189,15 +194,15 @@ export default function Sidebar() {
                         {tool.name}
                       </span>
                       {isActive && (
-                        <div className="ml-auto w-1.5 h-1.5 bg-blue-400 rounded-full" />
+                        <div className="ml-auto w-1.5 h-1.5 bg-cyan-600 rounded-full" />
                       )}
                     </>
                   )}
 
                   {isCollapsed && (
-                    <div className="absolute left-full ml-3 px-3 py-1.5 bg-slate-900 text-white text-sm font-medium rounded-md shadow-xl opacity-0 scale-95 translate-x-[-8px] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap z-[100] border border-white/10">
+                    <div className="absolute left-full ml-3 px-3 py-1.5 bg-white text-slate-950 text-sm font-semibold rounded-lg shadow-xl opacity-0 scale-95 translate-x-[-8px] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap z-[100] border border-slate-200">
                       {tool.name}
-                      <div className="absolute left-0 top-1/2 -translate-x-1 -translate-y-1/2 w-2 h-2 bg-slate-900 border-l border-b border-white/10 rotate-45" />
+                      <div className="absolute left-0 top-1/2 -translate-x-1 -translate-y-1/2 w-2 h-2 bg-white border-l border-b border-slate-200 rotate-45" />
                     </div>
                   )}
                 </Link>
@@ -205,9 +210,9 @@ export default function Sidebar() {
             })}
           </div>
 
-          <div className="mt-4 pt-3 border-t border-white/[0.06]">
+          <div className="mt-4 pt-4 border-t border-white/[0.08]">
             {!isCollapsed && (
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-3 mb-2 transition-opacity">
+              <p className="text-[11px] font-black text-cyan-100/40 uppercase tracking-[0.22em] px-3 mb-2 transition-opacity">
                 Resources
               </p>
             )}
@@ -216,8 +221,8 @@ export default function Sidebar() {
               className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 min-h-[44px]
                           ${
                             pathname.startsWith("/blog")
-                              ? "bg-white/[0.1] text-white"
-                              : "text-gray-400 hover:bg-white/[0.05] hover:text-gray-200"
+                              ? "bg-white text-slate-950 shadow-lg shadow-slate-950/20"
+                              : "text-slate-400 hover:translate-x-1 hover:bg-white/[0.07] hover:text-white"
                           }
                           ${isCollapsed ? "justify-center" : ""}`}
             >
@@ -225,8 +230,8 @@ export default function Sidebar() {
                 className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0
                             ${
                               pathname.startsWith("/blog")
-                                ? "bg-blue-600"
-                                : "bg-white/[0.06]"
+                                ? "bg-cyan-50 text-cyan-700"
+                                : "bg-white/[0.06] text-cyan-100/70"
                             }`}
               >
                 <BookOpen size={18} />
@@ -238,9 +243,9 @@ export default function Sidebar() {
               )}
 
               {isCollapsed && (
-                <div className="absolute left-full ml-3 px-3 py-1.5 bg-slate-900 text-white text-sm font-medium rounded-md shadow-xl opacity-0 scale-95 translate-x-[-8px] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap z-[100] border border-white/10">
+                <div className="absolute left-full ml-3 px-3 py-1.5 bg-white text-slate-950 text-sm font-semibold rounded-lg shadow-xl opacity-0 scale-95 translate-x-[-8px] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap z-[100] border border-slate-200">
                   Blog
-                  <div className="absolute left-0 top-1/2 -translate-x-1 -translate-y-1/2 w-2 h-2 bg-slate-900 border-l border-b border-white/10 rotate-45" />
+                  <div className="absolute left-0 top-1/2 -translate-x-1 -translate-y-1/2 w-2 h-2 bg-white border-l border-b border-slate-200 rotate-45" />
                 </div>
               )}
             </Link>
@@ -248,7 +253,7 @@ export default function Sidebar() {
         </nav>
 
         {!isCollapsed && (
-          <div className="shrink-0 px-5 py-4 border-t border-white/[0.06] transition-opacity duration-300">
+          <div className="shrink-0 px-4 py-4 border-t border-white/[0.08] transition-opacity duration-300">
             <div className="flex flex-wrap gap-x-3 gap-y-2">
               {footerLinks.map((link) => (
                 <Link
@@ -257,8 +262,8 @@ export default function Sidebar() {
                   className={`text-xs transition-colors py-1
                               ${
                                 pathname === link.path
-                                  ? "text-blue-400"
-                                  : "text-gray-500 hover:text-gray-300"
+                                  ? "text-cyan-300"
+                                  : "text-slate-500 hover:text-slate-300"
                               }`}
                 >
                   {link.name}
@@ -273,13 +278,13 @@ export default function Sidebar() {
       </aside>
 
       {/* ━━ Mobile Header ━━ */}
-      <header className="md:hidden fixed top-0 left-0 right-0 z-40 bg-slate-900 border-b border-white/20 safe-top h-[60px] flex items-center">
+      <header className="md:hidden fixed top-0 left-0 right-0 z-40 bg-[#101820] border-b border-white/10 safe-top h-[60px] flex items-center shadow-lg shadow-slate-950/20">
         <div className="flex items-center justify-between px-3 w-full">
           <div className="flex items-center gap-1">
             <button
               onClick={() => setMobileOpen(true)}
               className="w-12 h-12 flex items-center justify-center rounded-xl
-                         text-gray-300 active:bg-white/10 transition-colors
+                         text-slate-200 active:bg-white/10 transition-colors
                          touch-manipulation"
               aria-label="Open menu"
               aria-expanded={mobileOpen}
@@ -299,7 +304,7 @@ export default function Sidebar() {
                 priority
                 className="w-7 h-7 object-contain"
               />
-              <span className="text-lg font-extrabold text-white tracking-tight">
+              <span className="text-lg font-serif text-white tracking-tight">
                 ModifyPDF
               </span>
             </Link>
@@ -307,8 +312,8 @@ export default function Sidebar() {
 
           <Link
             href="/merge-pdf"
-            className="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 active:bg-white/20 
-                       border border-white/10 text-white px-4 py-2.5 rounded-full shadow-sm 
+            className="flex items-center gap-1.5 bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-500 
+                       border border-cyan-500 text-white px-4 py-2.5 rounded-full shadow-sm 
                        transition-colors touch-manipulation min-h-[44px]"
           >
             <span className="text-sm font-bold tracking-wide">Merge</span>
@@ -335,7 +340,7 @@ export default function Sidebar() {
         <aside
           ref={drawerRef}
           className={`absolute top-0 left-0 h-full w-[280px] max-w-[85vw]
-                      bg-slate-950 border-r border-white/10 shadow-2xl
+                      bg-[#101820] border-r border-white/10 shadow-2xl
                       transition-transform duration-300 ease-out
                       ${mobileOpen ? "translate-x-0" : "-translate-x-full"}
                       flex flex-col safe-top`}
@@ -356,7 +361,7 @@ export default function Sidebar() {
                 height={28}
                 className="w-7 h-7 object-contain"
               />
-              <span className="text-lg font-bold text-white">ModifyPDF</span>
+              <span className="text-lg font-serif text-white">ModifyPDF</span>
             </Link>
             <button
               onClick={close}
@@ -373,13 +378,13 @@ export default function Sidebar() {
             className="flex-1 overflow-y-auto overscroll-contain py-3 px-3"
             style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}
           >
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-3 mb-2">
+            <p className="text-[11px] font-black text-cyan-100/40 uppercase tracking-[0.22em] px-3 mb-2">
               Tools
             </p>
             <div className="space-y-1">
               {tools.map((tool) => {
                 const Icon = tool.icon;
-                const isActive = pathname === tool.path;
+                const isActive = isToolActive(tool.path);
                 return (
                   <Link
                     key={tool.path}
@@ -389,16 +394,16 @@ export default function Sidebar() {
                                 transition-colors touch-manipulation
                                 ${
                                   isActive
-                                    ? "bg-white/10 text-white"
-                                    : "text-gray-300 active:bg-white/5"
+                                    ? "bg-white text-slate-950"
+                                    : "text-slate-300 active:bg-white/5"
                                 }`}
                   >
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0
                                   ${
                                     isActive
-                                      ? "bg-blue-600 text-white"
-                                      : "bg-white/5 text-gray-400"
+                                      ? "bg-cyan-50 text-cyan-700"
+                                      : "bg-white/5 text-cyan-100/70"
                                   }`}
                     >
                       <Icon size={20} />
@@ -411,7 +416,7 @@ export default function Sidebar() {
                       {tool.name}
                     </span>
                     {isActive ? (
-                      <div className="w-2 h-2 bg-blue-400 rounded-full" />
+                      <div className="w-2 h-2 bg-cyan-600 rounded-full" />
                     ) : (
                       <ChevronRight size={18} className="text-gray-500" />
                     )}
@@ -421,7 +426,7 @@ export default function Sidebar() {
             </div>
 
             <div className="mt-4 pt-4 border-t border-white/10">
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-3 mb-2">
+              <p className="text-[11px] font-black text-cyan-100/40 uppercase tracking-[0.22em] px-3 mb-2">
                 Resources
               </p>
               <Link
@@ -431,16 +436,16 @@ export default function Sidebar() {
                             transition-colors touch-manipulation
                             ${
                               pathname.startsWith("/blog")
-                                ? "bg-white/10 text-white"
-                                : "text-gray-300 active:bg-white/5"
+                                ? "bg-white text-slate-950"
+                                : "text-slate-300 active:bg-white/5"
                             }`}
               >
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0
                               ${
                                 pathname.startsWith("/blog")
-                                  ? "bg-blue-600 text-white"
-                                  : "bg-white/5 text-gray-400"
+                                  ? "bg-cyan-50 text-cyan-700"
+                                  : "bg-white/5 text-cyan-100/70"
                               }`}
                 >
                   <BookOpen size={20} />
@@ -472,8 +477,8 @@ export default function Sidebar() {
                                 text-sm transition-colors touch-manipulation
                                 ${
                                   pathname === link.path
-                                    ? "text-blue-400 bg-blue-500/10 font-medium"
-                                    : "text-gray-400 active:bg-white/5"
+                                    ? "text-cyan-200 bg-cyan-500/10 font-medium"
+                                    : "text-slate-400 active:bg-white/5"
                                 }`}
                   >
                     <Icon size={16} />
