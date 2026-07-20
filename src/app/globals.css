@@ -1,77 +1,107 @@
+/* External layer CSS must come before @import "tailwindcss" */
+@import "react-pdf/dist/Page/TextLayer.css";
+@import "react-pdf/dist/Page/AnnotationLayer.css";
+
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Add to your globals.css */
-@import "react-pdf/dist/Page/TextLayer.css";
-@import "react-pdf/dist/Page/AnnotationLayer.css";
+/* ---------------------------------------------------------------------------
+   Brand Design Tokens
+   --------------------------------------------------------------------------- */
 :root {
+  --color-brand-primary: #355872;
+  --color-brand-secondary: #4a7a9b;
+  --color-brand-accent: #e8f4f8;
+
   --background: #f8fafc;
   --foreground: #111827;
 }
 
+/* ---------------------------------------------------------------------------
+   Base Styles
+   --------------------------------------------------------------------------- */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Font family is handled by Next.js font optimization via className on <html>
+     Do not set font-family here — it defeats next/font tree-shaking */
 }
 
-/* compresspage animation */
-@keyframes float {
-  0% { transform: translate(-50%,0); opacity:0.6 }
-  50% { transform: translate(-50%,-12px); opacity:1 }
-  100% { transform: translate(-50%,0); opacity:0.6 }
+/* ---------------------------------------------------------------------------
+   Safe Area Utilities (iOS notch / bottom bar)
+   --------------------------------------------------------------------------- */
+@layer utilities {
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }
 
-.animate-float {
-  animation: float 2.2s ease-in-out infinite;
-}
-
-@keyframes fadeIn {
-  from {opacity:0; transform:translateY(10px)}
-  to {opacity:1; transform:translateY(0)}
-}
-
-.animate-fadeIn {
-  animation: fadeIn 0.6s ease forwards;
-}
-
-
-/* src/app/globals.css — add these utilities */
-.safe-top {
-  padding-top: env(safe-area-inset-top);
-}
-
-.safe-bottom {
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
-}
-
-[data-reveal="fade"] {
-  transform: none;
-}
-
-[data-reveal="scale"] {
-  transform: translateY(24px) scale(0.96);
-}
-
-[data-reveal].is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-@media (prefers-reduced-motion: reduce) {
+/* ---------------------------------------------------------------------------
+   Scroll Reveal Animations
+   --------------------------------------------------------------------------- */
+@layer utilities {
   [data-reveal] {
-    opacity: 1;
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal="fade"] {
     transform: none;
-    transition: none;
+  }
+
+  [data-reveal="scale"] {
+    transform: translateY(24px) scale(0.96);
+  }
+
+  /* will-change only applied during active animation to avoid GPU memory waste */
+  [data-reveal]:not(.is-visible) {
+    will-change: opacity, transform;
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    will-change: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      will-change: auto;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Compress Page Float Animation
+   --------------------------------------------------------------------------- */
+@layer utilities {
+  @keyframes float {
+    0%   { transform: translate(-50%, 0);     opacity: 0.6; }
+    50%  { transform: translate(-50%, -12px); opacity: 1;   }
+    100% { transform: translate(-50%, 0);     opacity: 0.6; }
+  }
+
+  .animate-float {
+    animation: float 2.2s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0);    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.6s ease forwards;
   }
 }

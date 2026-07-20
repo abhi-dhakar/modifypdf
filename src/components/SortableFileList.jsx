@@ -1,4 +1,3 @@
-// src/components/SortableFileList.jsx
 "use client";
 
 import {
@@ -18,18 +17,25 @@ import {
 } from "@dnd-kit/sortable";
 import SortableItem from "./SortableItem";
 
+/**
+ * Generates a stable unique ID for each file.
+ */
+function getFileId(file, index) {
+  return `${file.name}-${file.size}-${file.lastModified}-${index}`;
+}
+
 export default function SortableFileList({ files, setFiles }) {
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
+        // 5px movement before drag starts — prevents click interference
         distance: 5,
       },
     }),
-    // Touch support for mobile drag & drop
     useSensor(TouchSensor, {
       activationConstraint: {
-        delay: 200, // hold 200ms before drag starts
-        tolerance: 5, // allow 5px movement during hold
+        delay: 200,
+        tolerance: 5,
       },
     }),
     useSensor(KeyboardSensor, {
@@ -37,18 +43,17 @@ export default function SortableFileList({ files, setFiles }) {
     }),
   );
 
-  const fileIds = files.map(
-    (file, index) => `${file.name}-${file.size}-${index}`,
-  );
+  const fileIds = files.map((file, index) => getFileId(file, index));
 
-  const handleDragEnd = (event) => {
-    const { active, over } = event;
-    if (!over) return;
-    if (active.id === over.id) return;
+  const handleDragEnd = ({ active, over }) => {
+    if (!over || active.id === over.id) return;
 
     const oldIndex = fileIds.indexOf(active.id);
     const newIndex = fileIds.indexOf(over.id);
-    setFiles(arrayMove(files, oldIndex, newIndex));
+
+    if (oldIndex !== -1 && newIndex !== -1) {
+      setFiles(arrayMove(files, oldIndex, newIndex));
+    }
   };
 
   const removeFile = (index) => {
@@ -58,23 +63,14 @@ export default function SortableFileList({ files, setFiles }) {
   if (files.length === 0) return null;
 
   return (
-    <div className="mt-6">
-      <div className="flex items-center justify-between mb-3">
-        <p className="text-sm text-gray-500">
-          {files.length} {files.length === 1 ? "file" : "files"}
-          {files.length > 1 ? " — drag to reorder" : ""}
+    <div>
+      {/* Reorder hint */}
+      {files.length > 1 && (
+        <p className="text-xs text-gray-400 mb-3 text-right">
+          <span className="hidden sm:inline">↕ Drag any card to reorder</span>
+          <span className="sm:hidden">Hold & drag to reorder</span>
         </p>
-
-        {files.length > 1 && (
-          <p className="text-xs text-blue-500">
-            {/* Different hint for mobile vs desktop */}
-            <span className="hidden sm:inline">
-              ↕ Drag the grip icon to rearrange
-            </span>
-            <span className="sm:hidden">Hold & drag to reorder</span>
-          </p>
-        )}
-      </div>
+      )}
 
       <DndContext
         sensors={sensors}
@@ -82,7 +78,11 @@ export default function SortableFileList({ files, setFiles }) {
         onDragEnd={handleDragEnd}
       >
         <SortableContext items={fileIds} strategy={rectSortingStrategy}>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+          <ul
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 list-none p-0 m-0"
+            role="list"
+            aria-label={`${files.length} PDF files — drag to reorder`}
+          >
             {files.map((file, index) => (
               <SortableItem
                 key={fileIds[index]}
@@ -92,7 +92,7 @@ export default function SortableFileList({ files, setFiles }) {
                 onRemove={removeFile}
               />
             ))}
-          </div>
+          </ul>
         </SortableContext>
       </DndContext>
     </div>
