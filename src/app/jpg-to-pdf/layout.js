@@ -1,47 +1,55 @@
-// src/app/jpg-to-pdf/layout.js
+const BASE_URL = "https://www.modifypdf.in";
+const TOOL_URL = `${BASE_URL}/jpg-to-pdf`;
 
 export const metadata = {
-  // ✅ FIXED: Perfect Title Length (55 chars)
-  title: "Convert JPG to PDF Online Free - Image to PDF | ModifyPDF",
+  title: "Convert JPG to PDF Online Free — Image to PDF | ModifyPDF",
   description:
     "Convert JPG, PNG, and other images to PDF instantly. Combine multiple images into one PDF file. Free, fast, and no sign-up required.",
-  keywords: [
-    "jpg to pdf",
-    "image to pdf",
-    "png to pdf",
-    "convert jpg to pdf free online",
-  ],
-  alternates: {
-    // ✅ FIXED: Absolute Canonical URL
-    canonical: "https://www.modifypdf.in/jpg-to-pdf",
-  },
+  alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: "Convert JPG to PDF Online Free - Image to PDF",
+    title: "Convert JPG to PDF Online Free — Image to PDF | ModifyPDF",
     description:
       "Convert JPG and PNG images to PDF instantly. Combine multiple images. Free, no sign-up.",
-    url: "https://www.modifypdf.in/jpg-to-pdf",
-    // ✅ FIXED: Social Image Added
-    images: [{ url: "/og-image.jpg" }],
+    url: TOOL_URL,
+    siteName: "ModifyPDF",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "JPG to PDF — ModifyPDF",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Convert JPG to PDF Online Free — Image to PDF | ModifyPDF",
+    description:
+      "Convert JPG and PNG images to PDF instantly. Free, no sign-up.",
+    images: ["/og-image.jpg"],
   },
 };
 
 export const viewport = {
-  themeColor: "#4A70A9", // blue-gray
+  themeColor: "#4A70A9",
 };
 
-// ✅ FIXED: Added Tool-specific Schema Markup for Google Rich Snippets
 function ToolJsonLd() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: "ModifyPDF JPG to PDF Converter",
-    url: "https://www.modifypdf.in/jpg-to-pdf",
+    name: "JPG to PDF Converter — ModifyPDF",
+    url: TOOL_URL,
     description:
       "Convert and combine JPG or PNG images into a single PDF document instantly.",
     applicationCategory: "BrowserApplication",
     operatingSystem: "All",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    creator: { "@type": "Organization", name: "ModifyPDF", url: BASE_URL },
   };
+
   return (
     <script
       type="application/ld+json"
@@ -50,7 +58,7 @@ function ToolJsonLd() {
   );
 }
 
-export default function Layout({ children }) {
+export default function JpgToPdfLayout({ children }) {
   return (
     <>
       <ToolJsonLd />
