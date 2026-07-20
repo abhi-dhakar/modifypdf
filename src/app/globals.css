@@ -105,3 +105,11 @@ body {
     animation: fadeIn 0.6s ease forwards;
   }
 }
+
+@layer utilities {
+  .react-pdf__Page__canvas {
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 8px;
+  }
+}
