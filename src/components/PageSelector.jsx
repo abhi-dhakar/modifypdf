@@ -1,7 +1,6 @@
-// src/components/PageSelector.jsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 
 import "react-pdf/dist/Page/AnnotationLayer.css";
@@ -60,7 +59,13 @@ export default function PageSelector({
   const [fileUrl, setFileUrl] = useState(null);
   const [rangeStart, setRangeStart] = useState(null);
   const [hoverPage, setHoverPage] = useState(null);
+  const [pageWidth, setPageWidth] = useState(160);
 
+  const gridRef = useRef(null);
+
+  // ---------------------------------------------------------------------------
+  // File URL lifecycle
+  // ---------------------------------------------------------------------------
   useEffect(() => {
     if (!file) return;
     const url = URL.createObjectURL(file);
@@ -72,6 +77,37 @@ export default function PageSelector({
     setRangeStart(null);
   }, [mode]);
 
+  // ---------------------------------------------------------------------------
+  // Responsive page width — measure grid column width
+  // ---------------------------------------------------------------------------
+  useEffect(() => {
+    const measure = () => {
+      if (!gridRef.current) return;
+      const gridWidth = gridRef.current.offsetWidth;
+      const gap = 16; // gap-4 = 16px
+
+      // Determine column count based on breakpoints
+      let cols = 2;
+      if (window.innerWidth >= 1024)
+        cols = 5; // lg
+      else if (window.innerWidth >= 768)
+        cols = 4; // md
+      else if (window.innerWidth >= 640) cols = 3; // sm
+
+      const cardWidth = (gridWidth - gap * (cols - 1)) / cols;
+      // Subtract padding (p-2 = 8px each side) and border (2px each side)
+      const renderWidth = Math.max(80, Math.floor(cardWidth - 20));
+      setPageWidth(renderWidth);
+    };
+
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [numPages]);
+
+  // ---------------------------------------------------------------------------
+  // Click handlers
+  // ---------------------------------------------------------------------------
   const handleExtractClick = (pageIndex) => {
     setSelectedPages((prev) =>
       prev.includes(pageIndex)
@@ -97,6 +133,9 @@ export default function PageSelector({
     else if (mode === "ranges") handleRangeClick(pageIndex);
   };
 
+  // ---------------------------------------------------------------------------
+  // Visual state helpers
+  // ---------------------------------------------------------------------------
   const isInActivePreview = (pageIndex) => {
     if (mode !== "ranges" || rangeStart === null || hoverPage === null)
       return false;
@@ -118,6 +157,9 @@ export default function PageSelector({
     return position === -1 ? null : position + 1;
   };
 
+  // ---------------------------------------------------------------------------
+  // Bulk actions
+  // ---------------------------------------------------------------------------
   const selectAll = () => {
     if (!numPages) return;
     setSelectedPages(Array.from({ length: numPages }, (_, i) => i));
@@ -133,6 +175,9 @@ export default function PageSelector({
     setHoverPage(null);
   };
 
+  // ---------------------------------------------------------------------------
+  // Card styles
+  // ---------------------------------------------------------------------------
   const getCardStyles = (pageIndex) => {
     if (mode === "extract") {
       return getSelectionOrder(pageIndex) !== null
@@ -160,6 +205,7 @@ export default function PageSelector({
           text: order,
           style: "bg-blue-600 border-blue-600 text-white",
         };
+      // Always show empty circle for unselected pages
       return { show: true, text: "", style: "bg-white border-gray-300" };
     }
     if (rangeStart === pageIndex)
@@ -187,17 +233,21 @@ export default function PageSelector({
         style: `${color.badge} border-transparent text-white`,
       };
     }
+    // Always show empty circle for unselected range pages
     return { show: true, text: "", style: "bg-white border-gray-300" };
   };
 
+  // ---------------------------------------------------------------------------
+  // Render
+  // ---------------------------------------------------------------------------
   if (!fileUrl) return null;
 
   return (
-    <div className="mt-6">
-      {/* Controls */}
+    <div>
+      {/* Controls bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <p className="text-sm text-gray-600">
-          {numPages ? `${numPages} pages` : "Loading..."}
+          {numPages ? `${numPages} pages` : "Loading…"}
 
           {mode === "extract" && selectedPages.length > 0 && (
             <span className="ml-2 text-blue-600 font-medium">
@@ -224,13 +274,13 @@ export default function PageSelector({
             <>
               <button
                 onClick={selectAll}
-                className="text-sm text-blue-600 hover:underline touch-manipulation"
+                className="text-sm text-blue-600 hover:underline touch-manipulation min-h-[36px]"
               >
                 Select all
               </button>
               <button
                 onClick={deselectAll}
-                className="text-sm text-red-500 hover:underline touch-manipulation"
+                className="text-sm text-red-500 hover:underline touch-manipulation min-h-[36px]"
               >
                 Deselect all
               </button>
@@ -239,7 +289,7 @@ export default function PageSelector({
           {mode === "ranges" && rangeStart !== null && (
             <button
               onClick={cancelRangeStart}
-              className="text-sm text-red-500 hover:underline touch-manipulation"
+              className="text-sm text-red-500 hover:underline touch-manipulation min-h-[36px]"
             >
               Cancel selection
             </button>
@@ -272,6 +322,7 @@ export default function PageSelector({
                     setRanges((prev) => prev.filter((_, idx) => idx !== i))
                   }
                   className="text-gray-400 hover:text-red-500 ml-1 touch-manipulation"
+                  aria-label={`Remove range ${i + 1}`}
                 >
                   ×
                 </button>
@@ -290,52 +341,81 @@ export default function PageSelector({
       {/* Page grid */}
       <Document
         file={fileUrl}
-        onLoadSuccess={({ numPages }) => setNumPages(numPages)}
+        onLoadSuccess={({ numPages: n }) => setNumPages(n)}
         loading={
-          <div className="w-full h-36 sm:h-48 bg-gray-100 rounded-lg animate-pulse flex items-center justify-center">
-            <span className="text-gray-400 text-sm">Loading PDF...</span>
+          <div className="w-full h-48 bg-gray-100 rounded-lg animate-pulse flex items-center justify-center">
+            <span className="text-gray-400 text-sm">Loading PDF…</span>
           </div>
         }
       >
         {numPages && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+          <div
+            ref={gridRef}
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"
+            role="grid"
+            aria-label={`PDF pages — ${mode === "extract" ? "click to select" : mode === "ranges" ? "click to define ranges" : ""}`}
+          >
             {Array.from({ length: numPages }, (_, i) => {
               const badge = getBadge(i);
+              const isSelected =
+                mode === "extract" && getSelectionOrder(i) !== null;
+
               return (
                 <div
                   key={i}
                   onClick={() => handlePageClick(i)}
                   onMouseEnter={() => setHoverPage(i)}
                   onMouseLeave={() => setHoverPage(null)}
+                  role="gridcell"
+                  tabIndex={0}
+                  aria-selected={isSelected}
+                  aria-label={`Page ${i + 1}${isSelected ? " — selected" : ""}`}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handlePageClick(i);
+                    }
+                  }}
                   className={`
-                    relative cursor-pointer rounded-lg border-2 transition-all duration-150
+                    relative cursor-pointer rounded-xl border-2 transition-all duration-150
                     select-none overflow-hidden touch-manipulation
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400
                     ${getCardStyles(i)}
                   `}
                 >
-                  {/* Badge */}
+                  {/* Selection badge */}
                   {badge.show && (
                     <div
-                      className={`absolute top-1 right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 z-10
-                      flex items-center justify-center text-xs font-bold ${badge.style}`}
+                      className={`
+                        absolute top-1.5 right-1.5 w-6 h-6 rounded-full border-2 z-10
+                        flex items-center justify-center text-[10px] font-bold
+                        ${badge.style}
+                      `}
+                      aria-hidden="true"
                     >
                       {badge.text}
                     </div>
                   )}
 
-                  {/* Page thumbnail — smaller on mobile */}
-                  <div className="w-full pointer-events-none p-1.5 sm:p-2">
+                  {/* Page thumbnail — responsive width */}
+                  <div className="w-full flex items-center justify-center bg-gray-50 p-2 pt-3">
                     <Page
                       pageNumber={i + 1}
-                      width={90}
+                      width={pageWidth}
                       renderTextLayer={false}
                       renderAnnotationLayer={false}
-                      className="mx-auto"
+                      className="mx-auto [&_canvas]:rounded-md [&_canvas]:shadow-sm"
+                      loading={
+                        <div
+                          className="bg-gray-100 rounded-md animate-pulse"
+                          style={{ width: pageWidth, height: pageWidth * 1.4 }}
+                        />
+                      }
                     />
                   </div>
 
                   {/* Page number */}
-                  <p className="text-xs text-center py-1.5 sm:py-2 font-medium text-gray-600 border-t">
+                  <p className="text-xs text-center py-2 font-medium text-gray-600 border-t border-gray-100">
                     Page {i + 1}
                   </p>
                 </div>
