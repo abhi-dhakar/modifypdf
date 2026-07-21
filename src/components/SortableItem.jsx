@@ -103,7 +103,7 @@ export default function SortableItem({ id, file, index, onRemove }) {
       {...attributes}
       {...listeners}
       className={`
-        relative bg-white border border-gray-200 rounded-xl
+        relative bg-white border border-gray-200
         select-none list-none
         transition-shadow duration-200
         cursor-grab active:cursor-grabbing
@@ -121,7 +121,7 @@ export default function SortableItem({ id, file, index, onRemove }) {
       <div
         className="
           absolute top-2 left-2 z-10
-          w-6 h-6 rounded-full
+          w-6 h-6 rounded-2xl
           bg-blue-600 text-white
           flex items-center justify-center
           text-[10px] font-black
@@ -144,7 +144,7 @@ export default function SortableItem({ id, file, index, onRemove }) {
         onTouchStart={(e) => e.stopPropagation()}
         className="
           absolute top-2 right-2 z-20
-          w-7 h-7 rounded-full
+          w-7 h-7
           bg-red-500 hover:bg-red-600
           text-white flex items-center justify-center
           shadow-md transition-colors
@@ -158,7 +158,7 @@ export default function SortableItem({ id, file, index, onRemove }) {
       </button>
 
       {/* PDF Preview */}
-      <div className="w-full aspect-[3/4] flex items-center justify-center bg-gray-50 rounded-t-xl overflow-hidden pt-8">
+      <div className="w-full aspect-[3/4] flex items-center justify-center bg-gray-50 overflow-hidden pt-8">
         {thumbnailUrl ? (
           <img
             src={thumbnailUrl}
@@ -169,12 +169,12 @@ export default function SortableItem({ id, file, index, onRemove }) {
         ) : (
           // Loading / fallback state
           <div className="flex flex-col items-center gap-2">
-            <div className="w-10 h-12 bg-red-500 rounded-sm flex items-end justify-center pb-1 shadow-sm">
+            <div className="w-10 h-12 bg-red-500 flex items-end justify-center pb-1 shadow-sm">
               <span className="text-white text-[9px] font-black tracking-wider">
                 PDF
               </span>
             </div>
-            <div className="w-4 h-4 border-2 border-gray-300 border-t-blue-500 rounded-full animate-spin" />
+            <div className="w-4 h-4 border-2 rounded-xl border-gray-300 border-t-blue-500  animate-spin" />
           </div>
         )}
       </div>

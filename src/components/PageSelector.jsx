@@ -305,10 +305,10 @@ export default function PageSelector({
             return (
               <div
                 key={i}
-                className={`inline-flex items-center gap-2 border rounded-full px-3 py-1 ${color.bg} ${color.border}`}
+                className={`inline-flex items-center gap-2 border px-3 py-1 ${color.bg} ${color.border}`}
               >
                 <span
-                  className={`w-5 h-5 rounded-full ${color.badge} text-white text-xs flex items-center justify-center font-bold`}
+                  className={`w-5 h-5 ${color.badge} text-white text-xs flex items-center justify-center font-bold`}
                 >
                   {i + 1}
                 </span>
@@ -343,7 +343,7 @@ export default function PageSelector({
         file={fileUrl}
         onLoadSuccess={({ numPages: n }) => setNumPages(n)}
         loading={
-          <div className="w-full h-48 bg-gray-100 rounded-lg animate-pulse flex items-center justify-center">
+          <div className="w-full h-48 bg-gray-100 animate-pulse flex items-center justify-center">
             <span className="text-gray-400 text-sm">Loading PDF…</span>
           </div>
         }
@@ -377,7 +377,7 @@ export default function PageSelector({
                     }
                   }}
                   className={`
-                    relative cursor-pointer rounded-xl border-2 transition-all duration-150
+                    relative cursor-pointer border-2 transition-all duration-150
                     select-none overflow-hidden touch-manipulation
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400
                     ${getCardStyles(i)}
@@ -387,7 +387,7 @@ export default function PageSelector({
                   {badge.show && (
                     <div
                       className={`
-                        absolute top-1.5 right-1.5 w-6 h-6 rounded-full border-2 z-10
+                        absolute top-1.5 right-1.5 w-6 h-6 border-2 z-10
                         flex items-center justify-center text-[10px] font-bold
                         ${badge.style}
                       `}
@@ -404,10 +404,10 @@ export default function PageSelector({
                       width={pageWidth}
                       renderTextLayer={false}
                       renderAnnotationLayer={false}
-                      className="mx-auto [&_canvas]:rounded-md [&_canvas]:shadow-sm"
+                      className="mx-auto [&_canvas] [&_canvas]:shadow-sm"
                       loading={
                         <div
-                          className="bg-gray-100 rounded-md animate-pulse"
+                          className="bg-gray-100 animate-pulse"
                           style={{ width: pageWidth, height: pageWidth * 1.4 }}
                         />
                       }

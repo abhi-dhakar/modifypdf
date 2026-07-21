@@ -179,15 +179,15 @@ export default function MergePDFPage() {
               const Icon = item.icon;
               return (
                 <li key={item.step}>
-                  <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 text-center hover:shadow-md transition-shadow h-full">
+                  <div className="bg-white border border-gray-300 shadow-sm p-6 text-center hover:shadow-md transition-shadow h-full">
                     <div
-                      className={`w-14 h-14 mx-auto ${item.bg} ${item.color} rounded-full flex items-center justify-center mb-4`}
+                      className={`w-14 h-14 mx-auto ${item.bg} ${item.color} flex items-center justify-center mb-4`}
                       aria-hidden="true"
                     >
                       <Icon size={28} />
                     </div>
                     <div
-                      className={`inline-flex items-center ${item.bg} ${item.color} text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide`}
+                      className={`inline-flex items-center ${item.bg} ${item.color} text-xs font-bold px-3 py-1 mb-3 uppercase tracking-wide`}
                     >
                       Step {item.step}
                     </div>
@@ -225,10 +225,10 @@ export default function MergePDFPage() {
               return (
                 <li
                   key={item.title}
-                  className="bg-white border border-gray-200 rounded-2xl p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center shrink-0`}
+                    className={`${item.bg} ${item.color} w-12 h-12 flex items-center justify-center shrink-0`}
                     aria-hidden="true"
                   >
                     <Icon size={24} />
@@ -263,10 +263,10 @@ export default function MergePDFPage() {
               return (
                 <li
                   key={item.label}
-                  className="bg-white border border-gray-200 rounded-2xl p-5 text-center hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 p-5 text-center hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-3`}
+                    className={`${item.bg} ${item.color} w-14 h-14 flex items-center justify-center mx-auto mb-3`}
                     aria-hidden="true"
                   >
                     <Icon size={26} />

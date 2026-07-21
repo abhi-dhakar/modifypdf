@@ -27,7 +27,7 @@ export default function FaqAccordion({ faqs }) {
         return (
           <div
             key={`${item.q}-${i}`}
-            className="bg-white border border-gray-200 rounded-xl overflow-hidden transition-shadow hover:shadow-sm"
+            className="bg-white border border-gray-200 overflow-hidden transition-shadow hover:shadow-sm"
           >
             <button
               id={buttonId}

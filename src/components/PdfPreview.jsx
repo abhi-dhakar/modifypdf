@@ -39,7 +39,7 @@ export default function PdfPreview({ file }) {
 
   if (error) {
     return (
-      <div className="w-full h-24 sm:h-32 bg-red-50 border border-red-200 rounded flex items-center justify-center">
+      <div className="w-full h-24 sm:h-32 bg-red-50 border border-red-200 flex items-center justify-center">
         <p className="text-red-500 text-xs">Preview failed</p>
       </div>
     );
@@ -58,7 +58,7 @@ export default function PdfPreview({ file }) {
           setError(err);
         }}
         loading={
-          <div className="w-full h-24 sm:h-32 bg-gray-100 rounded animate-pulse flex items-center justify-center">
+          <div className="w-full h-24 sm:h-32 bg-gray-100 animate-pulse flex items-center justify-center">
             <span className="text-gray-400 text-xs">Loading...</span>
           </div>
         }

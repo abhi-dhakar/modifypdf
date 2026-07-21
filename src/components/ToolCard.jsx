@@ -5,7 +5,7 @@ export default function ToolCard({ title, link }) {
   return (
     <Link href={link}>
       <div
-        className="border rounded-xl p-4 sm:p-6 hover:shadow-lg
+        className="border p-4 sm:p-6 hover:shadow-lg
                       cursor-pointer transition active:scale-95
                       touch-manipulation"
       >

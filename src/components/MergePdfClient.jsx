@@ -125,17 +125,7 @@ export default function MergePdfClient({ onFilesChange }) {
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-3">
               {/* Left: file count */}
               <div className="flex items-center gap-2.5 min-w-0">
-                <span
-                  className="
-                    inline-flex items-center justify-center
-                    w-6 h-6 sm:w-7 sm:h-7 rounded-full
-                    bg-blue-600 text-white text-[10px] sm:text-xs font-black
-                    shrink-0
-                  "
-                  aria-hidden="true"
-                >
-                  {fileCount}
-                </span>
+                
                 <span className="text-xs sm:text-sm font-semibold text-gray-700 truncate">
                   <span className="hidden sm:inline">
                     {fileCount} PDF{fileCount !== 1 ? "s" : ""} selected
@@ -154,12 +144,12 @@ export default function MergePdfClient({ onFilesChange }) {
                   onClick={open}
                   className="
                     flex items-center gap-1.5
-                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[36px] rounded-lg
+                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[36px]
                     border border-gray-300 bg-white
                     text-xs sm:text-sm font-bold text-gray-700
-                    hover:bg-gray-50 hover:border-gray-400
+                    hover:bg-white hover:border-red-400
                     transition-colors
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400
                   "
                 >
                   <FilePlus2 size={14} aria-hidden="true" />
@@ -173,7 +163,7 @@ export default function MergePdfClient({ onFilesChange }) {
                   disabled={isLoading || !canMerge}
                   className={`
                     flex items-center gap-1.5
-                    px-3 py-1.5 sm:px-5 sm:py-2 min-h-[36px] rounded-lg
+                    px-3 py-1.5 sm:px-5 sm:py-2 min-h-[36px]
                     font-bold text-xs sm:text-sm text-white
                     transition-all shadow-sm
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400
@@ -181,8 +171,8 @@ export default function MergePdfClient({ onFilesChange }) {
                       !canMerge
                         ? "bg-gray-300 cursor-not-allowed"
                         : isLoading
-                          ? "bg-blue-300 cursor-wait"
-                          : "bg-blue-600 hover:bg-blue-700 active:scale-[0.98]"
+                          ? "bg-gray-300 cursor-wait"
+                          : "bg-primary hover:bg-primary-hover active:scale-[0.98]"
                     }
                   `}
                   title={!canMerge ? "Add at least 2 PDFs" : undefined}
@@ -212,7 +202,7 @@ export default function MergePdfClient({ onFilesChange }) {
                   className="
                     text-xs text-gray-400 hover:text-red-500
                     font-medium transition-colors px-1 min-h-[36px]
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400
                     hidden sm:block
                   "
                   aria-label="Clear all files"
@@ -226,7 +216,7 @@ export default function MergePdfClient({ onFilesChange }) {
                   className="
                     sm:hidden text-gray-400 hover:text-red-500
                     transition-colors min-h-[36px] px-1
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400
                   "
                   aria-label="Clear all files"
                 >
@@ -250,7 +240,7 @@ export default function MergePdfClient({ onFilesChange }) {
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="mb-4 flex items-center gap-3 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
         >
           <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
           <span className="flex-1">{error}</span>
@@ -269,7 +259,7 @@ export default function MergePdfClient({ onFilesChange }) {
         <div
           {...getRootProps()}
           className={`
-            border-2 border-dashed rounded-2xl
+            border-2 border-dashed
             p-10 sm:p-16 lg:p-20
             text-center flex flex-col items-center justify-center
             transition-colors duration-200 min-h-[280px]
@@ -285,7 +275,7 @@ export default function MergePdfClient({ onFilesChange }) {
           <input {...getInputProps()} aria-label="Upload PDF files to merge" />
 
           <div
-            className="w-16 h-16 bg-white border border-gray-200 text-[#7AAACE] rounded-2xl flex items-center justify-center mb-5 shadow-sm"
+            className="w-16 h-16 bg-white border border-gray-200 text-primary flex items-center justify-center mb-5 shadow-sm"
             aria-hidden="true"
           >
             <UploadCloud size={30} strokeWidth={1.5} />
@@ -304,8 +294,8 @@ export default function MergePdfClient({ onFilesChange }) {
             type="button"
             onClick={open}
             className="
-              bg-[#7AAACE] hover:bg-[#6899bd] text-white
-              px-8 py-3 rounded-xl text-sm sm:text-base
+              bg-primary hover:bg-primary-hover text-white
+              px-8 py-3 text-sm sm:text-base
               font-bold shadow-md min-h-[48px]
               flex items-center gap-2 transition-colors
               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7AAACE] focus-visible:ring-offset-2

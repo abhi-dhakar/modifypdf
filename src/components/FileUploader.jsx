@@ -18,7 +18,7 @@ export default function FileUploader({ accept, files, setFiles }) {
     <div
       {...getRootProps()}
       className={`
-        border-2 border-dashed rounded-xl cursor-pointer
+        border-2 border-dashed cursor-pointer
         p-8 sm:p-12 lg:p-16 text-center
         transition-colors duration-200
         ${

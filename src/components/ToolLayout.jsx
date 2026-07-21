@@ -35,7 +35,6 @@ export default function ToolLayout({
         <div
           className="
             bg-white sm:border border-gray-200 sm:shadow-sm
-            rounded-xl sm:rounded-3xl
             px-2 py-5 sm:p-8 lg:p-12
             overflow-x-hidden w-full
           "
