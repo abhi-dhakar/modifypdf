@@ -7,10 +7,9 @@ import Script from "next/script";
 // Viewport
 // ---------------------------------------------------------------------------
 export const viewport = {
-  themeColor: "#355872",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
-  // NOTE: maximumScale intentionally omitted — blocking zoom is an a11y violation
 };
 
 // ---------------------------------------------------------------------------
@@ -161,38 +160,22 @@ const ADSENSE_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="bg-gray-100 text-gray-900 antialiased">
-        {/* ----------------------------------------------------------------
-            SCRIPT LOADING ORDER (critical for GA consent compliance):
+      {/*
+        Body background:
+        - Homepage uses bg-white (handled by the page itself)
+        - Tool pages use bg-gray-100 (set by AppShell inner content area)
+        - We set bg-white here as the base so the homepage looks clean
+        - Tool pages override with their own bg-gray-100 on the content div
+      */}
+      <body className="bg-white text-gray-900 antialiased">
+        {/* ── GA Consent Mode v2 — correct loading order ── */}
 
-            1. ga-consent-default  — beforeInteractive — sets consent=denied
-               BEFORE any GA network request fires. Defines its own gtag queue
-               so it works even before gtag/js loads.
-
-            2. gtag/js loader      — afterInteractive  — loads GA library
-
-            3. google-analytics    — afterInteractive  — calls gtag('config')
-               + wires the consent-change event listener so future accept/reject
-               updates GA consent state in real time.
-
-            4. adsense             — lazyOnload        — lowest priority
-        ---------------------------------------------------------------- */}
-
-        {/*
-          STEP 1 — Consent default (beforeInteractive = runs before hydration,
-          before gtag/js network request).
-
-          We define our own minimal gtag queue here so the consent default
-          is pushed BEFORE the real gtag function is available. When gtag/js
-          loads, it will read this queue and honour the consent state.
-        */}
+        {/* STEP 1: Set consent=denied BEFORE GA loads */}
         {GA_ID && (
           <Script id="ga-consent-default" strategy="beforeInteractive">
             {`
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
-
-              // Always default to denied — user must explicitly accept
               gtag('consent', 'default', {
                 analytics_storage: 'denied',
                 ad_storage: 'denied',
@@ -202,7 +185,7 @@ export default function RootLayout({ children }) {
           </Script>
         )}
 
-        {/* STEP 2 — Load the GA library (deferred until interactive) */}
+        {/* STEP 2: Load GA library */}
         {GA_ID && (
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
@@ -210,12 +193,7 @@ export default function RootLayout({ children }) {
           />
         )}
 
-        {/*
-          STEP 3 — GA config + consent event listener.
-          Runs after gtag/js is loaded, so gtag() is fully available here.
-          Checks localStorage for existing consent (returning visitors)
-          and wires up the event listener for new consent decisions.
-        */}
+        {/* STEP 3: GA config + consent event listener */}
         {GA_ID && (
           <Script id="google-analytics" strategy="afterInteractive">
             {`
@@ -224,7 +202,6 @@ export default function RootLayout({ children }) {
               gtag('js', new Date());
               gtag('config', '${GA_ID}', { anonymize_ip: true });
 
-              // Returning visitor: apply stored consent immediately
               (function() {
                 var stored = localStorage.getItem('cookie-consent');
                 if (stored === 'accepted') {
@@ -235,7 +212,6 @@ export default function RootLayout({ children }) {
                 }
               })();
 
-              // New decision: listen for CookieConsent component events
               window.addEventListener('cookie-consent-change', function(e) {
                 var granted = e.detail.consent === 'accepted';
                 gtag('consent', 'update', {
@@ -247,7 +223,7 @@ export default function RootLayout({ children }) {
           </Script>
         )}
 
-        {/* STEP 4 — AdSense (lowest priority, lazy) */}
+        {/* STEP 4: AdSense — lowest priority */}
         {ADSENSE_ID && (
           <Script
             id="adsense"
@@ -257,7 +233,7 @@ export default function RootLayout({ children }) {
           />
         )}
 
-        {/* JSON-LD Structured Data */}
+        {/* JSON-LD */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
@@ -269,13 +245,13 @@ export default function RootLayout({ children }) {
           }}
         />
 
-        {/* Accessibility: Skip to main content */}
+        {/* Skip to main content */}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4
-                     focus:z-[100] focus:bg-white focus:text-blue-700 focus:px-4
+                     focus:z-[100] focus:bg-white focus:text-red-600 focus:px-4
                      focus:py-2 focus:rounded-lg focus:shadow-lg focus:font-semibold
-                     focus:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                     focus:text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
         >
           Skip to main content
         </a>

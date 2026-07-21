@@ -1,56 +1,52 @@
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
 
 // ---------------------------------------------------------------------------
-// Footer navigation data — array preserves explicit ordering
+// Footer navigation data
 // ---------------------------------------------------------------------------
 const FOOTER_SECTIONS = [
   {
     heading: "Popular Tools",
     links: [
-      { name: "Merge PDF",     href: "/merge-pdf"    },
-      { name: "Compress PDF",  href: "/compress-pdf" },
-      { name: "Split PDF",     href: "/split-pdf"    },
-      { name: "PDF to Word",   href: "/pdf-to-word"  },
+      { name: "Merge PDF", href: "/merge-pdf" },
+      { name: "Compress PDF", href: "/compress-pdf" },
+      { name: "Split PDF", href: "/split-pdf" },
+      { name: "PDF to Word", href: "/pdf-to-word" },
     ],
   },
   {
     heading: "Convert",
     links: [
-      { name: "JPG to PDF",   href: "/jpg-to-pdf"   },
-      { name: "PDF to JPG",   href: "/pdf-to-jpg"   },
-      { name: "Word to PDF",  href: "/word-to-pdf"  },
+      { name: "JPG to PDF", href: "/jpg-to-pdf" },
+      { name: "PDF to JPG", href: "/pdf-to-jpg" },
+      { name: "Word to PDF", href: "/word-to-pdf" },
     ],
   },
   {
     heading: "More Tools",
     links: [
-      { name: "Rotate PDF",     href: "/rotate-pdf"     },
-      { name: "Add Watermark",  href: "/add-watermark"  },
-      { name: "Lock PDF",       href: "/lock-pdf"       },
-      { name: "Unlock PDF",     href: "/unlock-pdf"     },
+      { name: "Rotate PDF", href: "/rotate-pdf" },
+      { name: "Add Watermark", href: "/add-watermark" },
+      { name: "Lock PDF", href: "/lock-pdf" },
+      { name: "Unlock PDF", href: "/unlock-pdf" },
     ],
   },
   {
     heading: "Company",
     links: [
-      { name: "About Us",        href: "/about"          },
-      { name: "Contact",         href: "/contact"        },
-      { name: "Blog",            href: "/blog"           },
-      { name: "Privacy Policy",  href: "/privacy-policy" },
-      { name: "Terms of Service", href: "/terms"         },
+      { name: "About Us", href: "/about" },
+      { name: "Contact", href: "/contact" },
+      { name: "Blog", href: "/blog" },
+      { name: "Privacy Policy", href: "/privacy-policy" },
+      { name: "Terms of Service", href: "/terms" },
     ],
   },
 ];
 
-// ---------------------------------------------------------------------------
-// Current year — evaluated at build time for static pages (correct behavior).
-// For dynamic rendering, this will be evaluated per-request.
-// ---------------------------------------------------------------------------
 const CURRENT_YEAR = new Date().getFullYear();
 
 // ---------------------------------------------------------------------------
-// Shared link list — used by both mobile and desktop
+// Shared link list
 // ---------------------------------------------------------------------------
 function FooterLinkList({ links }) {
   return (
@@ -60,13 +56,13 @@ function FooterLinkList({ links }) {
           <Link
             href={link.href}
             className="
-              block text-sm text-gray-600
-              hover:text-blue-600 hover:underline
-              transition-colors
-              py-2 sm:py-1
+              block text-sm text-gray-500
+              py-1.5 sm:py-1
               min-h-[44px] sm:min-h-0 flex items-center
+              transition-colors duration-150
+              hover:text-red-600
               focus-visible:outline-none focus-visible:ring-2
-              focus-visible:ring-blue-500 focus-visible:rounded
+              focus-visible:ring-red-500 focus-visible:rounded
             "
           >
             {link.name}
@@ -82,20 +78,16 @@ function FooterLinkList({ links }) {
 // ---------------------------------------------------------------------------
 function MobileAccordionSection({ heading, links }) {
   return (
-    <details className="group border border-gray-200 rounded-xl">
+    <details className="group rounded-xl border border-gray-100 bg-gray-50">
       <summary
         className="
-          flex justify-between items-center cursor-pointer
-          list-none px-4 py-3 min-h-[44px]
+          flex cursor-pointer list-none items-center justify-between
+          px-4 py-3.5 min-h-[48px]
           focus-visible:outline-none focus-visible:ring-2
-          focus-visible:ring-blue-500 focus-visible:rounded-xl
+          focus-visible:ring-red-500 focus-visible:rounded-xl
         "
-        // Announce the expanded state explicitly for screen readers
-        // (details/summary does this natively, but aria-expanded
-        //  reinforces it for older AT)
       >
-        <span className="font-semibold text-gray-900 text-sm">{heading}</span>
-        {/* SVG chevron — properly hidden from AT */}
+        <span className="text-sm font-bold text-gray-900">{heading}</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="16"
@@ -106,14 +98,14 @@ function MobileAccordionSection({ heading, links }) {
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="text-gray-400 transition-transform duration-200 group-open:rotate-180 shrink-0"
+          className="shrink-0 text-gray-400 transition-transform duration-200 group-open:rotate-180"
           aria-hidden="true"
         >
           <polyline points="6 9 12 15 18 9" />
         </svg>
       </summary>
 
-      <div className="px-4 pb-3">
+      <div className="px-4 pb-4 pt-1 border-t border-gray-100">
         <FooterLinkList links={links} />
       </div>
     </details>
@@ -121,19 +113,39 @@ function MobileAccordionSection({ heading, links }) {
 }
 
 // ---------------------------------------------------------------------------
-// Footer — Server Component (no "use client" needed)
+// Footer — Server Component
 // ---------------------------------------------------------------------------
 export default function Footer() {
   return (
     <footer
-      className="border-t border-gray-200 bg-white"
+      className="border-t border-gray-100 bg-white"
       aria-label="Site footer"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10 py-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-8 lg:px-10 py-12 sm:py-16">
+        {/* ── Top: Brand + tagline ──────────────────────────────────────── */}
+        <div className="mb-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <Link
+            href="/"
+            className="group flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-100 focus-visible:rounded-xl"
+            aria-label="ModifyPDF — go to homepage"
+          >
+             <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-red-100">
+                    <Image src="/logo.png" alt="ModifyPDF logo" width={32} height={32} />
+                  </div>
+            <span className="text-lg font-black tracking-tight text-gray-900 transition-colors group-hover:text-red-600">
+              Modify<span className="text-red-600">PDF</span>
+            </span>
+          </Link>
 
-        {/* ── Mobile: Accordion (hidden on sm+) ─────────────────────────── */}
+          <p className="max-w-sm text-sm leading-relaxed text-gray-500">
+            Free online PDF tools — no sign-up, no watermarks, no limits. Works
+            in your browser.
+          </p>
+        </div>
+
+        {/* ── Mobile: Accordion ────────────────────────────────────────── */}
         <nav
-          className="sm:hidden space-y-2 mb-10"
+          className="space-y-2 sm:hidden mb-10"
           aria-label="Footer navigation"
         >
           {FOOTER_SECTIONS.map((section) => (
@@ -145,20 +157,14 @@ export default function Footer() {
           ))}
         </nav>
 
-        {/* ── Desktop: Grid (hidden below sm) ───────────────────────────── */}
+        {/* ── Desktop: 4-column grid ────────────────────────────────────── */}
         <nav
-          className="hidden sm:grid sm:grid-cols-4 gap-8 mb-10"
+          className="hidden sm:grid sm:grid-cols-4 gap-8 mb-12"
           aria-label="Footer navigation"
         >
           {FOOTER_SECTIONS.map((section) => (
             <div key={section.heading}>
-              {/*
-                Using <p> with bold styling rather than <h3/h4>
-                Footer nav headings don't carry document outline weight —
-                using heading elements here would pollute the heading
-                hierarchy for screen reader users navigating by heading.
-              */}
-              <p className="font-bold text-gray-900 text-sm mb-3">
+              <p className="mb-4 text-xs font-black uppercase tracking-widest text-gray-900">
                 {section.heading}
               </p>
               <FooterLinkList links={section.links} />
@@ -166,40 +172,37 @@ export default function Footer() {
           ))}
         </nav>
 
-        {/* ── Bottom bar ─────────────────────────────────────────────────── */}
-        <div className="border-t border-gray-200 pt-6">
-          <div className="flex flex-col items-center text-center gap-4 sm:flex-row sm:justify-between sm:text-left">
+        {/* ── Bottom bar ───────────────────────────────────────────────── */}
+        <div className="flex flex-col items-center gap-4 border-t border-gray-100 pt-8 sm:flex-row sm:justify-between">
+          {/* Copyright */}
+          <p className="text-sm text-gray-400">
+            © {CURRENT_YEAR} ModifyPDF. All rights reserved.
+          </p>
 
-            {/* Brand */}
-            <Link
-              href="/"
-              className="flex items-center gap-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:rounded"
-              aria-label="ModifyPDF — go to homepage"
-            >
-              <Image
-                src="/logo.png"
-                alt="logo"
-                width={24}
-                height={24}
-                className="w-6 h-6 object-contain"
-                aria-hidden="true"
-              />
-              <span className="font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
-                ModifyPDF
-              </span>
-            </Link>
-
-            {/* Copyright */}
-            <p className="text-sm text-gray-500">
-              © {CURRENT_YEAR} ModifyPDF. All rights reserved.
-            </p>
-
-            {/* Origin */}
-            <p className="text-xs text-gray-400" aria-label="Made with love in India">
-              Made with ❤️ in India 🇮🇳
-            </p>
-
+          {/* Legal links */}
+          <div className="flex items-center gap-6">
+            {[
+              { name: "Privacy Policy", href: "/privacy-policy" },
+              { name: "Terms", href: "/terms" },
+              { name: "Contact", href: "/contact" },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-xs text-gray-400 transition-colors hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:rounded"
+              >
+                {link.name}
+              </Link>
+            ))}
           </div>
+
+          {/* Origin */}
+          <p
+            className="text-xs text-gray-400"
+            aria-label="Made with love in India"
+          >
+            India 🇮🇳
+          </p>
         </div>
       </div>
     </footer>
