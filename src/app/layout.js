@@ -167,7 +167,7 @@ export default function RootLayout({ children }) {
         - We set bg-white here as the base so the homepage looks clean
         - Tool pages override with their own bg-gray-100 on the content div
       */}
-      <body className="bg-white text-gray-900 antialiased">
+      <body className="bg-white text-gray-900">
         {/* ── GA Consent Mode v2 — correct loading order ── */}
 
         {/* STEP 1: Set consent=denied BEFORE GA loads */}
