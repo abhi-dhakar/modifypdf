@@ -110,7 +110,7 @@ export default function MergePdfClient({ onFilesChange }) {
             className={`
               fixed right-0 z-40
               bg-white/95 backdrop-blur-md
-              border-b border-gray-200 shadow-sm
+              border-b border-gray-300 
               h-[52px]
               flex items-center
               px-4 sm:px-6
@@ -119,7 +119,7 @@ export default function MergePdfClient({ onFilesChange }) {
               top-[60px] left-0
 
               md:top-0
-              ${isCollapsed ? "md:left-[80px]" : "md:left-[220px]"}
+              ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
             `}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-3">

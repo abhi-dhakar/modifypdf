@@ -32,67 +32,67 @@ const TOOLS = [
     name: "Merge PDF",
     path: "/merge-pdf",
     icon: Combine,
-    softColor: "bg-orange-50 text-orange-600",
+    softColor: "text-orange-600",
   },
   {
     name: "Add Watermark",
     path: "/add-watermark",
     icon: Stamp,
-    softColor: "bg-teal-50 text-teal-600",
+    softColor: "text-teal-600",
   },
   {
     name: "Split PDF",
     path: "/split-pdf",
     icon: Scissors,
-    softColor: "bg-blue-50 text-blue-600",
+    softColor: "text-blue-600",
   },
   {
     name: "Compress PDF",
     path: "/compress-pdf",
     icon: Archive,
-    softColor: "bg-green-50 text-green-600",
+    softColor: "text-green-600",
   },
   {
     name: "PDF to Word",
     path: "/pdf-to-word",
     icon: FileText,
-    softColor: "bg-indigo-50 text-indigo-600",
+    softColor: "text-indigo-600",
   },
   {
     name: "Word to PDF",
     path: "/word-to-pdf",
     icon: FileText,
-    softColor: "bg-violet-50 text-violet-600",
+    softColor: "text-violet-600",
   },
   {
     name: "JPG to PDF",
     path: "/jpg-to-pdf",
     icon: FileImage,
-    softColor: "bg-pink-50 text-pink-600",
+    softColor: "text-pink-600",
   },
   {
     name: "PDF to JPG",
     path: "/pdf-to-jpg",
     icon: FileImage,
-    softColor: "bg-rose-50 text-rose-600",
+    softColor: "text-rose-600",
   },
   {
     name: "Rotate PDF",
     path: "/rotate-pdf",
     icon: RotateCw,
-    softColor: "bg-amber-50 text-amber-600",
+    softColor: "text-amber-600",
   },
   {
     name: "Lock PDF",
     path: "/lock-pdf",
     icon: Lock,
-    softColor: "bg-red-50 text-red-600",
+    softColor: "text-red-600",
   },
   {
     name: "Unlock PDF",
     path: "/unlock-pdf",
     icon: Unlock,
-    softColor: "bg-emerald-50 text-emerald-600",
+    softColor: "text-emerald-600",
   },
 ];
 
@@ -101,7 +101,7 @@ const RESOURCES = [
     name: "Blog",
     path: "/blog",
     icon: BookOpen,
-    softColor: "bg-slate-100 text-slate-700",
+    softColor: "text-slate-700",
   },
 ];
 
@@ -119,7 +119,7 @@ function Brand({ collapsed = false }) {
   return (
     <Link
       href="/"
-      className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+      className="group flex  items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
       aria-label="ModifyPDF home"
     >
       <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-red-100 shadow-sm">
@@ -152,7 +152,7 @@ function CollapsedTooltip({ label }) {
   return (
     <span
       className="
-        absolute left-full ml-4 whitespace-nowrap border border-gray-200
+        absolute left-full  ml-4 whitespace-nowrap border border-gray-200
         bg-white px-3 py-1.5 text-sm font-semibold text-gray-900 shadow-xl
         opacity-0 scale-95 -translate-x-2 transition-all duration-200
         pointer-events-none z-[100]
@@ -183,19 +183,19 @@ function DesktopNavLink({ item, isActive, isCollapsed }) {
         group relative flex min-h-[46px] items-center gap-3 px-3 py-2.5
         transition-all duration-200 outline-none
         focus-visible:ring-2 focus-visible:ring-red-500
-        ${isCollapsed ? "justify-center mt-1" : ""}
+        ${isCollapsed ? "justify-center" : ""}
         ${
           isActive
-            ? "bg-gray-900 text-white ring-1 ring-white shadow-sm"
+            ? `bg-gray-100 border rounded-r-full ${item.softColor} ring-1 ring-white shadow-sm`
             : "text-gray-600 hover:bg-gray-200 hover:text-gray-900"
         }
       `}
     >
       <span
         className={`
-    flex h-9 w-9 shrink-0 items-center justify-center transition-all
+    flex h-8 w-8 shrink-0 items-center justify-center transition-all
     ${item.softColor}
-    ${isActive ? "ring-1 ring-white shadow-sm" : ""}
+    
   `}
         aria-hidden="true"
       >
@@ -246,7 +246,7 @@ export default function Sidebar() {
         fixed left-0 top-0 z-50 hidden h-screen flex-col
         border-r border-gray-300 bg-gray-50 shadow-xl shadow-gray-100/50
         transition-[width] duration-300 ease-in-out md:flex
-        ${isCollapsed ? "w-[80px]" : "w-[220px]"}
+        ${isCollapsed ? "w-[70px]" : "w-[180px]"}
       `}
       aria-label="Main navigation"
     >
@@ -256,7 +256,7 @@ export default function Sidebar() {
         aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         aria-expanded={!isCollapsed}
         className="
-          absolute -right-3 top-8 z-50 rounded-2xl border border-gray-300 bg-white p-1
+          absolute -right-3 top-10 z-50 rounded-2xl border border-gray-300 bg-white p-1
           text-gray-500 shadow-lg transition-transform hover:scale-105 hover:text-red-600
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500
         "
@@ -269,13 +269,17 @@ export default function Sidebar() {
       </button>
 
       {/* Logo */}
-      <div className="mx-4 mb-4 flex shrink-0 items-center justify-center border-b border-gray-200 pb-3 pt-3">
+      <div
+        className={`mx-0 mb-4 flex shrink-0 items-center justify-center border-b border-gray-300 ${
+          isCollapsed ? "pb-2 pt-2" : "pb-1.5 pt-1 pl-3"
+        }`}
+      >
         <Brand collapsed={isCollapsed} />
       </div>
 
       {/* Nav */}
       <nav
-        className="flex-1 overflow-y-auto px-3 pb-3"
+        className="flex-1 overflow-y-auto px-0 pb-3"
         style={{ scrollbarWidth: "none" }}
         aria-label="Tool navigation"
       >

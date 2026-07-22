@@ -82,7 +82,7 @@ function ShellInner({ children }) {
           "min-h-screen flex flex-col bg-gray-100",
           "transition-[margin-left] duration-300 ease-in-out",
           "pt-[60px] md:pt-0",
-          isCollapsed ? "md:ml-[80px]" : "md:ml-[220px]",
+          isCollapsed ? "md:ml-[70px]" : "md:ml-[180px]",
         ].join(" ")}
       >
         <main className="flex-1 px-4 sm:px-6 md:px-8 lg:px-10 pt-2 sm:pt-4 pb-6 sm:pb-8">
