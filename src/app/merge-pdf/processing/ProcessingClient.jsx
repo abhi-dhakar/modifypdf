@@ -127,8 +127,8 @@ export default function ProcessingClient() {
                 <Loader2 size={36} className="text-primary animate-spin" />
               </div>
             ) : (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-green-50 flex items-center justify-center">
-                <CheckCircle size={36} className="text-green-500" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-primary/10 flex items-center justify-center">
+                <CheckCircle size={36} className="text-primary" />
               </div>
             )}
           </div>
@@ -184,13 +184,13 @@ export default function ProcessingClient() {
                 download="merged-document.pdf"
                 className="
                   w-full sm:w-auto flex items-center justify-center gap-2
-                  bg-green-600 hover:bg-green-700 active:bg-green-800
+                  bg-primary hover:bg-primary-hover active:bg-primary-active
                   text-white font-bold text-sm sm:text-base
                   px-6 py-3 sm:px-8 sm:py-4 min-h-[48px]
                  transition-all
                   shadow-[0_4px_14px_0_rgba(22,163,74,0.39)]
                   active:scale-[0.98] touch-manipulation
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
                 "
               >
                 <Download size={18} aria-hidden="true" />
