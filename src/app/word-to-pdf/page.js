@@ -216,8 +216,8 @@ export default function WordToPdf() {
       >
         <div className="max-w-4xl mx-auto">
           {/* Coming Soon Banner */}
-          <div className="bg-gradient-to-r from-sky-600 to-blue-700 rounded-2xl p-6 sm:p-10 mb-8 text-white shadow-md text-center">
-            <div className="inline-flex items-center gap-2 bg-white/20 text-white text-sm font-semibold px-4 py-1.5 rounded-full mb-5">
+          <div className="bg-gradient-to-r from-sky-600 to-blue-700 p-6 sm:p-10 mb-8 text-white shadow-md text-center">
+            <div className="inline-flex items-center gap-2 bg-white/20 text-white text-sm font-semibold px-4 py-1.5 mb-5">
               <Clock size={16} />
               Coming Soon
             </div>
@@ -229,7 +229,7 @@ export default function WordToPdf() {
               Convert your .doc and .docx files to PDF while preserving
               formatting — no sign-up, no watermarks.
             </p>
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-sm font-medium px-5 py-3 rounded-xl">
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-sm font-medium px-5 py-3">
               <Bell size={16} />
               Expected launch: Coming very soon!
             </div>
@@ -244,11 +244,11 @@ export default function WordToPdf() {
               {steps.map((item) => (
                 <div
                   key={item.step}
-                  className={`bg-white border ${item.border} rounded-2xl p-6 text-center
+                  className={`bg-white border ${item.border} p-6 text-center
                               hover:shadow-md transition-shadow`}
                 >
                   <div
-                    className={`${item.bg} ${item.color} w-14 h-14 rounded-full
+                    className={`${item.bg} ${item.color} w-14 h-14
                                 flex items-center justify-center mx-auto mb-4
                                 text-xl font-extrabold`}
                   >
@@ -276,10 +276,10 @@ export default function WordToPdf() {
                 return (
                   <div
                     key={feature.title}
-                    className="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow flex gap-4 items-start"
+                    className="bg-white border border-gray-200 p-6 hover:shadow-md transition-shadow flex gap-4 items-start"
                   >
                     <div
-                      className={`${feature.bg} ${feature.color} w-12 h-12 rounded-xl flex items-center justify-center shrink-0`}
+                      className={`${feature.bg} ${feature.color} w-12 h-12 flex items-center justify-center shrink-0`}
                     >
                       <Icon size={22} />
                     </div>
@@ -298,7 +298,7 @@ export default function WordToPdf() {
           </div>
 
           {/* What is Word to PDF - SEO content */}
-          <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 mb-10 shadow-sm">
+          <div className="bg-white border border-gray-200 p-6 sm:p-8 mb-10 shadow-sm">
             <h2 className="text-xl font-bold text-gray-900 mb-4">
               What is Word to PDF Conversion?
             </h2>
@@ -345,7 +345,7 @@ export default function WordToPdf() {
               {faqs.map((faq, i) => (
                 <details
                   key={i}
-                  className="group bg-white border border-gray-200 rounded-xl
+                  className="group bg-white border border-gray-200
                              overflow-hidden hover:shadow-sm transition-shadow"
                 >
                   <summary
@@ -383,11 +383,11 @@ export default function WordToPdf() {
                   key={tool.path}
                   href={tool.path}
                   className="group flex items-center gap-4 bg-white border border-gray-200
-                             rounded-xl px-5 py-4 hover:shadow-md hover:border-blue-200
+                             px-5 py-4 hover:shadow-md hover:border-blue-200
                              transition-all min-h-[64px]"
                 >
                   <div
-                    className={`${tool.bg} ${tool.color} w-12 h-12 rounded-xl
+                    className={`${tool.bg} ${tool.color} w-12 h-12
                                 flex items-center justify-center shrink-0`}
                   >
                     <FileText size={22} />
@@ -410,7 +410,7 @@ export default function WordToPdf() {
           </div>
 
           {/* Bottom CTA */}
-          <div className="bg-gray-900 rounded-2xl p-6 sm:p-8 text-center">
+          <div className="bg-gray-900 p-6 sm:p-8 text-center">
             <h3 className="text-lg font-bold text-white mb-2">
               Want to be notified when this tool launches?
             </h3>
@@ -421,7 +421,7 @@ export default function WordToPdf() {
               href="/contact"
               className="inline-flex items-center justify-center gap-2 bg-blue-600
                          hover:bg-blue-500 text-white font-bold text-base px-8 py-4
-                         rounded-xl min-h-[48px] transition-all active:scale-[0.97]
+                         min-h-[48px] transition-all active:scale-[0.97]
                          touch-manipulation"
             >
               Contact Us <ArrowRight size={18} />

@@ -165,23 +165,23 @@ export default function ProcessingClient() {
     <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-60px)] md:min-h-screen flex items-center justify-center py-4">
       <div className="w-full grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-4 lg:gap-6 items-stretch">
         {/* Processing card */}
-        <div className="bg-white border border-gray-200 shadow-sm rounded-2xl lg:rounded-3xl p-5 sm:p-8 flex flex-col items-center justify-center text-center">
+        <div className="bg-white border border-gray-200 shadow-sm p-5 sm:p-8 flex flex-col items-center justify-center text-center">
           <div className="flex justify-center mb-4 sm:mb-6" aria-hidden="true">
             {isError ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50 rounded-full flex items-center justify-center">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50 flex items-center justify-center">
                 <AlertCircle size={36} className="text-red-500" />
               </div>
             ) : isLoading ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-yellow-50 rounded-full flex items-center justify-center">
-                <Loader2 size={36} className="text-[#F5C857] animate-spin" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50 flex items-center justify-center">
+                <Loader2 size={36} className="text-primary animate-spin" />
               </div>
             ) : stats?.couldNotCompress ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-orange-50 rounded-full flex items-center justify-center">
-                <Info size={36} className="text-orange-500" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50 flex items-center justify-center">
+                <Info size={36} className="text-red-300" />
               </div>
             ) : (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-green-50 rounded-full flex items-center justify-center">
-                <CheckCircle size={36} className="text-green-500" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50 flex items-center justify-center">
+                <CheckCircle size={36} className="text-primary" />
               </div>
             )}
           </div>
@@ -193,7 +193,7 @@ export default function ProcessingClient() {
                 ? "Compressing your PDF…"
                 : stats?.couldNotCompress
                   ? "PDF Already Optimized"
-                  : "PDF Compressed! 🎉"}
+                  : "PDF Compressed!"}
           </h1>
 
           <p
@@ -218,10 +218,10 @@ export default function ProcessingClient() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="Compression progress"
-                className="w-full bg-gray-100 rounded-full h-2.5 sm:h-3.5 overflow-hidden shadow-inner"
+                className="w-full bg-gray-100 h-2.5 sm:h-3.5 overflow-hidden shadow-inner"
               >
                 <div
-                  className="bg-[#F5C857] h-full rounded-full transition-all duration-300 ease-out"
+                  className="bg-primary h-full transition-all duration-300 ease-out"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -236,7 +236,7 @@ export default function ProcessingClient() {
 
           {/* Stats */}
           {stats && isReady && (
-            <div className="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 sm:p-6 mb-5">
+            <div className="w-full bg-gray-50 border border-gray-200 p-4 sm:p-6 mb-5">
               <div className="grid grid-cols-3 gap-3 text-center divide-x divide-gray-200">
                 <div>
                   <p className="text-[10px] font-bold text-gray-400 uppercase mb-1">
@@ -250,7 +250,7 @@ export default function ProcessingClient() {
                   <p className="text-[10px] font-bold text-gray-400 uppercase mb-1">
                     Reduced
                   </p>
-                  <p className="text-sm sm:text-lg font-bold text-blue-600">
+                  <p className="text-sm sm:text-lg font-bold text-primary">
                     {stats.reduction}%
                   </p>
                 </div>
@@ -258,7 +258,7 @@ export default function ProcessingClient() {
                   <p className="text-[10px] font-bold text-gray-400 uppercase mb-1">
                     New Size
                   </p>
-                  <p className="text-sm sm:text-lg font-bold text-green-600">
+                  <p className="text-sm sm:text-lg font-bold text-primary">
                     {formatSize(stats.compressedSize)}
                   </p>
                 </div>
@@ -273,13 +273,13 @@ export default function ProcessingClient() {
                 download="compressed_document.pdf"
                 className="
                   w-full sm:w-auto flex items-center justify-center gap-2
-                  bg-green-600 hover:bg-green-700 active:bg-green-800
+                  bg-primary hover:bg-primary-hover active:bg-primary-active
                   text-white font-bold text-sm sm:text-base
                   px-6 py-3 sm:px-8 sm:py-4 min-h-[48px]
-                  rounded-xl transition-all
+                  transition-all
                   shadow-[0_4px_14px_0_rgba(22,163,74,0.39)]
                   active:scale-[0.98] touch-manipulation
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
                 "
               >
                 <Download size={18} aria-hidden="true" />
@@ -292,13 +292,14 @@ export default function ProcessingClient() {
                 href="/compress-pdf"
                 className="
                   w-full sm:w-auto flex items-center justify-center gap-2
-                  bg-[#F5C857] border-2 border-[#F5C857]
-                  text-black hover:bg-[#E5B847]
+                  bg-white border-1 border-gray-200
+                  hover:border-gray-700
+                  text-black hover:bg-gray-50
                   font-bold text-sm sm:text-base
                   px-6 py-3 sm:px-8 sm:py-4 min-h-[48px]
-                  rounded-xl transition-all
+                  transition-all
                   active:scale-[0.98] touch-manipulation
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C857]
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
                 "
               >
                 <ArrowLeft size={16} aria-hidden="true" />
@@ -310,7 +311,7 @@ export default function ProcessingClient() {
 
         {/* Ad */}
         <div
-          className="border-2 border-dashed border-gray-300 bg-gray-50 rounded-2xl lg:rounded-3xl flex items-center justify-center min-h-[200px] lg:min-h-0"
+          className="border-2 border-dashed border-gray-300 bg-gray-50 flex items-center justify-center min-h-[200px] lg:min-h-0"
           aria-hidden="true"
         >
           <p className="text-gray-400 text-sm font-bold uppercase tracking-wider">

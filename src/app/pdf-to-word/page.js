@@ -172,22 +172,22 @@ export default function PdfToWordPage() {
               transition-[left] duration-300 ease-in-out
               top-[60px] left-0
               md:top-0
-              ${isCollapsed ? "md:left-[80px]" : "md:left-[220px]"}
+              ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
             `}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
               {/* Left: file info + mode indicator */}
               <div className="flex items-center gap-2 min-w-0">
                 <div
-                  className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center shrink-0"
+                  className="w-6 h-6 bg-blue-100 flex items-center justify-center shrink-0"
                   aria-hidden="true"
                 >
-                  <FileText size={12} className="text-blue-600" />
+                  <FileText size={12} className="text-blue-500" />
                 </div>
                 <span className="text-xs sm:text-sm font-semibold text-gray-700 truncate">
                   {file.name}
                 </span>
-                <span className="hidden sm:inline text-[10px] font-bold text-gray-400 bg-gray-100 px-2 py-0.5 rounded">
+                <span className="hidden sm:inline text-[10px] font-bold text-gray-400 bg-gray-100 px-2 py-0.5">
                   {MODES.find((m) => m.key === mode)?.label}
                 </span>
               </div>
@@ -200,14 +200,14 @@ export default function PdfToWordPage() {
                   disabled={isConverting}
                   className={`
                     flex items-center gap-1.5
-                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px] rounded-lg
+                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px]
                     font-bold text-xs sm:text-sm text-white
                     transition-all shadow-sm
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400
+                    focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-1
                     ${
                       isConverting
-                        ? "bg-blue-300 cursor-wait"
-                        : "bg-blue-600 hover:bg-blue-700 active:scale-[0.98]"
+                        ? "bg-red-100 cursor-wait"
+                        : "bg-primary hover:bg-primary-hover active:scale-[0.98]"
                     }
                   `}
                 >
@@ -234,7 +234,7 @@ export default function PdfToWordPage() {
                   className="
                     text-gray-400 hover:text-red-500
                     transition-colors min-h-[34px] px-1.5
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded
+                    focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400
                   "
                   aria-label="Remove file"
                 >
@@ -260,7 +260,7 @@ export default function PdfToWordPage() {
           {error && (
             <div
               role="alert"
-              className="mb-4 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="mb-4 flex items-center gap-3 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
             >
               <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
               <span className="flex-1">{error}</span>
@@ -279,14 +279,14 @@ export default function PdfToWordPage() {
             <div
               {...getRootProps()}
               className={`
-                border-2 border-dashed rounded-2xl cursor-pointer
+                border-2 border-dashed cursor-pointer
                 p-10 sm:p-16 lg:p-20
                 text-center flex flex-col items-center justify-center
                 transition-colors duration-200 min-h-[280px]
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500
+                focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary
                 ${
                   isDragActive
-                    ? "border-blue-500 bg-blue-50"
+                    ? "border-primary bg-primary/10"
                     : "border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100"
                 }
               `}
@@ -297,7 +297,7 @@ export default function PdfToWordPage() {
               />
 
               <div
-                className="w-16 h-16 bg-white border border-gray-200 text-blue-600 rounded-2xl flex items-center justify-center mb-5 shadow-sm"
+                className="w-16 h-16 bg-white border border-gray-200 text-primary flex items-center justify-center mb-5 shadow-sm"
                 aria-hidden="true"
               >
                 <UploadCloud size={30} strokeWidth={1.5} />
@@ -317,11 +317,11 @@ export default function PdfToWordPage() {
                 type="button"
                 onClick={open}
                 className="
-                  bg-blue-600 hover:bg-blue-700 text-white
-                  px-8 py-3 rounded-xl text-sm sm:text-base
+                  bg-primary hover:bg-primary-hover text-white
+                  px-8 py-3 text-sm sm:text-base
                   font-bold shadow-md min-h-[48px]
                   flex items-center gap-2 transition-colors
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
+                  focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-2
                 "
               >
                 <FilePlus2 size={20} aria-hidden="true" />
@@ -334,7 +334,7 @@ export default function PdfToWordPage() {
           {hasFile && (
             <div className="space-y-5 max-w-2xl mx-auto">
               {/* Mode hint */}
-              <div className="bg-blue-50/50 border border-blue-100 rounded-xl px-4 py-3">
+              <div className="bg-blue-50/50 border border-blue-100 px-4 py-3">
                 <p className="text-sm text-blue-700 font-medium">
                   Choose a conversion mode below, then click{" "}
                   <strong>Convert to Word</strong> in the toolbar above.
@@ -342,7 +342,7 @@ export default function PdfToWordPage() {
               </div>
 
               {/* Mode selector */}
-              <div className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div className="bg-white border border-gray-200 p-5 sm:p-6 shadow-sm">
                 <h2 className="text-base font-bold text-gray-900 mb-4">
                   Choose Conversion Mode
                 </h2>
@@ -353,11 +353,11 @@ export default function PdfToWordPage() {
                       key={m.key}
                       onClick={() => setMode(m.key)}
                       className={`
-                        p-4 rounded-xl border-2 text-left transition-all duration-200
-                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400
+                        p-4 border-2 text-left transition-all duration-200
+                        focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary
                         ${
                           mode === m.key
-                            ? "border-blue-500 bg-blue-50 shadow-sm"
+                            ? "border-primary bg-primary/10 shadow-sm"
                             : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
                         }
                       `}
@@ -376,7 +376,7 @@ export default function PdfToWordPage() {
                   ))}
                 </div>
 
-                <div className="bg-amber-50 border border-amber-100 rounded-xl p-3 mt-4 flex gap-3">
+                <div className="bg-amber-50 border border-amber-100 p-3 mt-4 flex gap-3">
                   <span className="text-base shrink-0" aria-hidden="true">
                     ℹ️
                   </span>
@@ -428,10 +428,10 @@ export default function PdfToWordPage() {
               return (
                 <li
                   key={f.title}
-                  className="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow"
+                  className="bg-white border border-gray-200 p-6 hover:shadow-md transition-shadow"
                 >
                   <div
-                    className={`${f.bg} ${f.color} w-14 h-14 rounded-2xl flex items-center justify-center mb-5 shadow-sm`}
+                    className={`${f.bg} ${f.color} w-14 h-14 flex items-center justify-center mb-5 shadow-sm`}
                     aria-hidden="true"
                   >
                     <Icon size={28} />
@@ -471,10 +471,10 @@ export default function PdfToWordPage() {
             onClick={scrollToTop}
             className="
               inline-flex items-center gap-2
-              px-10 py-4 bg-blue-600 text-white font-bold
-              rounded-xl hover:bg-blue-700 transition-all
+              px-10 py-4 bg-primary text-white font-bold
+             hover:bg-primary-hover transition-all
               shadow-[0_4px_14px_0_rgba(37,99,235,0.39)]
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400
+              focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary
             "
           >
             Start Converting Now — It&apos;s Free

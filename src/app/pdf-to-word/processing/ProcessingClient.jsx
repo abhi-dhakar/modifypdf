@@ -162,20 +162,20 @@ export default function ProcessingClient() {
     <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-60px)] md:min-h-screen flex items-center justify-center py-4">
       <div className="w-full grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-4 lg:gap-6 items-stretch">
         {/* Processing card */}
-        <div className="bg-white border border-gray-200 shadow-sm rounded-2xl lg:rounded-3xl p-5 sm:p-8 flex flex-col items-center justify-center text-center">
+        <div className="bg-white border border-gray-200 shadow-sm p-5 sm:p-8 flex flex-col items-center justify-center text-center">
           {/* Status icon */}
           <div className="flex justify-center mb-4 sm:mb-6" aria-hidden="true">
             {isError ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50 rounded-full flex items-center justify-center">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50 flex items-center justify-center">
                 <AlertCircle size={36} className="text-red-500" />
               </div>
             ) : isLoading ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-blue-50 rounded-full flex items-center justify-center">
-                <Loader2 size={36} className="text-blue-600 animate-spin" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50 flex items-center justify-center">
+                <Loader2 size={36} className="text-primary animate-spin" />
               </div>
             ) : (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-green-50 rounded-full flex items-center justify-center">
-                <CheckCircle size={36} className="text-green-500" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-primary/10 flex items-center justify-center">
+                <CheckCircle size={36} className="text-primary" />
               </div>
             )}
           </div>
@@ -184,7 +184,7 @@ export default function ProcessingClient() {
             {isError
               ? "Conversion Failed"
               : isReady
-                ? "Your Word File is Ready! 🎉"
+                ? "Your Word File is Ready!"
                 : "Converting PDF to Word…"}
           </h1>
 
@@ -209,16 +209,16 @@ export default function ProcessingClient() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="Conversion progress"
-                className="w-full bg-gray-100 rounded-full h-2.5 sm:h-3.5 overflow-hidden shadow-inner"
+                className="w-full bg-gray-100 h-2.5 sm:h-3.5 overflow-hidden shadow-inner"
               >
                 <div
-                  className="bg-blue-600 h-full rounded-full transition-all duration-500 ease-out"
+                  className="bg-primary h-full transition-all duration-500 ease-out"
                   style={{ width: `${progress}%` }}
                 />
               </div>
               <div className="flex justify-between items-center mt-1.5 px-0.5">
                 <p className="text-xs font-bold text-gray-400">Processing…</p>
-                <p className="text-xs sm:text-sm font-bold text-blue-600">
+                <p className="text-xs sm:text-sm font-bold text-primary">
                   {progress}%
                 </p>
               </div>
@@ -227,8 +227,8 @@ export default function ProcessingClient() {
 
           {/* File preview when ready */}
           {isReady && downloadName && (
-            <div className="w-full max-w-sm mx-auto mb-5 bg-gray-50 border border-gray-200 rounded-xl p-4 flex items-center gap-3">
-              <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center shrink-0">
+            <div className="w-full max-w-sm mx-auto mb-5 bg-gray-50 border border-gray-200 p-4 flex items-center gap-3">
+              <div className="w-12 h-12 bg-primary flex items-center justify-center shrink-0">
                 <span className="text-white font-black text-lg">W</span>
               </div>
               <div className="min-w-0 flex-1 text-left">
@@ -239,7 +239,7 @@ export default function ProcessingClient() {
               </div>
               <CheckCircle
                 size={18}
-                className="text-green-500 shrink-0"
+                className="text-primary shrink-0"
                 aria-hidden="true"
               />
             </div>
@@ -254,13 +254,13 @@ export default function ProcessingClient() {
                 download={downloadName}
                 className="
                   w-full sm:w-auto flex items-center justify-center gap-2
-                  bg-green-600 hover:bg-green-700 active:bg-green-800
+                  bg-primary hover:bg-primary-hover active:bg-primary-active
                   text-white font-bold text-sm sm:text-base
                   px-6 py-3 sm:px-8 sm:py-4 min-h-[48px]
-                  rounded-xl transition-all
+                 transition-all
                   shadow-[0_4px_14px_0_rgba(22,163,74,0.39)]
                   active:scale-[0.98] touch-manipulation
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
                 "
               >
                 <Download size={18} aria-hidden="true" />
@@ -274,10 +274,11 @@ export default function ProcessingClient() {
                 className="
                   w-full sm:w-auto flex items-center justify-center gap-2
                   bg-white border-2 border-gray-200
+                  hover:border-gray-500 hover:bg-gray-50
                   text-gray-700 hover:bg-gray-50
                   font-bold text-sm sm:text-base
                   px-6 py-3 sm:px-8 sm:py-4 min-h-[48px]
-                  rounded-xl transition-all
+                  transition-all
                   active:scale-[0.98] touch-manipulation
                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400
                 "
@@ -288,36 +289,11 @@ export default function ProcessingClient() {
             )}
           </div>
 
-          {/* Related tools — shown when ready */}
-          {isReady && (
-            <div className="w-full mt-8 pt-6 border-t border-gray-100">
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">
-                Other tools you might need
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                {RELATED_TOOLS.map((tool) => (
-                  <Link
-                    key={tool.href}
-                    href={tool.href}
-                    className="
-                      flex items-center gap-2 p-2.5 bg-gray-50 rounded-lg
-                      hover:bg-gray-100 transition-colors
-                      text-xs font-medium text-gray-700
-                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400
-                    "
-                  >
-                    <span aria-hidden="true">{tool.icon}</span>
-                    {tool.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Ad space */}
         <div
-          className="border-2 border-dashed border-gray-300 bg-gray-50 rounded-2xl lg:rounded-3xl flex items-center justify-center min-h-[200px] lg:min-h-0"
+          className="border-2 border-dashed border-gray-300 bg-gray-50 flex items-center justify-center min-h-[200px] lg:min-h-0"
           aria-hidden="true"
         >
           <p className="text-gray-400 text-sm font-bold uppercase tracking-wider">

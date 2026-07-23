@@ -53,10 +53,10 @@ export default function SortableImageItem({
       {...attributes}
       {...(!isMobile ? listeners : {})}
       className={`
-        relative bg-white border overflow-hidden shadow-sm
+        relative bg-white border border-gray-400 overflow-hidden shadow-sm
         ${!isMobile ? "cursor-grab active:cursor-grabbing" : "cursor-default"}
         select-none transition-shadow duration-200
-        ${isDragging ? "opacity-50 shadow-xl ring-2 ring-[#4A70A9] z-50 scale-105 touch-none" : "hover:shadow-md"}
+        ${isDragging ? "opacity-50 shadow-xl ring-2 ring-gray-400 z-50 scale-105 touch-none" : "hover:shadow-md"}
       `}
     >
       {/* Mobile Move Handle — 4 arrows icon for rearrangement */}
@@ -64,7 +64,7 @@ export default function SortableImageItem({
         <div
           {...listeners}
           className="absolute bottom-1.5 left-1.5 w-8 h-8
-                     bg-[#4A70A9] text-white
+                     bg-gray-300 text-white
                      flex items-center justify-center shadow-lg z-20
                      cursor-grab active:cursor-grabbing touch-none"
           title="Drag to rearrange"
@@ -79,7 +79,7 @@ export default function SortableImageItem({
           onRemove(index);
         }}
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute top-1.5 right-1.5 w-7 h-7 sm:w-7 sm:h-7
+        className="absolute top-1.5 right-1.5 w-6 h-6 sm:w-6 sm:h-6
                    bg-red-500 text-white
                    flex items-center justify-center hover:bg-red-600
                    shadow-md z-20 cursor-pointer
@@ -90,8 +90,8 @@ export default function SortableImageItem({
 
       {/* Order badge */}
       <div
-        className="absolute top-1.5 left-1.5 w-6 h-6 sm:w-7 sm:h-7
-                      bg-blue-600 text-white
+        className="absolute top-1.5 left-1.5 w-5 h-5 sm:w-6 sm:h-6
+                      bg-blue-600 text-white rounded-2xl
                       flex items-center justify-center text-xs font-bold z-10"
       >
         {index + 1}
@@ -102,7 +102,7 @@ export default function SortableImageItem({
         onClick={handleRotate}
         onPointerDown={(e) => e.stopPropagation()}
         className="absolute bottom-10 sm:bottom-12 right-1.5
-                   w-7 h-7 bg-white border border-gray-300
+                   w-7 h-7 bg-white border border-gray-300 rounded-2xl
                    flex items-center justify-center
                    hover:bg-gray-100 shadow-sm z-10 cursor-pointer
                    touch-manipulation"

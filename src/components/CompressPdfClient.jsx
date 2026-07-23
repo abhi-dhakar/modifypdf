@@ -165,13 +165,13 @@ export default function CompressPdfClient({ onFilesChange }) {
             className={`
               fixed right-0 z-40
               bg-white/95 backdrop-blur-md
-              border-b border-gray-200 shadow-sm
+              border-b border-gray-300
               flex items-center
               px-3 sm:px-5
               transition-[left] duration-300 ease-in-out
               top-[60px] left-0
               md:top-0
-              ${isCollapsed ? "md:left-[80px]" : "md:left-[220px]"}
+              ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
             `}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
@@ -190,13 +190,13 @@ export default function CompressPdfClient({ onFilesChange }) {
                     }}
                     className={`
                       flex items-center gap-1.5
-                      px-3 py-1.5 rounded-lg
+                      px-3 py-1.5
                       text-xs font-bold whitespace-nowrap
                       transition-all min-h-[34px]
-                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C857]
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
                       ${
                         mode === key
-                          ? "bg-[#F5C857]/20 text-[#B8941F]"
+                          ? "bg-primary/10 text-black"
                           : "text-gray-500 hover:bg-gray-100 hover:text-gray-700"
                       }
                     `}
@@ -207,7 +207,7 @@ export default function CompressPdfClient({ onFilesChange }) {
                 ))}
 
                 {/* File size badge */}
-                <span className="hidden sm:inline-flex text-[10px] font-bold text-gray-400 bg-gray-100 px-2 py-1 rounded-md whitespace-nowrap">
+                <span className="hidden sm:inline-flex text-[10px] font-bold text-gray-400 bg-gray-100 px-2 py-1 whitespace-nowrap">
                   {formatSize(file.size)}
                 </span>
               </div>
@@ -220,16 +220,16 @@ export default function CompressPdfClient({ onFilesChange }) {
                   disabled={isLoading || !canCompress}
                   className={`
                     flex items-center gap-1.5
-                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px] rounded-lg
+                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px]
                     font-bold text-xs sm:text-sm
                     transition-all shadow-sm
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C857]
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
                     ${
                       !canCompress
                         ? "bg-gray-300 text-gray-500 cursor-not-allowed"
                         : isLoading
-                          ? "bg-[#F5C857]/50 text-black/50 cursor-wait"
-                          : "bg-[#F5C857] text-black hover:bg-[#E5B847] active:scale-[0.98]"
+                          ? "bg-primary/50 text-black/50 cursor-wait"
+                          : "bg-primary text-white hover:bg-primary-hover active:scale-[0.98]"
                     }
                   `}
                 >
@@ -254,7 +254,7 @@ export default function CompressPdfClient({ onFilesChange }) {
                   className="
                     text-gray-400 hover:text-red-500
                     transition-colors min-h-[34px] px-1.5
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400
                   "
                   aria-label="Remove file and start over"
                 >
@@ -273,7 +273,7 @@ export default function CompressPdfClient({ onFilesChange }) {
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="mb-4 flex items-center gap-3 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
         >
           <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
           <span className="flex-1">{error}</span>
@@ -292,14 +292,14 @@ export default function CompressPdfClient({ onFilesChange }) {
         <div
           {...getRootProps()}
           className={`
-            border-2 border-dashed rounded-2xl cursor-pointer
+            border-2 border-dashed cursor-pointer
             p-10 sm:p-16 lg:p-20
             text-center flex flex-col items-center justify-center
             transition-colors duration-200 min-h-[280px]
-            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C857]
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
             ${
               isDragActive
-                ? "border-[#F5C857] bg-[#F5C857]/10"
+                ? "border-primary bg-[#F5C857]/10"
                 : "border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100"
             }
           `}
@@ -310,7 +310,7 @@ export default function CompressPdfClient({ onFilesChange }) {
           />
 
           <div
-            className="w-16 h-16 bg-white border border-gray-200 text-[#F5C857] rounded-2xl flex items-center justify-center mb-5 shadow-sm"
+            className="w-16 h-16 bg-white border border-gray-200 text-primary flex items-center justify-center mb-5 shadow-sm"
             aria-hidden="true"
           >
             <UploadCloud size={30} strokeWidth={1.5} />
@@ -328,7 +328,7 @@ export default function CompressPdfClient({ onFilesChange }) {
           <button
             type="button"
             className="
-              bg-[#F5C857] text-black px-8 py-3 rounded-xl text-sm sm:text-base
+              bg-primary text-white px-8 py-3 text-sm sm:text-base
               font-bold shadow-md min-h-[48px] flex items-center gap-2
               pointer-events-none select-none
             "
@@ -355,12 +355,12 @@ export default function CompressPdfClient({ onFilesChange }) {
                     key={preset.key}
                     onClick={() => setLevel(preset.key)}
                     className={`
-                      p-4 rounded-xl border-2 text-center transition-all
+                      p-4 border-1 text-center transition-all
                       touch-manipulation min-h-[90px]
-                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C857]
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
                       ${
                         level === preset.key
-                          ? "border-[#F5C857] bg-[#F5C857]/10 shadow-inner"
+                          ? "border-primary bg-primary/10 shadow-inner"
                           : "border-gray-200 bg-white hover:border-gray-300 shadow-sm"
                       }
                     `}
@@ -369,7 +369,7 @@ export default function CompressPdfClient({ onFilesChange }) {
                     <p className="font-bold text-gray-900 text-sm mb-1">
                       {preset.label}
                     </p>
-                    <p className="text-[10px] font-bold text-gray-600 bg-gray-100 inline-block px-2 py-0.5 rounded-full">
+                    <p className="text-[10px] font-bold text-gray-600 bg-gray-100 inline-block px-2 py-0.5">
                       {preset.reduction}
                     </p>
                   </button>
@@ -380,7 +380,7 @@ export default function CompressPdfClient({ onFilesChange }) {
 
           {/* Target mode */}
           {mode === "target" && (
-            <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
+            <div className="bg-white border border-gray-200 p-5 shadow-sm">
               <p className="text-sm font-bold text-gray-700 mb-4">
                 Set your target file size
               </p>
@@ -402,9 +402,9 @@ export default function CompressPdfClient({ onFilesChange }) {
                     min="0"
                     step="0.1"
                     className="
-                      w-full border border-gray-300 rounded-xl px-4 py-3 min-h-[48px]
+                      w-full border border-gray-300 px-4 py-3 min-h-[48px]
                       text-base font-bold text-gray-900
-                      focus:outline-none focus:ring-2 focus:ring-[#F5C857] focus:border-[#F5C857]
+                      focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary
                     "
                   />
                 </div>
@@ -420,9 +420,9 @@ export default function CompressPdfClient({ onFilesChange }) {
                     value={targetUnit}
                     onChange={(e) => setTargetUnit(e.target.value)}
                     className="
-                      w-full border border-gray-300 rounded-xl px-4 py-3 min-h-[48px]
+                      w-full border border-gray-300 px-4 py-3 min-h-[48px]
                       text-base font-bold text-gray-900 bg-white
-                      focus:outline-none focus:ring-2 focus:ring-[#F5C857] focus:border-[#F5C857]
+                      focus:outline-none focus:ring-1 focus:ring-gray-400 focus:border-gray-400
                     "
                   >
                     <option value="MB">MB</option>
@@ -436,14 +436,14 @@ export default function CompressPdfClient({ onFilesChange }) {
                 <div className="mt-5">
                   <div className="flex justify-between text-xs font-bold text-gray-500 mb-2">
                     <span>Original: {formatSize(file.size)}</span>
-                    <span className="text-[#B8941F]">
+                    <span className="text-primary font-bold">
                       Target: {formatSize(targetBytes)}
                     </span>
                   </div>
-                  <div className="relative w-full bg-gray-200 rounded-full h-5 overflow-hidden shadow-inner">
-                    <div className="absolute inset-0 bg-red-200 rounded-full opacity-40" />
+                  <div className="relative w-full bg-gray-200 h-5 overflow-hidden shadow-inner">
+                    <div className="absolute inset-0 bg-red-200 opacity-40" />
                     <div
-                      className="absolute inset-y-0 left-0 bg-[#F5C857] rounded-full transition-all duration-500"
+                      className="absolute inset-y-0 left-0 bg-primary transition-all duration-500"
                       style={{
                         width: `${Math.max(5, (targetBytes / file.size) * 100)}%`,
                       }}
@@ -483,9 +483,9 @@ export default function CompressPdfClient({ onFilesChange }) {
                               }
                             }}
                             className="
-                                px-3 py-1.5 min-h-[36px] bg-gray-50 hover:bg-[#F5C857]/20
-                                rounded-lg text-xs font-bold text-gray-700
-                                transition-colors border border-gray-200 hover:border-[#F5C857]
+                                px-3 py-1.5 min-h-[36px] bg-gray-50 hover:bg-primary/20
+                                 text-xs font-bold text-gray-700
+                                transition-colors border border-gray-200 hover:border-border-gray-300
                                 touch-manipulation
                               "
                           >
@@ -497,7 +497,7 @@ export default function CompressPdfClient({ onFilesChange }) {
                   </div>
 
                   {reductionPercent > 80 && (
-                    <div className="mt-4 bg-orange-50 border border-orange-200 rounded-xl p-3">
+                    <div className="mt-4 bg-orange-50 border border-red-200 p-3">
                       <p className="text-xs font-medium text-orange-800">
                         ⚠️ Compressing by more than 80% may reduce quality
                         significantly.
@@ -508,7 +508,7 @@ export default function CompressPdfClient({ onFilesChange }) {
               )}
 
               {mode === "target" && targetSize && !isTargetValid && (
-                <div className="mt-4 bg-red-50 border border-red-200 rounded-xl p-3">
+                <div className="mt-4 bg-red-50 border border-red-200 p-3">
                   <p className="text-xs font-medium text-red-700">
                     {targetBytes >= file.size
                       ? "Target size must be smaller than the original file."
