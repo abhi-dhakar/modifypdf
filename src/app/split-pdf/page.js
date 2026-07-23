@@ -222,15 +222,15 @@ export default function SplitPDFPage() {
               const Icon = item.icon;
               return (
                 <li key={item.step}>
-                  <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 text-center hover:shadow-md transition-shadow h-full">
+                  <div className="bg-white border border-gray-200 shadow-sm p-6 text-center hover:shadow-md transition-shadow h-full">
                     <div
-                      className={`w-14 h-14 mx-auto ${item.bg} ${item.color} rounded-full flex items-center justify-center mb-4`}
+                      className={`w-14 h-14 mx-auto ${item.bg} ${item.color} flex items-center justify-center mb-4`}
                       aria-hidden="true"
                     >
                       <Icon size={28} />
                     </div>
                     <div
-                      className={`inline-flex items-center gap-1.5 ${item.bg} ${item.color} text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide`}
+                      className={`inline-flex items-center gap-1.5 ${item.bg} ${item.color} text-xs font-bold px-3 py-1 mb-3 uppercase tracking-wide`}
                     >
                       Step {item.step}
                     </div>
@@ -263,10 +263,10 @@ export default function SplitPDFPage() {
               return (
                 <li
                   key={item.title}
-                  className={`bg-white border-2 ${item.border} rounded-2xl p-6 shadow-sm`}
+                  className={`bg-white border-2 ${item.border} p-6 shadow-sm`}
                 >
                   <div
-                    className={`inline-flex items-center gap-2 ${item.bg} ${item.color} px-4 py-2 rounded-xl text-base font-bold mb-5`}
+                    className={`inline-flex items-center gap-2 ${item.bg} ${item.color} px-4 py-2 text-base font-bold mb-5`}
                   >
                     <Icon size={20} aria-hidden="true" /> {item.title}
                   </div>
@@ -314,10 +314,10 @@ export default function SplitPDFPage() {
               return (
                 <li
                   key={item.title}
-                  className="bg-white border border-gray-200 rounded-2xl p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center shrink-0`}
+                    className={`${item.bg} ${item.color} w-12 h-12 flex items-center justify-center shrink-0`}
                     aria-hidden="true"
                   >
                     <Icon size={24} />
@@ -352,10 +352,10 @@ export default function SplitPDFPage() {
               return (
                 <li
                   key={item.label}
-                  className="bg-white border border-gray-200 rounded-2xl p-5 text-center hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 p-5 text-center hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-3`}
+                    className={`${item.bg} ${item.color} w-14 h-14 flex items-center justify-center mx-auto mb-3`}
                     aria-hidden="true"
                   >
                     <Icon size={26} />

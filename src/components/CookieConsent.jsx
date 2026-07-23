@@ -136,14 +136,14 @@ export default function CookieConsent() {
       ].join(" ")}
     >
       <div
-        className="relative max-w-4xl mx-auto bg-gray-900 text-white
-                    rounded-2xl shadow-2xl p-5 sm:p-6"
+        className="relative max-w-4xl mx-auto bg-gray-800 text-white
+                   shadow-2xl p-5 sm:p-6"
       >
         {/* Close button — positioned relative to this container */}
         <button
           onClick={handleReject}
-          className="absolute top-3 right-3 text-gray-500 hover:text-white
-                     transition-colors p-1 rounded-md
+          className="absolute top-3 right-3 text-gray-500 hover:text-white rounded-3xl
+                     transition-colors p-1
                      focus:outline-none focus:ring-2 focus:ring-white/50"
           aria-label="Dismiss cookie consent"
         >
@@ -154,7 +154,7 @@ export default function CookieConsent() {
           {/* Icon + Text */}
           <div className="flex items-start gap-3 flex-1">
             <div
-              className="w-10 h-10 bg-amber-500/20 text-amber-400 rounded-xl
+              className="w-10 h-10 bg-amber-500/20 text-amber-400
                           flex items-center justify-center shrink-0 mt-0.5"
               aria-hidden="true"
             >
@@ -174,7 +174,7 @@ export default function CookieConsent() {
                   href="/privacy-policy"
                   className="underline text-blue-400 hover:text-blue-300
                              transition-colors focus:outline-none
-                             focus:ring-1 focus:ring-blue-400 rounded"
+                             focus:ring-1 focus:ring-blue-400"
                 >
                   Read our Privacy Policy
                 </Link>
@@ -188,7 +188,7 @@ export default function CookieConsent() {
               onClick={handleReject}
               className="flex-1 sm:flex-none px-5 py-2.5 text-sm font-semibold
                          text-gray-300 bg-gray-800 hover:bg-gray-700
-                         rounded-xl transition-colors min-h-[44px]
+                          transition-colors min-h-[44px]
                          focus:outline-none focus:ring-2 focus:ring-white/50"
             >
               Reject
@@ -197,7 +197,7 @@ export default function CookieConsent() {
               onClick={handleAccept}
               className="flex-1 sm:flex-none px-5 py-2.5 text-sm font-semibold
                          text-white bg-blue-600 hover:bg-blue-700
-                         rounded-xl transition-colors min-h-[44px]
+                         transition-colors min-h-[44px]
                          focus:outline-none focus:ring-2 focus:ring-blue-400"
             >
               Accept All

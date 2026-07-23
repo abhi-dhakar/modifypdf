@@ -274,15 +274,15 @@ export default function PageSelector({
             <>
               <button
                 onClick={selectAll}
-                className="text-sm text-blue-600 hover:underline touch-manipulation min-h-[36px]"
+                className="text-sm font-normal text-blue-600 border border-gray-200 hover:border-blue-200 bg-blue-50 px-2 py-0 hover:bg-blue-100 touch-manipulation min-h-[36px]"
               >
-                Select all
+                Select All
               </button>
               <button
                 onClick={deselectAll}
-                className="text-sm text-red-500 hover:underline touch-manipulation min-h-[36px]"
+                className="text-sm font-normal text-primary border border-gray-200 hover:border-red-200 px-2 hover:bg-red-100 bg-red-50 touch-manipulation min-h-[36px]"
               >
-                Deselect all
+                Deselect All
               </button>
             </>
           )}
@@ -387,7 +387,7 @@ export default function PageSelector({
                   {badge.show && (
                     <div
                       className={`
-                        absolute top-1.5 right-1.5 w-6 h-6 border-2 z-10
+                        absolute top-1 right-1 w-6 h-6 border-2 z-10
                         flex items-center justify-center text-[10px] font-bold
                         ${badge.style}
                       `}
@@ -398,13 +398,13 @@ export default function PageSelector({
                   )}
 
                   {/* Page thumbnail — responsive width */}
-                  <div className="w-full flex items-center justify-center bg-gray-50 p-2 pt-3">
+                  <div className="w-full flex items-center justify-center bg-gray-100 p-2 pt-3">
                     <Page
                       pageNumber={i + 1}
                       width={pageWidth}
                       renderTextLayer={false}
                       renderAnnotationLayer={false}
-                      className="mx-auto [&_canvas] [&_canvas]:shadow-sm"
+                      className="mx-auto" //[&_canvas] [&_canvas]:shadow-sm removed
                       loading={
                         <div
                           className="bg-gray-100 animate-pulse"

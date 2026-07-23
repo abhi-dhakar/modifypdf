@@ -184,13 +184,13 @@ export default function SplitPdfClient({ onFilesChange }) {
             className={`
               fixed right-0 z-40
               bg-white/95 backdrop-blur-md
-              border-b border-gray-200 shadow-sm
+              border-b border-gray-300
               flex items-center
               px-3 sm:px-5
               transition-[left] duration-300 ease-in-out
               top-[60px] left-0
               md:top-0
-              ${isCollapsed ? "md:left-[80px]" : "md:left-[220px]"}
+              ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
             `}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
@@ -202,14 +202,14 @@ export default function SplitPdfClient({ onFilesChange }) {
                     onClick={() => handleModeChange(key)}
                     className={`
                       flex items-center gap-1.5
-                      px-3 py-1.5 rounded-lg
+                      px-3 py-1.5
                       text-xs font-bold whitespace-nowrap
                       transition-all min-h-[34px]
                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400
                       ${
                         splitMode === key
-                          ? "bg-blue-100 text-blue-700"
-                          : "text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+                          ? "bg-red-50 text-primary"
+                          : "text-gray-600 hover:bg-gray-100 hover:text-gray-800"
                       }
                     `}
                   >
@@ -236,8 +236,8 @@ export default function SplitPdfClient({ onFilesChange }) {
                     onClick={clearSelection}
                     className="
                       hidden md:flex items-center gap-1
-                      px-2.5 py-1.5 min-h-[34px] rounded-lg
-                      text-xs font-bold text-gray-500
+                      px-2.5 py-1.5 min-h-[34px]
+                      text-xs font-bold text-gray-700
                       hover:bg-red-50 hover:text-red-600
                       transition-colors
                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400
@@ -255,7 +255,7 @@ export default function SplitPdfClient({ onFilesChange }) {
                   disabled={isLoading || !canSplit}
                   className={`
                     flex items-center gap-1.5
-                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px] rounded-lg
+                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px]
                     font-bold text-xs sm:text-sm text-white
                     transition-all shadow-sm
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400
@@ -263,8 +263,8 @@ export default function SplitPdfClient({ onFilesChange }) {
                       !canSplit
                         ? "bg-gray-300 cursor-not-allowed"
                         : isLoading
-                          ? "bg-blue-300 cursor-wait"
-                          : "bg-blue-600 hover:bg-blue-700 active:scale-[0.98]"
+                          ? "bg-red-200 cursor-wait"
+                          : "bg-primary hover:bg-primary-hover active:scale-[0.98]"
                     }
                   `}
                   title={
@@ -292,7 +292,7 @@ export default function SplitPdfClient({ onFilesChange }) {
                   className="
                     text-gray-400 hover:text-red-500
                     transition-colors min-h-[34px] px-1.5
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400
                   "
                   aria-label="Remove file and start over"
                 >
@@ -303,7 +303,7 @@ export default function SplitPdfClient({ onFilesChange }) {
           </div>
 
           {/* Spacer */}
-          <div className="h-[50px]" aria-hidden="true" />
+          <div className="h-[36px]" aria-hidden="true" />
         </>
       )}
 
@@ -311,7 +311,7 @@ export default function SplitPdfClient({ onFilesChange }) {
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="mb-4 flex items-center gap-3 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
         >
           <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
           <span className="flex-1">{error}</span>
@@ -330,7 +330,7 @@ export default function SplitPdfClient({ onFilesChange }) {
         <div
           {...getRootProps()}
           className={`
-            border-2 border-dashed rounded-2xl cursor-pointer
+            border-2 border-dashed cursor-pointer
             p-10 sm:p-16 lg:p-20
             text-center flex flex-col items-center justify-center
             transition-colors duration-200 min-h-[280px]
@@ -345,7 +345,7 @@ export default function SplitPdfClient({ onFilesChange }) {
           <input {...getInputProps()} aria-label="Upload PDF file to split" />
 
           <div
-            className="w-16 h-16 bg-white border border-gray-200 text-[#088395] rounded-2xl flex items-center justify-center mb-5 shadow-sm"
+            className="w-16 h-16 bg-white border border-gray-200 text-primary flex items-center justify-center mb-5 shadow-sm"
             aria-hidden="true"
           >
             <UploadCloud size={30} strokeWidth={1.5} />
@@ -363,7 +363,7 @@ export default function SplitPdfClient({ onFilesChange }) {
           <button
             type="button"
             className="
-              bg-[#088395] text-white px-8 py-3 rounded-xl text-sm sm:text-base
+              bg-primary hover:bg-primary-hover text-white px-8 py-3 text-sm sm:text-base
               font-bold shadow-md min-h-[48px] flex items-center gap-2
               pointer-events-none select-none
             "
@@ -379,7 +379,7 @@ export default function SplitPdfClient({ onFilesChange }) {
       {hasFile && (
         <div className="space-y-4">
           {/* Mode hint */}
-          <div className="bg-blue-50/50 border border-blue-100 rounded-xl px-4 py-3">
+          <div className="bg-blue-50/50 border border-blue-100 px-4 py-3">
             <p className="text-sm text-blue-700 font-medium">
               {splitMode === "extract" &&
                 "Click pages below to select them. Selected pages will be combined into one PDF."}
@@ -392,7 +392,7 @@ export default function SplitPdfClient({ onFilesChange }) {
 
           {/* Page selector — extract & ranges */}
           {splitMode !== "split-all" ? (
-            <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-4 sm:p-5">
+            <div className="bg-white border border-gray-200 shadow-sm p-4 sm:p-5">
               {splitMode === "extract" && (
                 <PageSelector
                   file={file}
@@ -411,8 +411,8 @@ export default function SplitPdfClient({ onFilesChange }) {
               )}
             </div>
           ) : (
-            <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-8 text-center">
-              <div className="w-16 h-16 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <div className="bg-white border border-gray-200 shadow-sm p-8 text-center">
+              <div className="w-16 h-16 bg-purple-50 text-purple-600 flex items-center justify-center mx-auto mb-4">
                 <FileStack size={28} aria-hidden="true" />
               </div>
               <h3 className="font-bold text-gray-900 text-lg mb-2">
@@ -432,7 +432,7 @@ export default function SplitPdfClient({ onFilesChange }) {
 
           {/* Selection summary — mobile (desktop shows in navbar) */}
           {splitMode === "extract" && selectedPages.length > 0 && (
-            <div className="flex items-center justify-between bg-blue-50 border border-blue-100 rounded-xl px-4 py-3 md:hidden">
+            <div className="flex items-center justify-between bg-blue-50 border border-blue-100 px-4 py-3 md:hidden">
               <p className="text-sm font-medium text-blue-700">
                 {selectedPages.length} page
                 {selectedPages.length !== 1 ? "s" : ""} selected
@@ -447,7 +447,7 @@ export default function SplitPdfClient({ onFilesChange }) {
           )}
 
           {splitMode === "ranges" && ranges.length > 0 && (
-            <div className="flex items-center justify-between bg-green-50 border border-green-100 rounded-xl px-4 py-3 md:hidden">
+            <div className="flex items-center justify-between bg-green-50 border border-green-100 px-4 py-3 md:hidden">
               <p className="text-sm font-medium text-green-700">
                 {ranges.length} range{ranges.length !== 1 ? "s" : ""} defined
               </p>
