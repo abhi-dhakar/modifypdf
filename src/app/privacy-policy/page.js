@@ -53,8 +53,8 @@ const highlights = [
   {
     icon: Lock,
     label: "No accounts required",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-red-600",
+    bg: "bg-red-50",
   },
   {
     icon: Trash2,
@@ -79,8 +79,8 @@ const highlights = [
 const sections = [
   {
     icon: FileText,
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-red-600",
+    bg: "bg-red-50",
     title: "1. Information We Collect",
     content: `ModifyPDF does not require you to create an account or log in. We do not collect personal information such as your name, email address, or phone number.
 
@@ -179,8 +179,8 @@ However, no method of internet transmission or electronic storage is 100% secure
   },
   {
     icon: KeyRound,
-    color: "text-blue-700",
-    bg: "bg-blue-50",
+    color: "text-red-700",
+    bg: "bg-red-50",
     title: "10. Your Rights Under Indian Law",
     content: `Under the Digital Personal Data Protection Act, 2023 (DPDPA), you may have rights to access, correct, or request deletion of your personal data.
 
@@ -204,8 +204,8 @@ Continued use of ModifyPDF after changes means you accept the updated Privacy Po
   },
   {
     icon: Mail,
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-red-600",
+    bg: "bg-red-50",
     title: "13. Contact Us",
     content: `If you have any questions or concerns about this Privacy Policy, please contact us:
 
@@ -242,14 +242,14 @@ export default function PrivacyPolicy() {
         description="Last Updated: March 19, 2024"
       >
         <div className="max-w-4xl mx-auto text-left">
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-6 sm:p-8 mb-8 text-white shadow-sm">
+          <div className="bg-gradient-to-r from-red-600 to-red-700  p-6 sm:p-8 mb-8 text-white shadow-sm">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <div className="w-11 h-11  bg-white/15 flex items-center justify-center shrink-0">
                 <ShieldCheck size={22} />
               </div>
               <h2 className="text-xl font-bold">Your Privacy Matters</h2>
             </div>
-            <p className="text-base text-blue-100 leading-relaxed max-w-2xl">
+            <p className="text-base text-red-100 leading-relaxed max-w-2xl">
               ModifyPDF is built with a privacy-first approach. We do not store
               your files, do not require accounts, and never sell your data to
               anyone.
@@ -262,10 +262,10 @@ export default function PrivacyPolicy() {
               return (
                 <div
                   key={item.label}
-                  className="bg-white border border-gray-200 rounded-2xl p-4 text-center hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200  p-4 text-center hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3`}
+                    className={`${item.bg} ${item.color} w-12 h-12  flex items-center justify-center mx-auto mb-3`}
                   >
                     <Icon size={22} />
                   </div>
@@ -283,11 +283,11 @@ export default function PrivacyPolicy() {
               return (
                 <section
                   key={section.title}
-                  className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200  p-5 sm:p-6 hover:shadow-sm transition-shadow"
                 >
                   <div className="flex items-start gap-3 mb-4">
                     <div
-                      className={`${section.bg} ${section.color} w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5`}
+                      className={`${section.bg} ${section.color} w-10 h-10  flex items-center justify-center shrink-0 mt-0.5`}
                     >
                       <Icon size={18} />
                     </div>
@@ -310,13 +310,13 @@ export default function PrivacyPolicy() {
             <div className="flex items-center gap-5 text-sm text-gray-500">
               <Link
                 href="/terms"
-                className="hover:text-blue-600 transition-colors"
+                className="hover:text-red-600 transition-colors"
               >
                 Terms of Service
               </Link>
               <Link
                 href="/contact"
-                className="hover:text-blue-600 transition-colors"
+                className="hover:text-red-600 transition-colors"
               >
                 Contact
               </Link>

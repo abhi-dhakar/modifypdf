@@ -37,8 +37,8 @@ export default function About() {
       name: "Merge PDF",
       path: "/merge-pdf",
       icon: Combine,
-      color: "text-blue-600",
-      bg: "bg-blue-50",
+      color: "text-red-600",
+      bg: "bg-red-50",
     },
     {
       name: "Add Watermark",
@@ -129,8 +129,8 @@ export default function About() {
     },
     {
       icon: Globe,
-      color: "text-blue-600",
-      bg: "bg-blue-50",
+      color: "text-red-600",
+      bg: "bg-red-50",
       title: "Accessible to All",
       desc: "100% free with no hidden limits. Works perfectly on desktop, tablet, and mobile browsers.",
     },
@@ -149,21 +149,21 @@ export default function About() {
       description="Free, fast, and private PDF tools for everyone."
     >
       <div className="max-w-3xl mx-auto text-left">
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-6 sm:p-10 mb-8 text-white shadow-md">
-          <div className="inline-flex items-center gap-2 bg-white/20 text-white text-sm font-medium px-4 py-1.5 rounded-full mb-5">
-            🚀 Built in India
+        <div className="bg-gradient-to-r from-red-600 to-red-700  p-6 sm:p-10 mb-8 text-white shadow-md">
+          <div className="inline-flex items-center gap-2 bg-white/20 text-white text-sm font-medium px-4 py-1.5 mb-5">
+          Built in India
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold mb-4">
             PDF tools that just work.
           </h2>
-          <p className="text-blue-50 text-base leading-relaxed max-w-xl">
+          <p className="text-red-50 text-base leading-relaxed max-w-xl">
             ModifyPDF was created to give everyone access to powerful PDF tools
             — for free, without sign-ups, without watermarks, and without
             complexity. Just upload, process, and download.
           </p>
         </div>
 
-        <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 sm:p-8 mb-8">
+        <div className="bg-white border border-gray-200 shadow-sm  p-6 sm:p-8 mb-8">
           <h2 className="text-xl font-bold text-gray-900 mb-4">The Story</h2>
           <div className="text-base text-gray-600 leading-relaxed flex flex-col gap-4">
             <p>
@@ -194,10 +194,10 @@ export default function About() {
             return (
               <div
                 key={item.title}
-                className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 hover:shadow-md transition-shadow flex gap-4 items-start"
+                className="bg-white border border-gray-200 shadow-sm  p-6 hover:shadow-md transition-shadow flex gap-4 items-start"
               >
                 <div
-                  className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center shrink-0`}
+                  className={`${item.bg} ${item.color} w-12 h-12  flex items-center justify-center shrink-0`}
                 >
                   <Icon size={24} />
                 </div>
@@ -214,7 +214,7 @@ export default function About() {
           })}
         </div>
 
-        <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 sm:p-8 mb-10">
+        <div className="bg-white border border-gray-200 shadow-sm  p-6 sm:p-8 mb-10">
           <h2 className="text-xl font-bold text-gray-900 mb-2">All Tools</h2>
           <p className="text-sm text-gray-500 mb-6">
             11 free PDF tools — more coming soon.
@@ -226,15 +226,15 @@ export default function About() {
                 <Link
                   key={tool.name}
                   href={tool.path}
-                  className="flex flex-col items-center gap-3 p-4 rounded-xl border border-gray-100
-                             hover:border-blue-300 hover:bg-blue-50/50 hover:shadow-sm transition-all group text-center min-h-[100px]"
+                  className="flex flex-col items-center gap-3 p-4  border border-gray-100
+                             hover:border-red-300 hover:bg-red-50/50 hover:shadow-sm transition-all group text-center min-h-[100px]"
                 >
                   <div
-                    className={`${tool.bg} ${tool.color} w-12 h-12 rounded-xl flex items-center justify-center`}
+                    className={`${tool.bg} ${tool.color} w-12 h-12  flex items-center justify-center`}
                   >
                     <Icon size={24} />
                   </div>
-                  <span className="text-sm font-semibold text-gray-800 group-hover:text-blue-600 transition-colors">
+                  <span className="text-sm font-semibold text-gray-800 group-hover:text-red-600 transition-colors">
                     {tool.name}
                   </span>
                 </Link>
@@ -243,7 +243,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="bg-gray-900 rounded-2xl p-6 sm:p-8 mb-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+        <div className="bg-gray-900  p-6 sm:p-8 mb-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
             <h3 className="text-lg font-bold text-white mb-2">
               Have feedback or a suggestion?
@@ -254,8 +254,8 @@ export default function About() {
           </div>
           <Link
             href="/contact"
-            className="shrink-0 flex items-center justify-center gap-2 bg-blue-600 text-white text-base
-                       font-bold px-6 py-3 rounded-xl hover:bg-blue-500 transition-colors min-h-[48px] w-full sm:w-auto touch-manipulation"
+            className="shrink-0 flex items-center justify-center gap-2 bg-red-600 text-white text-base
+                       font-bold px-6 py-3  hover:bg-red-500 transition-colors min-h-[48px] w-full sm:w-auto touch-manipulation"
           >
             Contact Us <ArrowRight size={18} />
           </Link>
@@ -268,19 +268,19 @@ export default function About() {
           <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 text-sm text-gray-500 font-medium">
             <Link
               href="/privacy-policy"
-              className="hover:text-blue-600 transition-colors py-2"
+              className="hover:text-red-600 transition-colors py-2"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms"
-              className="hover:text-blue-600 transition-colors py-2"
+              className="hover:text-red-600 transition-colors py-2"
             >
               Terms of Service
             </Link>
             <Link
               href="/contact"
-              className="hover:text-blue-600 transition-colors py-2"
+              className="hover:text-red-600 transition-colors py-2"
             >
               Contact
             </Link>

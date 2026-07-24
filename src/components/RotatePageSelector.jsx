@@ -86,7 +86,7 @@ export default function RotatePageSelector({ file, rotations, setRotations }) {
             <button
               onClick={() => rotateAll("ccw")}
               className="flex items-center gap-1 text-xs sm:text-sm bg-gray-100
-                         hover:bg-gray-200 px-2.5 sm:px-3 py-1.5 rounded-lg
+                         hover:bg-gray-200 px-2.5 sm:px-3 py-1.5 rounded-sm
                          transition-colors touch-manipulation"
             >
               <RotateCcw size={13} />
@@ -95,7 +95,7 @@ export default function RotatePageSelector({ file, rotations, setRotations }) {
             <button
               onClick={() => rotateAll("cw")}
               className="flex items-center gap-1 text-xs sm:text-sm bg-gray-100
-                         hover:bg-gray-200 px-2.5 sm:px-3 py-1.5 rounded-lg
+                         hover:bg-gray-200 px-2.5 sm:px-3 py-1.5 rounded-sm
                          transition-colors touch-manipulation"
             >
               <RotateCw size={13} />
@@ -120,7 +120,7 @@ export default function RotatePageSelector({ file, rotations, setRotations }) {
         onLoadSuccess={({ numPages }) => setNumPages(numPages)}
         loading={
           <div
-            className="w-full h-36 sm:h-48 bg-gray-100 rounded-lg animate-pulse
+            className="w-full h-36 sm:h-48 bg-gray-100 rounded-sm animate-pulse
                           flex items-center justify-center"
           >
             <span className="text-gray-400 text-sm">Loading PDF...</span>
@@ -138,7 +138,7 @@ export default function RotatePageSelector({ file, rotations, setRotations }) {
                 <div
                   key={i}
                   className={`
-                    relative rounded-lg border-2 overflow-hidden select-none
+                    relative border-1 overflow-hidden select-none
                     transition-all duration-200
                     ${
                       isRotated

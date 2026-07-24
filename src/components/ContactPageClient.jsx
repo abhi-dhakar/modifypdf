@@ -47,19 +47,19 @@ export default function ContactPageClient({ faqs, socials }) {
   return (
     <div className="max-w-4xl mx-auto text-left">
       {/* Intro banner */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-6 sm:p-8 mb-8 text-white shadow-sm">
+      <div className="bg-gradient-to-r from-red-600 to-red-700  p-6 sm:p-8 mb-8 text-white shadow-sm">
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11  bg-white/15 flex items-center justify-center shrink-0">
             <MessageSquare size={22} />
           </div>
           <h2 className="text-xl font-bold">Get in Touch</h2>
         </div>
-        <p className="text-base text-blue-100 leading-relaxed max-w-2xl">
+        <p className="text-base text-red-100 leading-relaxed max-w-2xl">
           We typically respond within 24–48 hours. For urgent issues, email us
           directly at{" "}
           <a
             href="mailto:modifypdfofficial@gmail.com"
-            className="underline text-white font-semibold hover:text-blue-200 transition-colors"
+            className="underline text-white font-semibold hover:text-red-200 transition-colors"
           >
             modifypdfofficial@gmail.com
           </a>
@@ -68,9 +68,9 @@ export default function ContactPageClient({ faqs, socials }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-12">
         {/* Contact form */}
-        <div className="lg:col-span-3 bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div className="lg:col-span-3 bg-white border border-gray-200  p-5 sm:p-6 shadow-sm">
           <h2 className="text-lg font-bold text-gray-900 mb-5 flex items-center gap-2">
-            <Send size={18} className="text-blue-600" />
+            <Send size={18} className="text-red-600" />
             Send a Message
           </h2>
 
@@ -86,7 +86,7 @@ export default function ContactPageClient({ faqs, socials }) {
               </p>
               <button
                 onClick={() => setSubmitted(false)}
-                className="mt-6 text-sm font-semibold text-blue-600 hover:text-blue-700 underline min-h-[44px]"
+                className="mt-6 text-sm font-semibold text-red-600 hover:text-red-700 underline min-h-[44px]"
               >
                 Send another message
               </button>
@@ -108,8 +108,8 @@ export default function ContactPageClient({ faqs, socials }) {
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   autoComplete="name"
                   required
-                  className="w-full border border-gray-300 rounded-xl px-4 min-h-[52px] text-base
-                             focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                  className="w-full border border-gray-300  px-4 min-h-[52px] text-base
+                             focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent
                              transition-all placeholder-gray-400"
                 />
               </div>
@@ -130,8 +130,8 @@ export default function ContactPageClient({ faqs, socials }) {
                   autoComplete="email"
                   inputMode="email"
                   required
-                  className="w-full border border-gray-300 rounded-xl px-4 min-h-[52px] text-base
-                             focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                  className="w-full border border-gray-300  px-4 min-h-[52px] text-base
+                             focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent
                              transition-all placeholder-gray-400"
                 />
               </div>
@@ -152,8 +152,8 @@ export default function ContactPageClient({ faqs, socials }) {
                     setForm({ ...form, message: e.target.value })
                   }
                   required
-                  className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base
-                             focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                  className="w-full border border-gray-300  px-4 py-3 text-base
+                             focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent
                              transition-all resize-none placeholder-gray-400"
                 />
               </div>
@@ -161,8 +161,8 @@ export default function ContactPageClient({ faqs, socials }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="bg-blue-600 text-white px-6 py-3.5 rounded-xl font-bold
-                           hover:bg-blue-700 transition-colors text-base flex items-center
+                className="bg-red-600 text-white px-6 py-3.5  font-bold
+                           hover:bg-red-700 transition-colors text-base flex items-center
                            justify-center gap-2 disabled:opacity-60 min-h-[54px] touch-manipulation"
               >
                 {loading ? (
@@ -183,16 +183,16 @@ export default function ContactPageClient({ faqs, socials }) {
         {/* Right column */}
         <div className="lg:col-span-2 flex flex-col gap-4">
           {/* Email card */}
-          <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
+          <div className="bg-white border border-gray-200  p-5 shadow-sm">
             <div className="flex items-center gap-3 mb-3">
-              <div className="bg-blue-50 text-blue-600 w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+              <div className="bg-red-50 text-red-600 w-11 h-11  flex items-center justify-center shrink-0">
                 <Mail size={18} />
               </div>
               <h3 className="text-base font-bold text-gray-900">Email Us</h3>
             </div>
             <a
               href="mailto:modifypdfofficial@gmail.com"
-              className="text-base text-blue-600 hover:underline break-all font-medium"
+              className="text-base text-red-600 hover:underline break-all font-medium"
             >
               modifypdfofficial@gmail.com
             </a>
@@ -202,7 +202,7 @@ export default function ContactPageClient({ faqs, socials }) {
           </div>
 
           {/* Social links */}
-          <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
+          <div className="bg-white border border-gray-200  p-5 shadow-sm">
             <h3 className="text-base font-bold text-gray-900 mb-4">
               Follow Us
             </h3>
@@ -213,17 +213,17 @@ export default function ContactPageClient({ faqs, socials }) {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex items-center justify-between gap-3 border ${s.border} rounded-xl px-4 py-3
+                  className={`flex items-center justify-between gap-3 border ${s.border}  px-4 py-3
                               hover:shadow-sm transition-all min-h-[54px] group`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className={`${s.bg} ${s.color} w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-bold text-sm`}
+                      className={`${s.bg} ${s.color} w-10 h-10  flex items-center justify-center shrink-0 font-bold text-sm`}
                     >
                       {s.badge}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-gray-800 group-hover:text-blue-600 transition-colors">
+                      <p className="text-sm font-semibold text-gray-800 group-hover:text-red-600 transition-colors">
                         {s.label}
                       </p>
                       <p className="text-sm text-gray-500 truncate">
@@ -233,7 +233,7 @@ export default function ContactPageClient({ faqs, socials }) {
                   </div>
                   <ExternalLink
                     size={16}
-                    className="text-gray-400 shrink-0 group-hover:text-blue-500 transition-colors"
+                    className="text-gray-400 shrink-0 group-hover:text-red-500 transition-colors"
                   />
                 </a>
               ))}
@@ -251,7 +251,7 @@ export default function ContactPageClient({ faqs, socials }) {
           {faqs.map((item, i) => (
             <div
               key={i}
-              className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm"
+              className="bg-white border border-gray-200  overflow-hidden shadow-sm"
             >
               <button
                 onClick={() => setOpenFaq(openFaq === i ? null : i)}

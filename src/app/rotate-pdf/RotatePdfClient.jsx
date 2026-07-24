@@ -271,14 +271,14 @@ export default function RotatePdfPage() {
               transition-[left] duration-300 ease-in-out
               top-[60px] left-0
               md:top-0
-              ${isCollapsed ? "md:left-[80px]" : "md:left-[220px]"}
+              ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
             `}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
               {/* Left: file info */}
               <div className="flex items-center gap-2 min-w-0">
                 <span
-                  className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#53629E] text-white text-[10px] font-black shrink-0"
+                  className="inline-flex items-center justify-center w-6 h-6  bg-[#53629E] text-white text-[10px] font-black shrink-0"
                   aria-hidden="true"
                 >
                   {rotatedCount}
@@ -305,10 +305,10 @@ export default function RotatePdfPage() {
                   disabled={isLoading || !canApply}
                   className={`
                     flex items-center gap-1.5
-                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px] rounded-lg
+                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px] 
                     font-bold text-xs sm:text-sm text-white
                     transition-all shadow-sm
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#53629E]
+                    focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#53629E]
                     ${
                       !canApply
                         ? "bg-gray-300 cursor-not-allowed"
@@ -348,7 +348,7 @@ export default function RotatePdfPage() {
                   className="
                     text-gray-400 hover:text-red-500
                     transition-colors min-h-[34px] px-1.5
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded
+                    focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400 rounded
                   "
                   aria-label="Remove file and start over"
                 >
@@ -374,7 +374,7 @@ export default function RotatePdfPage() {
           {error && (
             <div
               role="alert"
-              className="mb-4 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="mb-4 flex items-center gap-3  border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
             >
               <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
               <span className="flex-1">{error}</span>
@@ -393,11 +393,11 @@ export default function RotatePdfPage() {
             <div
               {...getRootProps()}
               className={`
-                border-2 border-dashed rounded-2xl cursor-pointer
+                border-1 border-dashed  cursor-pointer
                 p-10 sm:p-16 lg:p-20
                 text-center flex flex-col items-center justify-center
                 transition-colors duration-200 min-h-[280px]
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#53629E]
+                focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#53629E]
                 ${
                   isDragActive
                     ? "border-[#53629E] bg-indigo-50"
@@ -411,7 +411,7 @@ export default function RotatePdfPage() {
               />
 
               <div
-                className="w-16 h-16 bg-white border border-gray-200 text-[#53629E] rounded-2xl flex items-center justify-center mb-5 shadow-sm"
+                className="w-16 h-16 bg-white border border-gray-200 text-[#53629E]  flex items-center justify-center mb-5 shadow-sm"
                 aria-hidden="true"
               >
                 <UploadCloud size={30} strokeWidth={1.5} />
@@ -429,7 +429,7 @@ export default function RotatePdfPage() {
               <button
                 type="button"
                 className="
-                  bg-[#53629E] text-white px-8 py-3 rounded-xl text-sm sm:text-base
+                  bg-[#53629E] text-white px-8 py-3  text-sm sm:text-base
                   font-bold shadow-md min-h-[48px] flex items-center gap-2
                   pointer-events-none select-none
                 "
@@ -445,7 +445,7 @@ export default function RotatePdfPage() {
           {hasFile && (
             <div className="space-y-4">
               {/* Hint */}
-              <div className="bg-indigo-50/50 border border-indigo-100 rounded-xl px-4 py-3">
+              <div className="bg-indigo-50/50 border border-indigo-100  px-4 py-3">
                 <p className="text-sm text-indigo-700 font-medium">
                   Use the rotate buttons on each page, or use{" "}
                   <strong>All Left / All Right</strong> to rotate every page at
@@ -454,7 +454,7 @@ export default function RotatePdfPage() {
               </div>
 
               {/* Page selector */}
-              <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-4 sm:p-5">
+              <div className="bg-white border border-gray-200 shadow-sm  p-4 sm:p-5">
                 <RotatePageSelector
                   file={file}
                   rotations={rotations}
@@ -483,15 +483,15 @@ export default function RotatePdfPage() {
               const Icon = item.icon;
               return (
                 <li key={item.step}>
-                  <div className="bg-white border border-gray-200 shadow-sm rounded-2xl p-6 text-center hover:shadow-md transition-shadow h-full">
+                  <div className="bg-white border border-gray-200 shadow-sm  p-6 text-center hover:shadow-md transition-shadow h-full">
                     <div
-                      className={`w-14 h-14 mx-auto ${item.bg} ${item.color} rounded-full flex items-center justify-center mb-4`}
+                      className={`w-14 h-14 mx-auto ${item.bg} ${item.color}  flex items-center justify-center mb-4`}
                       aria-hidden="true"
                     >
                       <Icon size={28} />
                     </div>
                     <div
-                      className={`inline-flex items-center ${item.bg} ${item.color} text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide`}
+                      className={`inline-flex items-center ${item.bg} ${item.color} text-xs font-bold px-3 py-1  mb-3 uppercase tracking-wide`}
                     >
                       Step {item.step}
                     </div>
@@ -529,10 +529,10 @@ export default function RotatePdfPage() {
               return (
                 <li
                   key={item.title}
-                  className="bg-white border border-gray-200 rounded-2xl p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200  p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center shrink-0`}
+                    className={`${item.bg} ${item.color} w-12 h-12  flex items-center justify-center shrink-0`}
                     aria-hidden="true"
                   >
                     <Icon size={24} />
@@ -562,22 +562,22 @@ export default function RotatePdfPage() {
             {ROTATION_ANGLES.map((item) => (
               <li
                 key={item.angle}
-                className={`bg-white border-2 ${item.border} shadow-sm rounded-2xl p-5 text-center`}
+                className={`bg-white border-1 ${item.border} shadow-sm  p-5 text-center`}
               >
                 <div
-                  className={`w-14 h-20 mx-auto mb-4 ${item.bg} border-2 ${item.border} rounded-xl flex items-center justify-center`}
+                  className={`w-14 h-20 mx-auto mb-4 ${item.bg} border-1 ${item.border}  flex items-center justify-center`}
                   style={{ transform: `rotate(${item.angle}deg)` }}
                   aria-hidden="true"
                 >
                   <div className="flex flex-col gap-1.5 w-8">
                     <div
-                      className={`h-1.5 rounded-full bg-current ${item.color}`}
+                      className={`h-1.5  bg-current ${item.color}`}
                     />
                     <div
-                      className={`h-1.5 rounded-full bg-current ${item.color} w-5`}
+                      className={`h-1.5  bg-current ${item.color} w-5`}
                     />
                     <div
-                      className={`h-1.5 rounded-full bg-current ${item.color}`}
+                      className={`h-1.5  bg-current ${item.color}`}
                     />
                   </div>
                 </div>
@@ -608,10 +608,10 @@ export default function RotatePdfPage() {
               return (
                 <li
                   key={item.label}
-                  className="bg-white border border-gray-200 rounded-2xl p-5 text-center hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200  p-5 text-center hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-3`}
+                    className={`${item.bg} ${item.color} w-14 h-14  flex items-center justify-center mx-auto mb-3`}
                     aria-hidden="true"
                   >
                     <Icon size={26} />

@@ -113,7 +113,7 @@ export default async function BlogPost({ params }) {
         <Link
           href="/blog"
           className="inline-flex items-center gap-2 text-sm font-medium text-gray-500
-                     hover:text-blue-600 transition-colors mb-8 mt-6 sm:mt-0 group"
+                     hover:text-red-600 transition-colors mb-8 mt-6 sm:mt-0 group"
         >
           <ArrowLeft
             size={16}
@@ -126,8 +126,8 @@ export default async function BlogPost({ params }) {
         <header className="mb-8">
           {post.tag && (
             <div
-              className="inline-flex items-center gap-1.5 bg-blue-50 text-blue-600
-                            text-sm font-bold px-4 py-2 rounded-full mb-5"
+              className="inline-flex items-center gap-1.5 bg-red-50 text-red-600
+                            text-sm font-bold px-4 py-2 rounded-sm mb-5"
             >
               <Tag size={14} /> {post.tag}
             </div>
@@ -172,7 +172,7 @@ export default async function BlogPost({ params }) {
                 <Link
                   key={p.slug}
                   href={`/blog/${p.slug}`}
-                  className="bg-white border rounded-2xl p-5 hover:shadow-md transition"
+                  className="bg-white border rounded-sm p-5 hover:shadow-md transition"
                 >
                   <h3 className="font-bold text-base mb-2">{p.title}</h3>
 

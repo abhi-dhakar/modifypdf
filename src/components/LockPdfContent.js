@@ -196,17 +196,17 @@ export default function LockPdfContent() {
               transition-[left] duration-300 ease-in-out
               top-[60px] left-0
               md:top-0
-              ${isCollapsed ? "md:left-[80px]" : "md:left-[220px]"}
+              ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
             `}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
               {/* Left: file info */}
               <div className="flex items-center gap-2 min-w-0">
                 <div
-                  className="w-6 h-6 bg-yellow-100 rounded-full flex items-center justify-center shrink-0"
+                  className="w-6 h-6 bg-red-100  flex items-center justify-center shrink-0"
                   aria-hidden="true"
                 >
-                  <Lock size={12} className="text-yellow-600" />
+                  <Lock size={12} className="text-red-600" />
                 </div>
                 <span className="text-xs sm:text-sm font-semibold text-gray-700 truncate">
                   {file.name}
@@ -220,16 +220,16 @@ export default function LockPdfContent() {
                   disabled={!canLock}
                   className={`
                     flex items-center gap-1.5
-                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px] rounded-lg
+                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px] 
                     font-bold text-xs sm:text-sm
                     transition-all shadow-sm border border-black/10
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
                     ${
                       !canLock
                         ? "bg-gray-200 text-gray-400 cursor-not-allowed"
                         : isProcessing
-                          ? "bg-[#FFF1CB] text-black/50 cursor-wait"
-                          : "bg-[#FFF1CB] text-black hover:bg-[#FFE5B4] active:scale-[0.98]"
+                          ? "bg-red-100 text-black/50 cursor-wait"
+                          : "bg-primary text-black hover:bg-primary-hover active:scale-[0.98]"
                     }
                   `}
                   title={!canLock ? "Set a valid password first" : undefined}
@@ -276,14 +276,14 @@ export default function LockPdfContent() {
         <div
           {...getRootProps()}
           className={`
-            border-2 border-dashed rounded-2xl cursor-pointer
+            border-2 border-dashed cursor-pointer
             p-10 sm:p-16 lg:p-20
             text-center flex flex-col items-center justify-center
             transition-colors duration-200 min-h-[300px]
-            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
             ${
               isDragActive
-                ? "border-yellow-400 bg-yellow-50"
+                ? "border-primary bg-red-50"
                 : "border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100"
             }
           `}
@@ -291,7 +291,7 @@ export default function LockPdfContent() {
           <input {...getInputProps()} aria-label="Upload PDF file to lock" />
 
           <div
-            className="w-20 h-20 bg-white border border-gray-200 text-yellow-500 rounded-full flex items-center justify-center mb-6 shadow-sm"
+            className="w-20 h-20 bg-white border border-gray-200 text-red-500  flex items-center justify-center mb-6 shadow-sm"
             aria-hidden="true"
           >
             <Lock size={36} strokeWidth={2} />
@@ -307,7 +307,7 @@ export default function LockPdfContent() {
           <button
             type="button"
             className="
-              bg-[#FFF1CB] text-black px-8 py-3 rounded-xl text-base
+              bg-primary text-white px-8 py-3  text-base
               font-bold shadow-md min-h-[54px] flex items-center gap-2
               pointer-events-none select-none
             "
@@ -315,13 +315,13 @@ export default function LockPdfContent() {
             tabIndex={-1}
           >
             <UploadCloud size={20} />
-            Select PDF
+            Select PDF File
           </button>
 
           {error && (
             <div
               role="alert"
-              className="mt-6 p-4 bg-red-50 border border-red-200 rounded-xl text-sm font-medium text-red-700 flex items-center gap-2"
+              className="mt-6 p-4 bg-red-50 border border-red-200  text-sm font-medium text-red-700 flex items-center gap-2"
             >
               <AlertCircle size={18} aria-hidden="true" /> {error}
             </div>
@@ -333,13 +333,13 @@ export default function LockPdfContent() {
       {step === 2 && (
         <div className="max-w-2xl mx-auto">
           {/* Warning banner */}
-          <div className="bg-[#FFF9E5] border border-[#FFF1CB] rounded-xl p-4 flex gap-3 mb-6">
+          <div className="bg-red-50 border border-gray-200  p-4 flex gap-3 mb-6">
             <Info
               size={18}
-              className="text-yellow-600 shrink-0 mt-0.5"
+              className="text-red-800 shrink-0 mt-0.5"
               aria-hidden="true"
             />
-            <p className="text-sm font-medium text-gray-700 leading-relaxed">
+            <p className="text-sm font-medium text-red-700 leading-relaxed">
               Your PDF will be strongly encrypted. Please remember your password
               as it <strong>cannot be recovered</strong> if forgotten.
             </p>
@@ -349,7 +349,7 @@ export default function LockPdfContent() {
           {error && (
             <div
               role="alert"
-              className="mb-4 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="mb-4 flex items-center gap-3  border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
             >
               <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
               <span className="flex-1">{error}</span>
@@ -381,9 +381,9 @@ export default function LockPdfContent() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter a strong password"
                   className="
-                    w-full border border-gray-300 rounded-xl px-4 py-3
+                    w-full border border-gray-300  px-4 py-3
                     min-h-[54px] text-base font-medium text-gray-900
-                    focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400
+                    focus:ring-2 focus:ring-primary focus:border-primary
                     outline-none transition-all shadow-sm pr-12
                   "
                 />
@@ -427,10 +427,10 @@ export default function LockPdfContent() {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-enter your password"
                 className={`
-                  w-full border rounded-xl px-4 py-3
+                  w-full border  px-4 py-3
                   min-h-[54px] text-base font-medium text-gray-900
                   outline-none transition-all shadow-sm
-                  focus:ring-2 focus:ring-yellow-400
+                  focus:ring-2 focus:ring-primary
                   ${
                     confirmPassword && !passwordsMatch
                       ? "border-red-300 bg-red-50"
@@ -461,10 +461,10 @@ export default function LockPdfContent() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="Locking progress"
-                className="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden"
+                className="w-full bg-gray-100  h-2.5 overflow-hidden"
               >
                 <div
-                  className="bg-[#FFF1CB] h-full rounded-full transition-all duration-300"
+                  className="bg-[#FFF1CB] h-full  transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -480,16 +480,16 @@ export default function LockPdfContent() {
             disabled={!canLock}
             className={`
               w-full flex justify-center items-center gap-2
-              font-bold text-base py-4 rounded-xl
+              font-bold text-base py-4 
               transition-all border border-black/10
               min-h-[56px] touch-manipulation
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
               ${
                 !canLock
                   ? "bg-gray-200 text-gray-400 cursor-not-allowed shadow-none"
                   : isProcessing
-                    ? "bg-[#FFF1CB]/70 text-black/50 cursor-wait"
-                    : "bg-[#FFF1CB] text-black hover:bg-[#FFE5B4] shadow-lg shadow-yellow-200/50 active:scale-[0.98]"
+                    ? "bg-red-100/70 text-black/50 cursor-wait"
+                    : "bg-primary text-white hover:bg-primary-hover shadow-lg shadow-red-200/50 active:scale-[0.98]"
               }
             `}
           >
@@ -516,7 +516,7 @@ export default function LockPdfContent() {
       {step === 3 && (
         <div className="max-w-md mx-auto text-center">
           <div
-            className="w-24 h-24 mx-auto mb-6 rounded-full bg-green-50 text-green-500 flex items-center justify-center shadow-inner"
+            className="w-24 h-24 mx-auto mb-6  bg-green-50 text-green-500 flex items-center justify-center shadow-inner"
             aria-hidden="true"
           >
             <Check size={48} strokeWidth={3} />
@@ -534,7 +534,7 @@ export default function LockPdfContent() {
             onClick={handleDownload}
             className="
               w-full bg-green-600 hover:bg-green-700 text-white
-              py-4 rounded-xl mb-4
+              py-4  mb-4
               flex justify-center items-center gap-2
               font-bold text-lg shadow-lg shadow-green-600/30
               transition-all active:scale-[0.98] min-h-[60px] touch-manipulation
@@ -549,10 +549,10 @@ export default function LockPdfContent() {
             onClick={reset}
             className="
               inline-flex items-center justify-center gap-2 w-full
-              text-black bg-[#FFF1CB] hover:bg-[#FFE5B4]
-              py-3 rounded-xl font-bold transition-colors
+              text-black bg-white hover:bg-gray-100 border border-gray-300
+              py-3  font-bold transition-colors
               min-h-[54px] touch-manipulation
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
             "
           >
             <ArrowLeft size={18} aria-hidden="true" />

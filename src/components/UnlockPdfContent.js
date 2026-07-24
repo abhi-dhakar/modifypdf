@@ -196,14 +196,14 @@ export default function UnlockPdfContent() {
               transition-[left] duration-300 ease-in-out
               top-[60px] left-0
               md:top-0
-              ${isCollapsed ? "md:left-[80px]" : "md:left-[220px]"}
+              ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
             `}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
               {/* Left: file info */}
               <div className="flex items-center gap-2 min-w-0">
                 <div
-                  className="w-6 h-6 bg-emerald-100 rounded-full flex items-center justify-center shrink-0"
+                  className="w-6 h-6 bg-emerald-100  flex items-center justify-center shrink-0"
                   aria-hidden="true"
                 >
                   <Unlock size={12} className="text-emerald-600" />
@@ -220,7 +220,7 @@ export default function UnlockPdfContent() {
                   disabled={!canUnlock}
                   className={`
                     flex items-center gap-1.5
-                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px] rounded-lg
+                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px]
                     font-bold text-xs sm:text-sm text-white
                     transition-all shadow-sm
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400
@@ -276,7 +276,7 @@ export default function UnlockPdfContent() {
         <div
           {...getRootProps()}
           className={`
-            border-2 border-dashed rounded-2xl cursor-pointer
+            border-2 border-dashed  cursor-pointer
             p-10 sm:p-16 lg:p-20
             text-center flex flex-col items-center justify-center
             transition-colors duration-200 min-h-[300px]
@@ -291,7 +291,7 @@ export default function UnlockPdfContent() {
           <input {...getInputProps()} aria-label="Upload protected PDF file" />
 
           <div
-            className="w-20 h-20 bg-white border border-gray-200 text-[#16a34a] rounded-full flex items-center justify-center mb-6 shadow-sm"
+            className="w-20 h-20 bg-white border border-gray-200 text-[#16a34a]  flex items-center justify-center mb-6 shadow-sm"
             aria-hidden="true"
           >
             <Unlock size={36} strokeWidth={2} />
@@ -307,7 +307,7 @@ export default function UnlockPdfContent() {
           <button
             type="button"
             className="
-              bg-[#16a34a] text-white px-8 py-3 rounded-xl text-base
+              bg-[#16a34a] text-white px-8 py-3  text-base
               font-bold shadow-md min-h-[54px] flex items-center gap-2
               pointer-events-none select-none
             "
@@ -315,13 +315,13 @@ export default function UnlockPdfContent() {
             tabIndex={-1}
           >
             <UploadCloud size={20} />
-            Select PDF
+            Select PDF File
           </button>
 
           {error && (
             <div
               role="alert"
-              className="mt-6 p-4 bg-red-50 border border-red-200 rounded-xl text-sm font-medium text-red-700 flex items-center justify-center gap-2"
+              className="mt-6 p-4 bg-red-50 border border-red-200  text-sm font-medium text-red-700 flex items-center justify-center gap-2"
             >
               <AlertCircle size={18} aria-hidden="true" /> {error}
             </div>
@@ -333,11 +333,11 @@ export default function UnlockPdfContent() {
       {step === 2 && (
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 items-start">
           {/* Left: form */}
-          <div className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <div className="bg-white border border-gray-200  p-6 sm:p-8 shadow-sm">
             {/* File info */}
-            <div className="flex items-center gap-4 bg-emerald-50 border border-emerald-100 rounded-2xl p-4 sm:p-5 mb-6">
+            <div className="flex items-center gap-4 bg-emerald-50 border border-emerald-100  p-4 sm:p-5 mb-6">
               <div
-                className="w-12 h-12 bg-white border border-emerald-200 text-[#16a34a] rounded-xl flex items-center justify-center shrink-0 shadow-sm"
+                className="w-12 h-12 bg-white border border-emerald-200 text-[#16a34a]  flex items-center justify-center shrink-0 shadow-sm"
                 aria-hidden="true"
               >
                 <FileIcon size={24} />
@@ -351,7 +351,7 @@ export default function UnlockPdfContent() {
             </div>
 
             {/* Warning */}
-            <div className="bg-yellow-50 text-yellow-800 p-4 rounded-xl text-sm font-medium mb-6 flex gap-3 items-start border border-yellow-200">
+            <div className="bg-yellow-50 text-yellow-800 p-4  text-sm font-medium mb-6 flex gap-3 items-start border border-yellow-200">
               <Unlock
                 size={18}
                 className="shrink-0 text-yellow-600 mt-0.5"
@@ -382,7 +382,7 @@ export default function UnlockPdfContent() {
                   }}
                   placeholder="Enter the document password"
                   className={`
-                    w-full border rounded-xl px-4 py-3
+                    w-full border  px-4 py-3
                     min-h-[54px] text-base font-medium text-gray-900
                     focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500
                     outline-none transition-all shadow-sm pr-12
@@ -423,10 +423,10 @@ export default function UnlockPdfContent() {
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-label="Unlock progress"
-                  className="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden"
+                  className="w-full bg-gray-100  h-2.5 overflow-hidden"
                 >
                   <div
-                    className="bg-[#16a34a] h-full rounded-full transition-all duration-300"
+                    className="bg-[#16a34a] h-full  transition-all duration-300"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
@@ -441,7 +441,7 @@ export default function UnlockPdfContent() {
               onClick={handleUnlock}
               disabled={!canUnlock}
               className={`
-                w-full text-white py-4 rounded-xl
+                w-full text-white py-4 
                 flex justify-center items-center gap-2
                 font-bold text-lg transition-all
                 active:scale-[0.98] min-h-[60px] touch-manipulation
@@ -473,7 +473,7 @@ export default function UnlockPdfContent() {
 
           {/* Right: ad panel */}
           <div className="lg:sticky lg:top-6">
-            <div className="bg-white border border-gray-200 rounded-3xl shadow-sm overflow-hidden">
+            <div className="bg-white border border-gray-200  shadow-sm overflow-hidden">
               <div className="px-4 py-3 border-b border-gray-200 bg-gray-50">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
                   Sponsored
@@ -497,15 +497,15 @@ export default function UnlockPdfContent() {
                       aria-valuemin={0}
                       aria-valuemax={100}
                       aria-label="Processing progress"
-                      className="w-full bg-gray-100 rounded-full h-2 overflow-hidden mb-4"
+                      className="w-full bg-gray-100  h-2 overflow-hidden mb-4"
                     >
                       <div
-                        className="bg-emerald-600 h-full rounded-full transition-all duration-500"
+                        className="bg-emerald-600 h-full  transition-all duration-500"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
                     <div
-                      className="bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-10 text-center min-h-[260px] flex items-center justify-center"
+                      className="bg-gray-50 border border-dashed border-gray-200  p-10 text-center min-h-[260px] flex items-center justify-center"
                       aria-hidden="true"
                     >
                       <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">
@@ -515,7 +515,7 @@ export default function UnlockPdfContent() {
                   </>
                 ) : (
                   <div
-                    className="bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-10 text-center min-h-[320px] flex items-center justify-center"
+                    className="bg-gray-50 border border-dashed border-gray-200  p-10 text-center min-h-[320px] flex items-center justify-center"
                     aria-hidden="true"
                   >
                     <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">
@@ -533,7 +533,7 @@ export default function UnlockPdfContent() {
       {step === 3 && (
         <div className="max-w-md mx-auto text-center">
           <div
-            className="w-24 h-24 mx-auto mb-6 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center shadow-inner border border-emerald-100"
+            className="w-24 h-24 mx-auto mb-6  bg-emerald-50 text-emerald-500 flex items-center justify-center shadow-inner border border-emerald-100"
             aria-hidden="true"
           >
             <Check size={48} strokeWidth={3} />
@@ -551,7 +551,7 @@ export default function UnlockPdfContent() {
             onClick={handleDownload}
             className="
               w-full bg-[#16a34a] hover:bg-emerald-700 text-white
-              py-4 rounded-xl mb-4
+              py-4  mb-4
               flex justify-center items-center gap-2
               font-bold text-lg shadow-lg shadow-emerald-600/20
               transition-all active:scale-[0.98] min-h-[60px] touch-manipulation
@@ -567,7 +567,7 @@ export default function UnlockPdfContent() {
             className="
               inline-flex items-center justify-center gap-2 w-full
               text-gray-700 bg-gray-50 hover:bg-gray-100
-              py-3 rounded-xl font-bold transition-colors
+              py-3  font-bold transition-colors
               min-h-[54px] touch-manipulation border border-gray-200
               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400
             "

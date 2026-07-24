@@ -56,8 +56,8 @@ const highlights = [
   {
     icon: ShieldCheck,
     label: "No data sold",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-red-600",
+    bg: "bg-red-50",
   },
   {
     icon: Ban,
@@ -85,8 +85,8 @@ These terms apply to all users of the site, including visitors and anyone who up
   },
   {
     icon: Globe,
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-red-600",
+    bg: "bg-red-50",
     title: "2. Description of Service",
     content: `ModifyPDF provides free online PDF tools including merging, splitting, compressing, converting, and rotating PDF files. Additional tools such as Word to PDF and JPG to PDF are also provided.
 
@@ -171,15 +171,15 @@ Continued use of ModifyPDF after any changes constitutes your acceptance of the 
   },
   {
     icon: Scale,
-    color: "text-blue-700",
-    bg: "bg-blue-50",
+    color: "text-red-700",
+    bg: "bg-red-50",
     title: "10. Governing Law",
     content: `These Terms of Service are governed by and construed in accordance with the laws of India. Any disputes arising from these terms shall be subject to the exclusive jurisdiction of the courts located in India.`,
   },
   {
     icon: Mail,
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-red-600",
+    bg: "bg-red-50",
     title: "11. Contact",
     content: `For any questions regarding these Terms of Service, please contact:
 
@@ -216,14 +216,14 @@ export default function TermsOfService() {
         description="Last Updated: March 19, 2024"
       >
         <div className="max-w-4xl mx-auto text-left">
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-6 sm:p-8 mb-8 text-white shadow-sm">
+          <div className="bg-gradient-to-r from-red-600 to-red-700 p-6 sm:p-8 mb-8 text-white shadow-sm">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 bg-white/15 flex items-center justify-center shrink-0">
                 <ScrollText size={22} />
               </div>
               <h2 className="text-xl font-bold">Terms of Service</h2>
             </div>
-            <p className="text-base text-blue-100 leading-relaxed max-w-2xl">
+            <p className="text-base text-red-100 leading-relaxed max-w-2xl">
               Please read these terms carefully before using ModifyPDF. By using
               our tools, you agree to these terms. We&apos;ve kept them simple
               and straightforward.
@@ -236,10 +236,10 @@ export default function TermsOfService() {
               return (
                 <div
                   key={item.label}
-                  className="bg-white border border-gray-200 rounded-2xl p-4 text-center hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 p-4 text-center hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className={`${item.bg} ${item.color} w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-3`}
+                    className={`${item.bg} ${item.color} w-12 h-12 flex items-center justify-center mx-auto mb-3`}
                   >
                     <Icon size={22} />
                   </div>
@@ -257,11 +257,11 @@ export default function TermsOfService() {
               return (
                 <section
                   key={section.title}
-                  className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 p-5 sm:p-6 hover:shadow-sm transition-shadow"
                 >
                   <div className="flex items-start gap-3 mb-4">
                     <div
-                      className={`${section.bg} ${section.color} w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5`}
+                      className={`${section.bg} ${section.color} w-10 h-10  flex items-center justify-center shrink-0 mt-0.5`}
                     >
                       <Icon size={18} />
                     </div>
@@ -284,13 +284,13 @@ export default function TermsOfService() {
             <div className="flex items-center gap-5 text-sm text-gray-500">
               <Link
                 href="/privacy-policy"
-                className="hover:text-blue-600 transition-colors"
+                className="hover:text-red-600 transition-colors"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/contact"
-                className="hover:text-blue-600 transition-colors"
+                className="hover:text-red-600 transition-colors"
               >
                 Contact
               </Link>

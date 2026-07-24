@@ -129,15 +129,15 @@ export default function UnlockPdfPage() {
               const Icon = item.icon;
               return (
                 <li key={item.step}>
-                  <div className="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-sm transition-shadow flex flex-col items-center text-center h-full">
+                  <div className="bg-white border border-gray-200  p-6 hover:shadow-sm transition-shadow flex flex-col items-center text-center h-full">
                     <div
-                      className={`${item.bg} ${item.color} w-14 h-14 rounded-full flex items-center justify-center mb-4`}
+                      className={`${item.bg} ${item.color} w-14 h-14 flex items-center justify-center mb-4`}
                       aria-hidden="true"
                     >
                       <Icon size={28} />
                     </div>
                     <div
-                      className={`${item.bg} ${item.color} text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide inline-flex`}
+                      className={`${item.bg} ${item.color} text-xs font-bold px-3 py-1 mb-3 uppercase tracking-wide inline-flex`}
                     >
                       Step {item.step}
                     </div>
@@ -175,10 +175,10 @@ export default function UnlockPdfPage() {
               return (
                 <li
                   key={item.title}
-                  className="bg-white border border-gray-200 rounded-2xl p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
+                  className="bg-white border border-gray-200 p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
                 >
                   <div
-                    className="text-emerald-600 bg-emerald-50 w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+                    className="text-emerald-600 bg-emerald-50 w-12 h-12 flex items-center justify-center shrink-0"
                     aria-hidden="true"
                   >
                     <Icon size={24} />

@@ -13,8 +13,8 @@ export default function BlogPage() {
       {/* Header */}
       <div className="mb-10 mt-8 sm:mt-0">
         <div
-          className="inline-flex items-center gap-2 bg-blue-50 text-blue-600
-                        text-sm font-semibold px-4 py-2 rounded-full mb-5"
+          className="inline-flex items-center gap-2 bg-red-50 text-red-600
+                        text-sm font-semibold px-4 py-2 rounded-sm mb-5"
         >
           <BookOpen size={16} /> PDF Guides & Tutorials
         </div>
@@ -35,12 +35,12 @@ export default function BlogPage() {
           aria-label={`Read featured post: ${featured.title}`}
         >
           <div
-            className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl
+            className="bg-gradient-to-r from-red-600 to-red-700
                           p-8 sm:p-10 text-white hover:shadow-xl transition-all duration-300"
           >
             <div
               className="inline-flex items-center gap-2 bg-white/20 text-white
-                            text-sm font-bold px-4 py-1.5 rounded-full mb-5"
+                            text-sm font-bold px-4 py-1.5 mb-5"
             >
               {/* ✅ FIXED: Replaced emoji with icon */}
               <Star size={14} className="fill-white" /> Featured Post
@@ -51,12 +51,12 @@ export default function BlogPage() {
             >
               {featured.title}
             </h2>
-            <p className="text-blue-100 text-base leading-relaxed mb-6 max-w-2xl">
+            <p className="text-red-100 text-base leading-relaxed mb-6 max-w-2xl">
               {featured.excerpt}
             </p>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               {/* ✅ FIXED: Increased font sizes for mobile */}
-              <div className="flex items-center gap-4 text-sm text-blue-200">
+              <div className="flex items-center gap-4 text-sm text-red-200">
                 <span className="flex items-center gap-1.5">
                   <Clock size={14} /> {featured.readingTime}
                 </span>
@@ -88,21 +88,21 @@ export default function BlogPage() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="bg-white border border-gray-200 rounded-2xl p-6
-                           hover:shadow-md hover:border-blue-300 transition-all group min-h-[48px]"
+                className="bg-white border border-gray-200 p-6
+                           hover:shadow-md hover:border-red-300 transition-all group min-h-[48px]"
                 aria-label={`Read article: ${post.title}`}
               >
                 {post.tag && (
                   <div
-                    className="inline-flex items-center gap-1.5 bg-blue-50 text-blue-600
-                                  text-xs font-bold px-3 py-1 rounded-full mb-4"
+                    className="inline-flex items-center gap-1.5 bg-red-50 text-red-600
+                                  text-xs font-bold px-3 py-1 mb-4"
                   >
                     <Tag size={12} /> {post.tag}
                   </div>
                 )}
                 <h3
                   className="font-bold text-gray-900 text-lg mb-2
-                               group-hover:text-blue-600 transition-colors leading-snug"
+                               group-hover:text-red-600 transition-colors leading-snug"
                 >
                   {post.title}
                 </h3>
@@ -118,7 +118,7 @@ export default function BlogPage() {
                   </div>
                   <ArrowRight
                     size={16}
-                    className="text-gray-300 group-hover:text-blue-500 group-hover:translate-x-1
+                    className="text-gray-300 group-hover:text-red-500 group-hover:translate-x-1
                                                     transition-all"
                   />
                 </div>

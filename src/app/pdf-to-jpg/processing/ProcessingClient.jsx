@@ -126,19 +126,19 @@ export default function ProcessingClient() {
   return (
     <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-60px)] md:min-h-screen flex items-center justify-center py-4">
       <div className="w-full grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-4 lg:gap-6 items-stretch">
-        <div className="bg-white border border-gray-200 shadow-sm rounded-2xl lg:rounded-3xl p-5 sm:p-8 flex flex-col items-center justify-center text-center">
+        <div className="bg-white border border-gray-200 shadow-sm  lg: p-5 sm:p-8 flex flex-col items-center justify-center text-center">
           <div className="flex justify-center mb-4 sm:mb-6" aria-hidden="true">
             {isError ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50 rounded-full flex items-center justify-center">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50  flex items-center justify-center">
                 <AlertCircle size={36} className="text-red-500" />
               </div>
             ) : isLoading ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-teal-50 rounded-full flex items-center justify-center">
-                <Loader2 size={36} className="text-[#87BAC3] animate-spin" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50  flex items-center justify-center">
+                <Loader2 size={36} className="text-primary animate-spin" />
               </div>
             ) : (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-green-50 rounded-full flex items-center justify-center">
-                <CheckCircle size={36} className="text-green-500" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50  flex items-center justify-center">
+                <CheckCircle size={36} className="text-primary" />
               </div>
             )}
           </div>
@@ -147,7 +147,7 @@ export default function ProcessingClient() {
             {isError
               ? "Conversion Failed"
               : isReady
-                ? "Your Images are Ready! 🎉"
+                ? "Your Images are Ready."
                 : "Converting PDF to Images…"}
           </h1>
 
@@ -171,16 +171,16 @@ export default function ProcessingClient() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="Conversion progress"
-                className="w-full bg-gray-100 rounded-full h-2.5 sm:h-3.5 overflow-hidden shadow-inner"
+                className="w-full bg-gray-100  h-2.5 sm:h-3.5 overflow-hidden shadow-inner"
               >
                 <div
-                  className="bg-[#87BAC3] h-full rounded-full transition-all duration-500 ease-out"
+                  className="bg-primary h-full  transition-all duration-500 ease-out"
                   style={{ width: `${progress}%` }}
                 />
               </div>
               <div className="flex justify-between items-center mt-1.5 px-0.5">
                 <p className="text-xs font-bold text-gray-400">Processing…</p>
-                <p className="text-xs sm:text-sm font-bold text-[#4a8a96]">
+                <p className="text-xs sm:text-sm font-bold text-primary">
                   {progress}%
                 </p>
               </div>
@@ -194,13 +194,13 @@ export default function ProcessingClient() {
                 download={downloadName}
                 className="
                   w-full sm:w-auto flex items-center justify-center gap-2
-                  bg-green-600 hover:bg-green-700 active:bg-green-800
+                  bg-primary hover:bg-primary-hover active:bg-primary-active
                   text-white font-bold text-sm sm:text-base
                   px-6 py-3 sm:px-8 sm:py-4 min-h-[48px]
-                  rounded-xl transition-all
+                   transition-all
                   shadow-[0_4px_14px_0_rgba(22,163,74,0.39)]
                   active:scale-[0.98] touch-manipulation
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
                 "
               >
                 <Download size={18} aria-hidden="true" />
@@ -216,12 +216,12 @@ export default function ProcessingClient() {
                 href="/pdf-to-jpg"
                 className="
                   w-full sm:w-auto flex items-center justify-center gap-2
-                  bg-[#87BAC3] hover:bg-[#6a9aa8] border-2 border-[#87BAC3]
-                  text-white font-bold text-sm sm:text-base
+                  bg-white hover:bg-gray-100 border-2 border-gray-300 hover:border-gray-400
+                  text-gray-700 font-bold text-sm sm:text-base
                   px-6 py-3 sm:px-8 sm:py-4 min-h-[48px]
-                  rounded-xl transition-all
+                   transition-all
                   active:scale-[0.98] touch-manipulation
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#87BAC3]
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400
                 "
               >
                 <ArrowLeft size={16} aria-hidden="true" />
@@ -232,7 +232,7 @@ export default function ProcessingClient() {
         </div>
 
         <div
-          className="border-2 border-dashed border-gray-300 bg-gray-50 rounded-2xl lg:rounded-3xl flex items-center justify-center min-h-[200px] lg:min-h-0"
+          className="border-2 border-dashed border-gray-300 bg-gray-50  lg: flex items-center justify-center min-h-[200px] lg:min-h-0"
           aria-hidden="true"
         >
           <p className="text-gray-400 text-sm font-bold uppercase tracking-wider">
