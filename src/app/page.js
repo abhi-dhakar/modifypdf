@@ -268,7 +268,7 @@ export default function Home() {
         {/* ── HERO ─────────────────────────────────────────────────────── */}
         <section
           aria-labelledby="hero-heading"
-          className="relative overflow-hidden bg-gradient-to-b from-red-50 via-white to-white pt-20 pb-24 sm:pt-28 sm:pb-32"
+          className="relative overflow-hidden bg-gradient-to-b from-red-50 via-white to-white pt-20 pb-24 sm:pt-12 sm:pb-24"
         >
           {/* Background grid */}
           <div

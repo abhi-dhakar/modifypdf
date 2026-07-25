@@ -212,7 +212,7 @@ export default function HomeHeader() {
         className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/90 backdrop-blur-md"
         aria-label="Site header"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 sm:px-8">
           {/* Left */}
           <div className="flex items-center gap-2">
             <button
@@ -249,7 +249,7 @@ export default function HomeHeader() {
               </button>
 
               {/* Mega panel */}
-              <div className="invisible fixed left-1/2 top-16 z-50 w-[min(1100px,75vw)] -translate-x-1/2 translate-y-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              <div className="invisible fixed left-1/2 top-13 z-50 w-[min(1100px,75vw)] -translate-x-1/2 translate-y-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                 <div className="border border-gray-300 bg-white p-8 shadow-2xl shadow-gray-300/40">
                   {/* 5-column grid — one per category */}
                   <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
