@@ -156,7 +156,7 @@ export default function ProcessingClient() {
   // ---------------------------------------------------------------------------
   return (
     <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-60px)] md:min-h-screen flex items-center justify-center py-4">
-      <div className="w-full grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-4 lg:gap-6 items-stretch">
+      <div className="w-full">
         {/* Processing card */}
         <div className="bg-white border border-gray-200 shadow-sm p-5 sm:p-8 flex flex-col items-center justify-center text-center">
           {/* Status icon */}
@@ -266,7 +266,7 @@ export default function ProcessingClient() {
           </div>
         </div>
 
-        {/* Advertisement */}
+        {/* Advertisement
         <div
           className="border-2 border-dashed border-gray-300 bg-gray-50 flex items-center justify-center min-h-[200px] lg:min-h-0"
           aria-hidden="true"
@@ -274,7 +274,7 @@ export default function ProcessingClient() {
           <p className="text-gray-400 text-sm font-bold uppercase tracking-wider">
             Advertisement
           </p>
-        </div>
+        </div> */}
       </div>
     </div>
   );

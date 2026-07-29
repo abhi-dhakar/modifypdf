@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { PDFDocument, rgb, degrees, StandardFonts } from "pdf-lib";
 import dynamic from "next/dynamic";
-
+import WatermarkSeoContent from "@/components/seo/WatermarkSeoContent";
 const WatermarkPdfViewer = dynamic(
   () => import("@/components/WatermarkPdfViewer"),
   { ssr: false },
@@ -361,136 +361,78 @@ export default function AddWatermarkPage() {
           </div>
 
           {/* SEO Content */}
-          <div className="max-w-4xl mx-auto">
-            <section className="mb-10">
-              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
-                How to Add a Watermark
-              </h2>
-              <ol className="list-decimal pl-5 space-y-2 mb-8 text-base text-gray-600 leading-relaxed">
-                <li>
-                  <strong>Upload your PDF</strong> — drag & drop or click to
-                  browse.
-                </li>
-                <li>
-                  <strong>Customize</strong> — type text, pick font, color,
-                  position and opacity.
-                </li>
-                <li>
-                  <strong>Preview</strong> — see the watermark live on every
-                  page.
-                </li>
-                <li>
-                  <strong>Download</strong> — get your stamped PDF in seconds.
-                </li>
-              </ol>
-            </section>
-
-            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 list-none">
-              {FEATURES.map((f) => (
-                <li
-                  key={f.title}
-                  className="bg-white border border-gray-200  p-5 hover:shadow-sm transition-shadow"
-                >
-                  <div
-                    className={`${f.bg} ${f.color} w-12 h-12 flex items-center justify-center mb-4`}
-                    aria-hidden="true"
-                  >
-                    <f.icon size={24} />
-                  </div>
-                  <h3 className="font-bold text-gray-900 text-base mb-2">
-                    {f.title}
-                  </h3>
-                  <p className="text-sm text-gray-600">{f.desc}</p>
-                </li>
-              ))}
-            </ul>
-
-            <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
-                Why Watermark Your PDF?
-              </h2>
-              <ul className="space-y-4 list-none">
-                {WHY_WATERMARK.map((item) => (
-                  <li
-                    key={item.title}
-                    className="bg-white border border-gray-200 p-5"
-                  >
-                    <h3 className="font-bold text-gray-900 text-base mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-gray-600">{item.text}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
+          <WatermarkSeoContent />
         </>
       )}
 
       {/* ── STEP 2: Editor ───────────────────────────────────────────── */}
       {step === 2 && (
-  <div className="flex flex-col lg:flex-row gap-4 items-start ">
-
-    {/* ─── Mobile 3-tab bar — fixed below navbar ─── */}
-    <div
-      className="
+        <div className="flex flex-col lg:flex-row gap-4 items-start ">
+          {/* ─── Mobile 3-tab bar — fixed below navbar ─── */}
+          <div
+            className="
         lg:hidden
         fixed top-[60px] left-0 right-0 z-40
         bg-white/95 backdrop-blur-md
         border-b border-gray-200 shadow-sm
         px-3 py-2 
       "
-    >
-      <div className="flex gap-1.5">
-        {[
-          { id: "preview",  label: "Preview",  icon: Eye      },
-          { id: "settings", label: "Settings", icon: Sliders  },
-          { id: "download", label: "Download", icon: Download },
-        ].map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            onClick={() => {
-              if (id === "download") {
-                handleApply();
-              } else {
-                setMobileView(id);
-              }
-            }}
-            disabled={id === "download" && (isUpdatingPreview || !previewUrl)}
-            className={`
+          >
+            <div className="flex gap-1.5">
+              {[
+                { id: "preview", label: "Preview", icon: Eye },
+                { id: "settings", label: "Settings", icon: Sliders },
+                { id: "download", label: "Download", icon: Download },
+              ].map(({ id, label, icon: Icon }) => (
+                <button
+                  key={id}
+                  onClick={() => {
+                    if (id === "download") {
+                      handleApply();
+                    } else {
+                      setMobileView(id);
+                    }
+                  }}
+                  disabled={
+                    id === "download" && (isUpdatingPreview || !previewUrl)
+                  }
+                  className={`
               flex-1 flex items-center justify-center gap-1.5
               py-2.5  text-sm font-bold transition-all min-h-[40px]
               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500
-              ${id === "download"
-                ? isUpdatingPreview || !previewUrl
-                  ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                  : "bg-primary text-white shadow-sm active:scale-[0.97]"
-                : mobileView === id
-                  ? "bg-gray-100 text-gray-900 shadow-sm"
-                  : "text-gray-500 active:bg-gray-50"
+              ${
+                id === "download"
+                  ? isUpdatingPreview || !previewUrl
+                    ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                    : "bg-primary text-white shadow-sm active:scale-[0.97]"
+                  : mobileView === id
+                    ? "bg-gray-100 text-gray-900 shadow-sm"
+                    : "text-gray-500 active:bg-gray-50"
               }
             `}
-          >
-            <Icon size={15} aria-hidden="true" />
-            {label}
-          </button>
-        ))}
-      </div>
-    </div>
+                >
+                  <Icon size={15} aria-hidden="true" />
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-    {/* Spacer for fixed mobile tab bar */}
-    <div className="lg:hidden h-[56px] w-full shrink-0" aria-hidden="true" />
+          {/* Spacer for fixed mobile tab bar */}
+          <div
+            className="lg:hidden h-[56px] w-full shrink-0"
+            aria-hidden="true"
+          />
 
-    {/* ─── Preview panel ─── */}
-    <div
-      className={`
+          {/* ─── Preview panel ─── */}
+          <div
+            className={`
         flex-1 w-full bg-gray-100 border border-gray-200
         overflow-hidden flex flex-col
         h-[calc(100vh-180px)] lg:h-[calc(100vh-30px)]
         ${mobileView !== "preview" ? "hidden lg:flex" : "flex"}
       `}
-    >
-      
+          >
             {/* Compact header bar */}
             <div className="bg-white/95 backdrop-blur-sm border-b border-gray-200 px-3 py-2 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2 min-w-0">
@@ -751,7 +693,6 @@ export default function AddWatermarkPage() {
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400
                   "
                 >
-                  
                   {isUpdatingPreview ? "Generating…" : "Apply Watermark"}
                 </button>
               </div>
@@ -763,7 +704,7 @@ export default function AddWatermarkPage() {
       {/* ── STEP 3: Processing ───────────────────────────────────────── */}
       {step === 3 && (
         <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-60px)] md:min-h-screen flex items-center justify-center py-4">
-          <div className="w-full grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-4 lg:gap-6 items-stretch">
+          <div className="w-full">
             <div className="bg-white border border-gray-200  p-8 sm:p-12 text-center shadow-sm flex flex-col items-center justify-center">
               <Loader2
                 className="animate-spin w-14 h-14 text-primary mb-6"
@@ -788,19 +729,22 @@ export default function AddWatermarkPage() {
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <span className="text-sm font-bold text-primary" aria-hidden="true">
+              <span
+                className="text-sm font-bold text-primary"
+                aria-hidden="true"
+              >
                 {progress}%
               </span>
             </div>
 
-            <div
+            {/* <div
               className="border-2 border-dashed border-gray-300 bg-gray-50 flex items-center justify-center min-h-[200px] lg:min-h-0"
               aria-hidden="true"
             >
               <p className="text-gray-400 text-sm font-bold uppercase tracking-wider">
                 Advertisement
               </p>
-            </div>
+            </div> */}
           </div>
         </div>
       )}
