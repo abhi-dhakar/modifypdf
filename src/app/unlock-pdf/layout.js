@@ -1,10 +1,6 @@
 const BASE_URL = "https://www.modifypdf.in";
 const TOOL_URL = `${BASE_URL}/unlock-pdf`;
 
-export const viewport = {
-  themeColor: "#16a34a",
-};
-
 export const metadata = {
   title: "Unlock PDF Online Free — Remove PDF Password | ModifyPDF",
   description:

@@ -2,10 +2,6 @@
 import ToolLayout from "@/components/ToolLayout";
 import ContactPageClient from "@/components/ContactPageClient";
 
-export const viewport = {
-  themeColor: "#0891b2", // cyan
-};
-
 export const metadata = {
   title: "Contact ModifyPDF - Support, Help & Feedback",
   description:

@@ -96,7 +96,7 @@ export default function MergePdfClient({ onFilesChange }) {
     <div className="w-full text-left">
       {/* ── FIXED TOP ACTION BAR ─────────────────────────────────────────
           Positioned:
-            Mobile:  top: 60px (below the mobile navbar), left: 0
+            Mobile:  top: 56px (below the mobile navbar), left: 0
             Desktop: top: 0,   left: sidebar width (220px or 80px collapsed)
 
           This ensures it never overlaps the sidebar or mobile navbar.
@@ -116,7 +116,7 @@ export default function MergePdfClient({ onFilesChange }) {
               px-4 sm:px-6
               transition-[left] duration-300 ease-in-out
 
-              top-[60px] left-0
+              top-[56px] left-0
 
               md:top-0
               ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
@@ -125,7 +125,6 @@ export default function MergePdfClient({ onFilesChange }) {
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-3">
               {/* Left: file count */}
               <div className="flex items-center gap-2.5 min-w-0">
-                
                 <span className="text-xs sm:text-sm font-semibold text-gray-700 truncate">
                   <span className="hidden sm:inline">
                     {fileCount} PDF{fileCount !== 1 ? "s" : ""} selected

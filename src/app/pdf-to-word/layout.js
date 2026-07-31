@@ -1,10 +1,6 @@
 const BASE_URL = "https://www.modifypdf.in";
 const TOOL_URL = `${BASE_URL}/pdf-to-word`;
 
-export const viewport = {
-  themeColor: "#2563EB",
-};
-
 export const metadata = {
   title: "PDF to Word Converter — Free Online | ModifyPDF",
   description:

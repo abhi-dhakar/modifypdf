@@ -16,9 +16,7 @@ import {
   CheckCircle,
   Mail,
 } from "lucide-react";
-export const viewport = {
-  themeColor: "#0891b2", // cyan
-};
+
 export const metadata = {
   title: "Privacy Policy - ModifyPDF",
   description:

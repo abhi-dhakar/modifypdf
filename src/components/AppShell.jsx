@@ -73,7 +73,7 @@ function ShellInner({ children }) {
 
       {/* Mobile-only header — hidden on md+ where sidebar is visible */}
       <div className="md:hidden">
-        <HomeHeader />
+        <HomeHeader mobileFixed />
       </div>
 
       <div
@@ -81,7 +81,7 @@ function ShellInner({ children }) {
         className={[
           "min-h-screen flex flex-col bg-gray-100",
           "transition-[margin-left] duration-300 ease-in-out",
-          "pt-[60px] md:pt-0",
+          "pt-[56px] md:pt-0",
           isCollapsed ? "md:ml-[70px]" : "md:ml-[180px]",
         ].join(" ")}
       >

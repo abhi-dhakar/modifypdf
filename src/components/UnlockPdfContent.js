@@ -194,7 +194,7 @@ export default function UnlockPdfContent() {
               flex items-center
               px-3 sm:px-5
               transition-[left] duration-300 ease-in-out
-              top-[60px] left-0
+              top-[56px] left-0
               md:top-0
               ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
             `}

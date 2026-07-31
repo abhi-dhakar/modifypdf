@@ -2,7 +2,7 @@
 
 import ToolLayout from "@/components/ToolLayout";
 import LockPdfContent from "@/components/LockPdfContent";
-import LockPdfSeoContent from "@/components/LockPdfSeoContent";
+import LockPdfSeoContent from "@/components/seo/LockPdfSeoContent";
 
 // ---------------------------------------------------------------------------
 // Page

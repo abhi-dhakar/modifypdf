@@ -120,7 +120,7 @@ export default function ProcessingClient() {
   const isLoading = !isReady && !isError;
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-60px)] md:min-h-screen flex items-center justify-center py-4">
+    <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-56px)] md:min-h-screen flex items-center justify-center py-4">
       <div className="w-full">
         <div className="bg-white border border-gray-200 shadow-sm  lg: p-5 sm:p-8 flex flex-col items-center justify-center text-center">
           <div className="flex justify-center mb-4 sm:mb-6" aria-hidden="true">
@@ -223,7 +223,6 @@ export default function ProcessingClient() {
             )}
           </div>
         </div>
-
       </div>
     </div>
   );

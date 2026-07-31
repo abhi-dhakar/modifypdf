@@ -1,10 +1,6 @@
 const BASE_URL = "https://www.modifypdf.in";
 const TOOL_URL = `${BASE_URL}/lock-pdf`;
 
-export const viewport = {
-  themeColor: "#FFF1CB",
-};
-
 export const metadata = {
   title: "Lock PDF Online Free — Password Protect PDF | ModifyPDF",
   description:

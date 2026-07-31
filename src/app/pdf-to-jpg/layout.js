@@ -1,10 +1,6 @@
 const BASE_URL = "https://www.modifypdf.in";
 const TOOL_URL = `${BASE_URL}/pdf-to-jpg`;
 
-export const viewport = {
-  themeColor: "#87BAC3",
-};
-
 export const metadata = {
   title: "Convert PDF to JPG Online Free — PDF to Image | ModifyPDF",
   description:

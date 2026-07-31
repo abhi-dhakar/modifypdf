@@ -3,7 +3,7 @@
 import { useState } from "react";
 import ToolLayout from "@/components/ToolLayout";
 import MergePdfClient from "@/components/MergePdfClient";
-import MergePdfSeoContent from "@/components/MergePdfSeoContent";
+import MergePdfSeoContent from "@/components/seo/MergePdfSeoContent";
 
 export default function MergePDFPage() {
   const [hasFiles, setHasFiles] = useState(false);

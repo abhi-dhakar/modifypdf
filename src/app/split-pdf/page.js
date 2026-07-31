@@ -3,7 +3,7 @@
 import { useState } from "react";
 import ToolLayout from "@/components/ToolLayout";
 import SplitPdfClient from "@/components/SplitPdfClient";
-import SplitPdfSeoContent from "@/components/SplitPdfSeoContent";
+import SplitPdfSeoContent from "@/components/seo/SplitPdfSeoContent";
 
 export default function SplitPDFPage() {
   const [hasFiles, setHasFiles] = useState(false);

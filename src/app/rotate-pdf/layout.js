@@ -1,10 +1,6 @@
 const BASE_URL = "https://www.modifypdf.in";
 const TOOL_URL = `${BASE_URL}/rotate-pdf`;
 
-export const viewport = {
-  themeColor: "#53629E",
-};
-
 export const metadata = {
   title: "Rotate PDF Online Free — Flip PDF Pages 90° | ModifyPDF",
   description:

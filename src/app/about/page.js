@@ -18,10 +18,6 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-export const viewport = {
-  themeColor: "#0891b2", // cyan
-};
-
 export const metadata = {
   title: "About ModifyPDF - Free PDF Tools",
   description:

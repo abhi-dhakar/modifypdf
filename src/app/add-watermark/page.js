@@ -372,7 +372,7 @@ export default function AddWatermarkPage() {
           <div
             className="
         lg:hidden
-        fixed top-[60px] left-0 right-0 z-40
+        fixed top-[56px] left-0 right-0 z-40
         bg-white/95 backdrop-blur-md
         border-b border-gray-200 shadow-sm
         px-3 py-2 
@@ -703,7 +703,7 @@ export default function AddWatermarkPage() {
 
       {/* ── STEP 3: Processing ───────────────────────────────────────── */}
       {step === 3 && (
-        <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-60px)] md:min-h-screen flex items-center justify-center py-4">
+        <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-56px)] md:min-h-screen flex items-center justify-center py-4">
           <div className="w-full">
             <div className="bg-white border border-gray-200  p-8 sm:p-12 text-center shadow-sm flex flex-col items-center justify-center">
               <Loader2

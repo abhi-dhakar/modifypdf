@@ -3,7 +3,7 @@
 import { useState } from "react";
 import ToolLayout from "@/components/ToolLayout";
 import CompressPdfClient from "@/components/CompressPdfClient";
-import CompressPdfSeoContent from "@/components/CompressPdfSeoContent";
+import CompressPdfSeoContent from "@/components/seo/CompressPdfSeoContent";
 
 export default function CompressPDFPage() {
   const [hasFiles, setHasFiles] = useState(false);

@@ -1,7 +1,7 @@
 // src/app/word-to-pdf/page.js
 import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
-import WordToPdfSeoContent from "@/components/WordToPdfSeoContent";
+import WordToPdfSeoContent from "@/components/seo/WordToPdfSeoContent";
 import {
   FileText,
   Clock,
@@ -13,9 +13,6 @@ import {
   Smartphone,
 } from "lucide-react";
 
-export const viewport = {
-  themeColor: "#0891b2",
-};
 
 export const metadata = {
   title: "Word to PDF - Convert DOCX to PDF Free | ModifyPDF",

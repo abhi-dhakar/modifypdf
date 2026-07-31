@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useDropzone } from "react-dropzone";
 import ToolLayout from "@/components/ToolLayout";
 import SortableImageList from "@/components/SortableImageList";
-import JpgToPdfSeoContent from "@/components/JpgToPdfSeoContent";
+import JpgToPdfSeoContent from "@/components/seo/JpgToPdfSeoContent";
 import { setStoredFiles, setJpgToPdfSettings } from "@/lib/fileStore";
 import { useSidebar } from "@/components/SidebarContext";
 import {
@@ -123,7 +123,7 @@ export default function JpgToPDFPage() {
             flex items-center
             px-3 sm:px-5
             transition-[left] duration-300 ease-in-out
-            top-[60px] left-0
+            top-[56px] left-0
             md:top-0
             ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
           `}

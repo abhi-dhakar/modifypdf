@@ -149,7 +149,7 @@ function Brand() {
 /* ------------------------------------------------------------------ */
 /*  HEADER                                                             */
 /* ------------------------------------------------------------------ */
-export default function HomeHeader() {
+export default function HomeHeader({ mobileFixed = false } = {}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef(null);
@@ -209,7 +209,7 @@ export default function HomeHeader() {
     <>
       {/* ── HEADER ─────────────────────────────────────────────────────── */}
       <header
-        className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/90 backdrop-blur-md"
+        className={`w-full border-b border-gray-200 bg-white/90 backdrop-blur-md ${mobileFixed ? "fixed inset-x-0 top-0 z-50" : "sticky top-0 z-50"}`}
         aria-label="Site header"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 sm:px-8">
@@ -345,7 +345,7 @@ export default function HomeHeader() {
         `}
       >
         {/* Drawer header */}
-        <div className="flex h-[60px] items-center justify-between border-b border-gray-100 px-5">
+        <div className="flex h-[56px] items-center justify-between border-b border-gray-100 px-5">
           <Brand />
           <button
             onClick={close}
@@ -357,7 +357,7 @@ export default function HomeHeader() {
         </div>
 
         {/* Drawer body */}
-        <div className="flex h-[calc(100%-60px)] flex-col">
+        <div className="flex h-[calc(100%-56px)] flex-col">
           <nav
             className="flex-1 overflow-y-auto px-4 py-5"
             aria-label="Mobile tools navigation"

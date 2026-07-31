@@ -162,7 +162,7 @@ export default function ProcessingClient() {
   const isLoading = !isReady && !isError;
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-60px)] md:min-h-screen flex items-center justify-center py-4">
+    <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-56px)] md:min-h-screen flex items-center justify-center py-4">
       <div className="w-full ">
         {/* Processing card */}
         <div className="bg-white border border-gray-200 shadow-sm p-5 sm:p-8 flex flex-col items-center justify-center text-center">
@@ -308,7 +308,6 @@ export default function ProcessingClient() {
             )}
           </div>
         </div>
-        
       </div>
     </div>
   );

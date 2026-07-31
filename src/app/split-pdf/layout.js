@@ -34,10 +34,6 @@ export const metadata = {
   },
 };
 
-export const viewport = {
-  themeColor: "#088395",
-};
-
 function ToolJsonLd() {
   const schema = {
     "@context": "https://schema.org",
