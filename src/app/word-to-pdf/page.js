@@ -1,6 +1,7 @@
 // src/app/word-to-pdf/page.js
 import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
+import WordToPdfSeoContent from "@/components/WordToPdfSeoContent";
 import {
   FileText,
   Clock,
@@ -10,8 +11,6 @@ import {
   Zap,
   ShieldCheck,
   Smartphone,
-  HelpCircle,
-  ChevronRight,
 } from "lucide-react";
 
 export const viewport = {
@@ -66,8 +65,8 @@ const upcomingFeatures = [
     icon: ShieldCheck,
     title: "100% Private & Secure",
     desc: "Your documents are processed securely and deleted immediately. We never store or read your files.",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-red-600",
+    bg: "bg-red-50",
   },
   {
     icon: Smartphone,
@@ -83,9 +82,9 @@ const steps = [
     step: "1",
     title: "Upload Your Word File",
     desc: "Drag and drop your .doc or .docx file, or click to browse from your device.",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-    border: "border-blue-200",
+    color: "text-red-600",
+    bg: "bg-red-50",
+    border: "border-red-200",
   },
   {
     step: "2",
@@ -105,33 +104,6 @@ const steps = [
   },
 ];
 
-const faqs = [
-  {
-    q: "What Word formats are supported?",
-    a: "We will support both .doc (older Word format) and .docx (modern Word format) files for conversion to PDF.",
-  },
-  {
-    q: "Will my formatting be preserved?",
-    a: "Yes. Tables, images, fonts, headers, footers, page margins, and overall layout will be preserved as closely as possible during conversion.",
-  },
-  {
-    q: "Is there a file size limit?",
-    a: "We plan to support Word files up to 100MB. For very large documents, processing may take a few extra seconds.",
-  },
-  {
-    q: "Is this tool really free?",
-    a: "Yes, completely free with no sign-up required and no watermarks added to your converted PDF.",
-  },
-  {
-    q: "Are my documents safe?",
-    a: "Absolutely. Files are processed securely over HTTPS and deleted immediately after conversion. We never store, read, or share your documents.",
-  },
-  {
-    q: "Can I convert multiple Word files at once?",
-    a: "Batch conversion is planned for a future update. Initially, you will be able to convert one file at a time.",
-  },
-];
-
 const alternativeTools = [
   {
     name: "PDF to Word",
@@ -144,8 +116,8 @@ const alternativeTools = [
     name: "Merge PDF",
     path: "/merge-pdf",
     desc: "Combine multiple PDFs into one",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-red-600",
+    bg: "bg-red-50",
   },
   {
     name: "Compress PDF",
@@ -178,30 +150,11 @@ function WordToPdfJsonLd() {
     },
   };
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.a,
-      },
-    })),
-  };
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-    </>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
   );
 }
 
@@ -216,7 +169,7 @@ export default function WordToPdf() {
       >
         <div className="max-w-4xl mx-auto">
           {/* Coming Soon Banner */}
-          <div className="bg-gradient-to-r from-sky-600 to-blue-700 p-6 sm:p-10 mb-8 text-white shadow-md text-center">
+          <div className="bg-gradient-to-r from-red-600 to-red-800 p-6 sm:p-10 mb-8 text-white shadow-md text-center">
             <div className="inline-flex items-center gap-2 bg-white/20 text-white text-sm font-semibold px-4 py-1.5 mb-5">
               <Clock size={16} />
               Coming Soon
@@ -224,7 +177,7 @@ export default function WordToPdf() {
             <h2 className="text-2xl sm:text-3xl font-bold mb-4">
               Word to PDF Converter
             </h2>
-            <p className="text-blue-100 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-6">
+            <p className="text-red-100 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-6">
               We are building a fast, free, and secure Word to PDF converter.
               Convert your .doc and .docx files to PDF while preserving
               formatting — no sign-up, no watermarks.
@@ -297,78 +250,6 @@ export default function WordToPdf() {
             </div>
           </div>
 
-          {/* What is Word to PDF - SEO content */}
-          <div className="bg-white border border-gray-200 p-6 sm:p-8 mb-10 shadow-sm">
-            <h2 className="text-xl font-bold text-gray-900 mb-4">
-              What is Word to PDF Conversion?
-            </h2>
-            <div className="text-base text-gray-600 leading-relaxed flex flex-col gap-4">
-              <p>
-                Word to PDF conversion is the process of transforming Microsoft
-                Word documents (.doc or .docx format) into Portable Document
-                Format (PDF) files. PDF is the universal standard for sharing
-                documents because it preserves formatting across all devices and
-                operating systems.
-              </p>
-              <p>
-                Whether you are a student submitting assignments, a professional
-                sharing reports, or a business sending contracts — converting
-                Word to PDF ensures your document looks exactly the same on every
-                device, every time.
-              </p>
-              <p>
-                Common reasons to convert Word to PDF include:
-              </p>
-              <ul className="list-disc list-inside space-y-2 text-gray-600 ml-2">
-                <li>Preserving document formatting for sharing</li>
-                <li>Preventing unwanted edits to your document</li>
-                <li>Reducing file size for email attachments</li>
-                <li>Creating professional-looking documents</li>
-                <li>Ensuring compatibility across all platforms</li>
-                <li>Meeting submission requirements (colleges, offices, government)</li>
-              </ul>
-              <p>
-                ModifyPDF&apos;s upcoming Word to PDF tool will handle all of
-                this for free — no sign-up, no watermarks, and no software
-                installation required. Just upload, convert, and download.
-              </p>
-            </div>
-          </div>
-
-          {/* FAQ */}
-          <div className="mb-10">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-              <HelpCircle size={24} className="text-blue-600" />
-              Frequently Asked Questions
-            </h2>
-            <div className="space-y-3">
-              {faqs.map((faq, i) => (
-                <details
-                  key={i}
-                  className="group bg-white border border-gray-200
-                             overflow-hidden hover:shadow-sm transition-shadow"
-                >
-                  <summary
-                    className="flex items-center justify-between cursor-pointer
-                               px-5 py-4 text-base font-semibold text-gray-900
-                               min-h-[48px] select-none list-none
-                               [&::-webkit-details-marker]:hidden"
-                  >
-                    <span className="pr-4">{faq.q}</span>
-                    <ChevronRight
-                      size={18}
-                      className="text-gray-400 transition-transform duration-200
-                                 group-open:rotate-90 shrink-0"
-                    />
-                  </summary>
-                  <div className="px-5 pb-4 text-sm sm:text-base text-gray-600 leading-relaxed">
-                    {faq.a}
-                  </div>
-                </details>
-              ))}
-            </div>
-          </div>
-
           {/* Alternative Tools */}
           <div className="mb-10">
             <h2 className="text-xl font-bold text-gray-900 mb-2">
@@ -383,7 +264,7 @@ export default function WordToPdf() {
                   key={tool.path}
                   href={tool.path}
                   className="group flex items-center gap-4 bg-white border border-gray-200
-                             px-5 py-4 hover:shadow-md hover:border-blue-200
+                             px-5 py-4 hover:shadow-md hover:border-red-200
                              transition-all min-h-[64px]"
                 >
                   <div
@@ -393,7 +274,7 @@ export default function WordToPdf() {
                     <FileText size={22} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-bold text-gray-900 text-base group-hover:text-blue-600 transition-colors">
+                    <h3 className="font-bold text-gray-900 text-base group-hover:text-red-600 transition-colors">
                       {tool.name}
                     </h3>
                     <p className="text-sm text-gray-500 truncate">
@@ -402,7 +283,7 @@ export default function WordToPdf() {
                   </div>
                   <ArrowRight
                     size={18}
-                    className="text-gray-400 group-hover:text-blue-500 shrink-0 transition-colors"
+                    className="text-gray-400 group-hover:text-red-500 shrink-0 transition-colors"
                   />
                 </Link>
               ))}
@@ -419,8 +300,8 @@ export default function WordToPdf() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 bg-blue-600
-                         hover:bg-blue-500 text-white font-bold text-base px-8 py-4
+              className="inline-flex items-center justify-center gap-2 bg-red-600
+                         hover:bg-red-500 text-white font-bold text-base px-8 py-4
                          min-h-[48px] transition-all active:scale-[0.97]
                          touch-manipulation"
             >
@@ -429,6 +310,9 @@ export default function WordToPdf() {
           </div>
         </div>
       </ToolLayout>
+
+      {/* Full-width SEO landing content */}
+      <WordToPdfSeoContent />
     </>
   );
 }

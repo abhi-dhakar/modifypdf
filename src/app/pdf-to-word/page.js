@@ -18,6 +18,7 @@ import {
   AlertCircle,
   FilePlus2,
 } from "lucide-react";
+import PdfToWordSeoContent from "@/components/PdfToWordSeoContent";
 
 // ---------------------------------------------------------------------------
 // Data
@@ -391,96 +392,7 @@ export default function PdfToWordPage() {
         </div>
       </ToolLayout>
 
-      {/* SEO Content */}
-      <div className="max-w-5xl mx-auto mt-12 sm:mt-16 px-4">
-        <section
-          aria-labelledby="how-pdftoword-heading"
-          className="mb-12 sm:mb-16"
-        >
-          <h2
-            id="how-pdftoword-heading"
-            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center"
-          >
-            How to Convert PDF to Word
-          </h2>
-          <ol className="list-decimal pl-5 space-y-3 mb-10 text-base text-gray-600 leading-relaxed max-w-3xl mx-auto">
-            <li>
-              <strong>Upload your PDF</strong> — Drag and drop your file into
-              the tool or click to browse.
-            </li>
-            <li>
-              <strong>Pick a mode</strong> — Choose plain text, formatted
-              content, or image-preserved layout.
-            </li>
-            <li>
-              <strong>Convert instantly</strong> — Your file is processed in
-              your browser for maximum security.
-            </li>
-            <li>
-              <strong>Download .docx</strong> — Save your newly created Word
-              document to your device.
-            </li>
-          </ol>
-
-          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-5 list-none">
-            {FEATURES.map((f) => {
-              const Icon = f.icon;
-              return (
-                <li
-                  key={f.title}
-                  className="bg-white border border-gray-200 p-6 hover:shadow-md transition-shadow"
-                >
-                  <div
-                    className={`${f.bg} ${f.color} w-14 h-14 flex items-center justify-center mb-5 shadow-sm`}
-                    aria-hidden="true"
-                  >
-                    <Icon size={28} />
-                  </div>
-                  <h3 className="font-bold text-gray-900 text-lg mb-3">
-                    {f.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                    {f.desc}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section aria-labelledby="faq-pdftoword-heading" className="mb-12">
-          <h2
-            id="faq-pdftoword-heading"
-            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center"
-          >
-            Frequently Asked Questions
-          </h2>
-          <FaqAccordion faqs={FAQS} />
-        </section>
-
-        {/* CTA */}
-        <section className="mb-12 text-center border-t border-gray-200 pt-12">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4">
-            Ready to Convert?
-          </h2>
-          <p className="text-gray-500 mb-8 max-w-lg mx-auto">
-            Join thousands of users who convert PDFs to Word documents securely
-            every day.
-          </p>
-          <button
-            onClick={scrollToTop}
-            className="
-              inline-flex items-center gap-2
-              px-10 py-4 bg-primary text-white font-bold
-             hover:bg-primary-hover transition-all
-              shadow-[0_4px_14px_0_rgba(37,99,235,0.39)]
-              focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary
-            "
-          >
-            Start Converting Now — It&apos;s Free
-          </button>
-        </section>
-      </div>
+      <PdfToWordSeoContent />
     </>
   );
 }
