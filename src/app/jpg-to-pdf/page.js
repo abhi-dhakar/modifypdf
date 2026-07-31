@@ -5,18 +5,10 @@ import { useRouter } from "next/navigation";
 import { useDropzone } from "react-dropzone";
 import ToolLayout from "@/components/ToolLayout";
 import SortableImageList from "@/components/SortableImageList";
-import FaqAccordion from "@/components/FaqAccordion";
+import JpgToPdfSeoContent from "@/components/JpgToPdfSeoContent";
 import { setStoredFiles, setJpgToPdfSettings } from "@/lib/fileStore";
 import { useSidebar } from "@/components/SidebarContext";
 import {
-  ShieldCheck,
-  Zap,
-  Smartphone,
-  ImagePlus,
-  SlidersHorizontal,
-  Download,
-  Layers,
-  RotateCw,
   Maximize2,
   Image as ImageIcon,
   Settings2,
@@ -27,108 +19,6 @@ import {
   FileImage,
   ChevronDown,
 } from "lucide-react";
-
-// ---------------------------------------------------------------------------
-// Data
-// ---------------------------------------------------------------------------
-const HOW_IT_WORKS = [
-  {
-    step: "1",
-    title: "Upload Images",
-    desc: "Drag & drop your JPG or PNG files, or tap to browse. Add as many as you need.",
-    icon: ImagePlus,
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-  },
-  {
-    step: "2",
-    title: "Reorder & Adjust",
-    desc: "Drag to reorder pages, rotate images, and choose your page size and margin.",
-    icon: SlidersHorizontal,
-    color: "text-purple-600",
-    bg: "bg-purple-50",
-  },
-  {
-    step: "3",
-    title: "Download PDF",
-    desc: "Click convert and instantly download your images merged into a single PDF.",
-    icon: Download,
-    color: "text-green-600",
-    bg: "bg-green-50",
-  },
-];
-
-const FEATURES = [
-  {
-    icon: ShieldCheck,
-    title: "100% Private",
-    desc: "Files deleted immediately after conversion. Never stored.",
-    color: "text-green-600",
-    bg: "bg-green-50",
-  },
-  {
-    icon: Zap,
-    title: "Lightning Fast",
-    desc: "Convert dozens of images to PDF in just seconds.",
-    color: "text-amber-600",
-    bg: "bg-amber-50",
-  },
-  {
-    icon: Layers,
-    title: "Multi-Image PDF",
-    desc: "Combine unlimited images into a single, organized PDF.",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-  },
-  {
-    icon: RotateCw,
-    title: "Rotate & Reorder",
-    desc: "Drag to reorder pages and rotate images before converting.",
-    color: "text-purple-600",
-    bg: "bg-purple-50",
-  },
-  {
-    icon: Maximize2,
-    title: "Custom Page Size",
-    desc: "A4, Letter, fit-to-image and more. Full control over layout.",
-    color: "text-indigo-600",
-    bg: "bg-indigo-50",
-  },
-  {
-    icon: Smartphone,
-    title: "Mobile Friendly",
-    desc: "Works perfectly on phones and tablets. No app needed.",
-    color: "text-pink-600",
-    bg: "bg-pink-50",
-  },
-];
-
-const FAQS = [
-  {
-    q: "What image formats are supported?",
-    a: "ModifyPDF supports JPG, JPEG, and PNG formats. You can mix different formats in a single conversion.",
-  },
-  {
-    q: "Can I convert multiple images to one PDF?",
-    a: "Yes! Upload as many images as you need. Each image becomes one page in the PDF. You can drag to reorder them before converting.",
-  },
-  {
-    q: "Will my image quality be reduced?",
-    a: "No. Images are embedded in the PDF at their original resolution. Quality is fully preserved.",
-  },
-  {
-    q: "Is there a limit on how many images I can convert?",
-    a: "You can convert up to 50 images at once. For larger batches, simply run multiple conversions.",
-  },
-  {
-    q: "Can I rotate images before converting?",
-    a: "Yes! Each image card has a rotate button. You can rotate individual images 90° at a time before converting.",
-  },
-  {
-    q: "Is my data safe?",
-    a: "Absolutely. Files are processed securely and deleted immediately after conversion. We never store or share your images.",
-  },
-];
 
 // ---------------------------------------------------------------------------
 // Page
@@ -241,7 +131,6 @@ export default function JpgToPDFPage() {
           <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
             {/* Left: file count + add more */}
             <div className="flex items-center gap-2 min-w-0">
-             
               <span className="text-xs sm:text-sm font-semibold text-gray-700 truncate">
                 <span className="hidden sm:inline">
                   {files.length} image{files.length !== 1 ? "s" : ""}
@@ -565,101 +454,8 @@ export default function JpgToPDFPage() {
         </div>
       </ToolLayout>
 
-      {/* SEO Content */}
-      <div className="max-w-5xl mx-auto mt-12 sm:mt-16 px-4">
-        <section
-          aria-labelledby="how-jpgtopdf-heading"
-          className="mb-12 sm:mb-16"
-        >
-          <h2
-            id="how-jpgtopdf-heading"
-            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center"
-          >
-            How to Convert JPG to PDF
-          </h2>
-          <ol className="grid grid-cols-1 sm:grid-cols-3 gap-5 list-none">
-            {HOW_IT_WORKS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li key={item.step}>
-                  <div className="bg-white border border-gray-200 shadow-sm p-6 text-center hover:shadow-md transition-shadow h-full">
-                    <div
-                      className={`w-14 h-14 mx-auto ${item.bg} ${item.color} flex items-center justify-center mb-4`}
-                      aria-hidden="true"
-                    >
-                      <Icon size={28} />
-                    </div>
-                    <div
-                      className={`inline-flex items-center gap-1.5 ${item.bg} ${item.color} text-xs font-bold px-3 py-1 mb-3 uppercase tracking-wide`}
-                    >
-                      Step {item.step}
-                    </div>
-                    <h3 className="font-bold text-gray-900 text-lg mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
-        <section
-          aria-labelledby="features-jpgtopdf-heading"
-          className="mb-12 sm:mb-16"
-        >
-          <div className="text-center mb-8">
-            <h2
-              id="features-jpgtopdf-heading"
-              className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3"
-            >
-              Why Use ModifyPDF?
-            </h2>
-            <p className="text-gray-600 text-base sm:text-lg">
-              The fastest and most flexible free JPG to PDF converter online.
-            </p>
-          </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 list-none">
-            {FEATURES.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li
-                  key={item.title}
-                  className="bg-white border border-gray-200 p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
-                >
-                  <div
-                    className={`${item.bg} ${item.color} w-12 h-12 flex items-center justify-center shrink-0`}
-                    aria-hidden="true"
-                  >
-                    <Icon size={24} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900 text-base mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section aria-labelledby="faq-jpgtopdf-heading" className="mb-12">
-          <h2
-            id="faq-jpgtopdf-heading"
-            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center"
-          >
-            Frequently Asked Questions
-          </h2>
-          <FaqAccordion faqs={FAQS} />
-        </section>
-      </div>
+      {/* Full-width SEO landing content */}
+      <JpgToPdfSeoContent />
     </>
   );
 }

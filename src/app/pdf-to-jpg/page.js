@@ -4,26 +4,16 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useDropzone } from "react-dropzone";
 import ToolLayout from "@/components/ToolLayout";
-import FaqAccordion from "@/components/FaqAccordion";
+import PdfToJpgSeoContent from "@/components/PdfToJpgSeoContent";
 import dynamic from "next/dynamic";
 import { setStoredFiles, setPdfToJpgSettings } from "@/lib/fileStore";
 import { useSidebar } from "@/components/SidebarContext";
 import {
-  ShieldCheck,
-  Zap,
-  Smartphone,
   ImageDown,
-  SlidersHorizontal,
-  FileSearch,
-  Presentation,
-  BookImage,
-  ScanLine,
-  Monitor,
   UploadCloud,
   Settings2,
   Image as ImageIcon,
   CheckSquare,
-  Download,
   AlertCircle,
   Loader2,
   X,
@@ -41,167 +31,8 @@ const PageSelector = dynamic(() => import("@/components/PageSelector"), {
 });
 
 // ---------------------------------------------------------------------------
-// Data
+// Constants
 // ---------------------------------------------------------------------------
-const HOW_IT_WORKS = [
-  {
-    step: "1",
-    title: "Upload Your PDF",
-    desc: "Drag & drop your PDF or tap to browse. Works with any PDF document.",
-    icon: UploadCloud,
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-  },
-  {
-    step: "2",
-    title: "Choose Settings",
-    desc: "Pick JPG or PNG format, set your preferred quality and resolution up to 288 DPI.",
-    icon: Settings2,
-    color: "text-purple-600",
-    bg: "bg-purple-50",
-  },
-  {
-    step: "3",
-    title: "Download Images",
-    desc: "Pages are converted to images instantly and downloaded as a ZIP file.",
-    icon: Download,
-    color: "text-green-600",
-    bg: "bg-green-50",
-  },
-];
-
-const FEATURES = [
-  {
-    icon: ShieldCheck,
-    title: "100% Private",
-    desc: "Files deleted immediately. Never stored or shared.",
-    color: "text-green-600",
-    bg: "bg-green-50",
-  },
-  {
-    icon: Zap,
-    title: "Fast Conversion",
-    desc: "Convert entire PDF documents to images in seconds.",
-    color: "text-amber-600",
-    bg: "bg-amber-50",
-  },
-  {
-    icon: SlidersHorizontal,
-    title: "Quality Control",
-    desc: "Choose resolution from 72 DPI up to 288 DPI HD output.",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-  },
-  {
-    icon: FileSearch,
-    title: "Select Pages",
-    desc: "Convert all pages or hand-pick specific pages to extract.",
-    color: "text-purple-600",
-    bg: "bg-purple-50",
-  },
-  {
-    icon: ImageDown,
-    title: "JPG & PNG Output",
-    desc: "Choose between compressed JPG or lossless PNG format.",
-    color: "text-indigo-600",
-    bg: "bg-indigo-50",
-  },
-  {
-    icon: Smartphone,
-    title: "Mobile Optimized",
-    desc: "Works perfectly on phones and tablets. No app needed.",
-    color: "text-pink-600",
-    bg: "bg-pink-50",
-  },
-];
-
-const USE_CASES = [
-  {
-    icon: Presentation,
-    label: "Presentations",
-    desc: "Use PDF slides as images in PowerPoint",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-  },
-  {
-    icon: BookImage,
-    label: "Thumbnails",
-    desc: "Create preview images from PDF pages",
-    color: "text-purple-600",
-    bg: "bg-purple-50",
-  },
-  {
-    icon: ScanLine,
-    label: "Archiving",
-    desc: "Convert scanned PDFs to image format",
-    color: "text-green-600",
-    bg: "bg-green-50",
-  },
-  {
-    icon: Monitor,
-    label: "Web Use",
-    desc: "Embed PDF content directly on websites",
-    color: "text-amber-600",
-    bg: "bg-amber-50",
-  },
-];
-
-const JPG_VS_PNG = [
-  {
-    format: "JPG",
-    icon: ImageIcon,
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-    border: "border-blue-200",
-    pros: [
-      "Smaller file size",
-      "Great for photos",
-      "Widely supported",
-      "Easy to share via email",
-    ],
-    cons: ["Lossy compression", "Not ideal for text-heavy pages"],
-    bestFor: "Photos, scanned pages, sharing online",
-  },
-  {
-    format: "PNG",
-    icon: ImageDown,
-    color: "text-purple-600",
-    bg: "bg-purple-50",
-    border: "border-purple-200",
-    pros: [
-      "Lossless — perfect quality",
-      "Crisp text and diagrams",
-      "Transparent background support",
-      "Ideal for printing",
-    ],
-    cons: ["Larger file size", "Takes more storage space"],
-    bestFor: "Documents with text, diagrams, presentations",
-  },
-];
-
-const FAQS = [
-  {
-    q: "What is the output image quality?",
-    a: "You can control quality from 10% to 100%. For JPG, higher quality means larger files but sharper images. PNG is always lossless — perfect quality regardless of settings.",
-  },
-  {
-    q: "What resolution should I choose?",
-    a: "144 DPI (Medium) is recommended for most uses. Choose 288 DPI (HD) for printing or presentations where sharpness is critical.",
-  },
-  {
-    q: "Can I convert only specific pages?",
-    a: "Yes! Switch to 'Selected Pages' mode and click the pages you want. Only those pages will be converted to images.",
-  },
-  {
-    q: "What's the difference between JPG and PNG?",
-    a: "JPG is smaller in file size and great for sharing. PNG is lossless with perfect quality, ideal for documents with text or diagrams.",
-  },
-  {
-    q: "Will the converted images have watermarks?",
-    a: "Never. ModifyPDF is completely free with no watermarks, no sign-up, and no limits on conversions.",
-  },
-];
-
 const SCALE_LABELS = {
   1: "72 DPI — Small",
   2: "144 DPI — Medium",
@@ -223,7 +54,7 @@ const getQualityLabel = (val) => {
 export default function PdfToJPGPage() {
   const [file, setFile] = useState(null);
   const [selectedPages, setSelectedPages] = useState([]);
- const [convertMode, setConvertMode] = useState("selected");
+  const [convertMode, setConvertMode] = useState("selected");
   const [format, setFormat] = useState("jpg");
   const [quality, setQuality] = useState(92);
   const [scale, setScale] = useState(2);
@@ -238,24 +69,22 @@ export default function PdfToJPGPage() {
   const hasFile = Boolean(file);
   const canConvert = convertMode === "all" || selectedPages.length > 0;
 
- useEffect(() => {
-   if (!showSettings) return;
-   const handleClick = (e) => {
-     // Close if click is outside the dropdown AND outside the trigger button
-     if (settingsRef.current && !settingsRef.current.contains(e.target)) {
-       // Check if the click target is the settings button itself
-       const settingsBtn = document.querySelector('[aria-haspopup="true"]');
-       if (settingsBtn && settingsBtn.contains(e.target)) return;
-       setShowSettings(false);
-     }
-   };
-   document.addEventListener("mousedown", handleClick);
-   document.addEventListener("touchstart", handleClick);
-   return () => {
-     document.removeEventListener("mousedown", handleClick);
-     document.removeEventListener("touchstart", handleClick);
-   };
- }, [showSettings]);
+  useEffect(() => {
+    if (!showSettings) return;
+    const handleClick = (e) => {
+      if (settingsRef.current && !settingsRef.current.contains(e.target)) {
+        const settingsBtn = document.querySelector('[aria-haspopup="true"]');
+        if (settingsBtn && settingsBtn.contains(e.target)) return;
+        setShowSettings(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClick);
+    document.addEventListener("touchstart", handleClick);
+    return () => {
+      document.removeEventListener("mousedown", handleClick);
+      document.removeEventListener("touchstart", handleClick);
+    };
+  }, [showSettings]);
 
   // ---------------------------------------------------------------------------
   // Dropzone
@@ -315,7 +144,6 @@ export default function PdfToJPGPage() {
     router.push("/pdf-to-jpg/processing");
   }, [file, convertMode, selectedPages, format, quality, scale, router]);
 
-  // Settings summary badge
   const settingsSummary = (() => {
     const parts = [format.toUpperCase()];
     parts.push(SCALE_LABELS[scale].split("—")[0].trim());
@@ -331,7 +159,6 @@ export default function PdfToJPGPage() {
       {/* ── FIXED TOP NAVBAR ─────────────────────────────────────────── */}
       {hasFile && (
         <>
-          {/* ── FIXED NAVBAR ─── */}
           <div
             className={`
         fixed right-0 z-40
@@ -378,9 +205,8 @@ export default function PdfToJPGPage() {
                 )}
               </div>
 
-              {/* Right: settings trigger + convert + close */}
+              {/* Right: settings + convert + close */}
               <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                {/* Settings button — just the trigger, dropdown is OUTSIDE */}
                 <button
                   onClick={() => setShowSettings(!showSettings)}
                   className={`
@@ -408,7 +234,6 @@ export default function PdfToJPGPage() {
                   />
                 </button>
 
-                {/* Convert button */}
                 <button
                   onClick={handleConvert}
                   disabled={isLoading || !canConvert}
@@ -446,7 +271,6 @@ export default function PdfToJPGPage() {
                   </span>
                 </button>
 
-                {/* Close */}
                 <button
                   onClick={removeFile}
                   className="text-gray-400 hover:text-red-500 transition-colors min-h-[34px] px-1
@@ -459,10 +283,10 @@ export default function PdfToJPGPage() {
             </div>
           </div>
 
-          {/* ── SETTINGS DROPDOWN — outside the navbar ─── */}
+          {/* Settings dropdown */}
           {showSettings && (
             <div ref={settingsRef}>
-              {/* Mobile: centered overlay */}
+              {/* Mobile */}
               <div className="md:hidden">
                 <div
                   className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[9998]"
@@ -557,7 +381,7 @@ export default function PdfToJPGPage() {
                 </div>
               </div>
 
-              {/* Desktop: anchored below navbar */}
+              {/* Desktop */}
               <div
                 className={`
             hidden md:block
@@ -655,12 +479,10 @@ export default function PdfToJPGPage() {
             </div>
           )}
 
-          {/* Spacer */}
           <div className="h-[1px]" aria-hidden="true" />
         </>
       )}
 
-      {/* Spacer */}
       {hasFile && <div className="h-[50px]" aria-hidden="true" />}
 
       <ToolLayout
@@ -670,7 +492,6 @@ export default function PdfToJPGPage() {
         noCard={hasFile}
       >
         <div className="w-full text-left">
-          {/* Error */}
           {error && (
             <div
               role="alert"
@@ -688,7 +509,6 @@ export default function PdfToJPGPage() {
             </div>
           )}
 
-          {/* ── EMPTY STATE ──────────────────────────────────────────── */}
           {!hasFile && (
             <div
               {...getRootProps()}
@@ -741,10 +561,8 @@ export default function PdfToJPGPage() {
             </div>
           )}
 
-          {/* ── ACTIVE STATE ─────────────────────────────────────────── */}
           {hasFile && (
             <div className="space-y-4">
-              {/* Mode hint */}
               <div className="bg-blue-50/50 border border-blue-100  px-4 py-3">
                 <p className="text-sm text-blue-500 font-medium">
                   {convertMode === "all"
@@ -753,7 +571,6 @@ export default function PdfToJPGPage() {
                 </p>
               </div>
 
-              {/* Page selector for selected mode */}
               {convertMode === "selected" && (
                 <div className="bg-white border border-gray-200 shadow-sm  p-4 sm:p-5">
                   <PageSelector
@@ -765,7 +582,6 @@ export default function PdfToJPGPage() {
                 </div>
               )}
 
-              {/* All pages confirmation */}
               {convertMode === "all" && (
                 <div className="bg-white border border-gray-200 shadow-sm  p-8 text-center">
                   <div
@@ -790,7 +606,6 @@ export default function PdfToJPGPage() {
                 </div>
               )}
 
-              {/* Selection summary — mobile only */}
               {convertMode === "selected" && selectedPages.length > 0 && (
                 <div className="flex items-center justify-between bg-teal-50 border border-teal-100  px-4 py-3 md:hidden">
                   <p className="text-sm font-medium text-teal-700">
@@ -810,219 +625,8 @@ export default function PdfToJPGPage() {
         </div>
       </ToolLayout>
 
-      {/* SEO Content */}
-      <div className="max-w-5xl mx-auto mt-12 sm:mt-16 px-4">
-        <section
-          aria-labelledby="how-pdftojpg-heading"
-          className="mb-12 sm:mb-16"
-        >
-          <h2
-            id="how-pdftojpg-heading"
-            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center"
-          >
-            How to Convert PDF to JPG
-          </h2>
-          <ol className="grid grid-cols-1 sm:grid-cols-3 gap-5 list-none">
-            {HOW_IT_WORKS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li key={item.step}>
-                  <div className="bg-white border border-gray-200 shadow-sm  p-6 text-center hover:shadow-md transition-shadow h-full">
-                    <div
-                      className={`w-14 h-14 mx-auto ${item.bg} ${item.color}  flex items-center justify-center mb-4`}
-                      aria-hidden="true"
-                    >
-                      <Icon size={28} />
-                    </div>
-                    <div
-                      className={`inline-flex items-center ${item.bg} ${item.color} text-xs font-bold px-3 py-1  mb-3 uppercase tracking-wide`}
-                    >
-                      Step {item.step}
-                    </div>
-                    <h3 className="font-bold text-gray-900 text-lg mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
-        <section
-          aria-labelledby="features-pdftojpg-heading"
-          className="mb-12 sm:mb-16"
-        >
-          <div className="text-center mb-8">
-            <h2
-              id="features-pdftojpg-heading"
-              className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3"
-            >
-              Why Use ModifyPDF to Convert?
-            </h2>
-            <p className="text-gray-600 text-base sm:text-lg">
-              High-quality image extraction with full control over output
-              settings.
-            </p>
-          </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 list-none">
-            {FEATURES.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li
-                  key={item.title}
-                  className="bg-white border border-gray-200  p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
-                >
-                  <div
-                    className={`${item.bg} ${item.color} w-12 h-12  flex items-center justify-center shrink-0`}
-                    aria-hidden="true"
-                  >
-                    <Icon size={24} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900 text-base mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section
-          aria-labelledby="usecases-pdftojpg-heading"
-          className="mb-12 sm:mb-16"
-        >
-          <h2
-            id="usecases-pdftojpg-heading"
-            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center"
-          >
-            Popular Use Cases
-          </h2>
-          <ul className="grid grid-cols-2 sm:grid-cols-4 gap-4 list-none">
-            {USE_CASES.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li
-                  key={item.label}
-                  className="bg-white border border-gray-200  p-5 text-center hover:shadow-sm transition-shadow"
-                >
-                  <div
-                    className={`${item.bg} ${item.color} w-14 h-14  flex items-center justify-center mx-auto mb-3`}
-                    aria-hidden="true"
-                  >
-                    <Icon size={26} />
-                  </div>
-                  <p className="font-bold text-gray-900 text-sm sm:text-base mb-1">
-                    {item.label}
-                  </p>
-                  <p className="text-sm text-gray-500 hidden sm:block">
-                    {item.desc}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section
-          aria-labelledby="comparison-heading"
-          className="mb-12 sm:mb-16"
-        >
-          <h2
-            id="comparison-heading"
-            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center"
-          >
-            JPG vs PNG — Which Should You Choose?
-          </h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto list-none">
-            {JPG_VS_PNG.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li
-                  key={item.format}
-                  className={`bg-white border-2 ${item.border}  p-6 shadow-sm`}
-                >
-                  <div
-                    className={`inline-flex items-center gap-2 ${item.bg} ${item.color} px-4 py-2  text-base font-bold mb-5`}
-                  >
-                    <Icon size={20} aria-hidden="true" /> {item.format} Format
-                  </div>
-                  <div className="mb-4">
-                    <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">
-                      Pros
-                    </p>
-                    <ul className="flex flex-col gap-2 list-none">
-                      {item.pros.map((p) => (
-                        <li
-                          key={p}
-                          className="flex items-start gap-2 text-sm text-gray-700 font-medium"
-                        >
-                          <span
-                            className="text-green-500 font-bold mt-0.5"
-                            aria-hidden="true"
-                          >
-                            ✓
-                          </span>{" "}
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="mb-5">
-                    <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">
-                      Cons
-                    </p>
-                    <ul className="flex flex-col gap-2 list-none">
-                      {item.cons.map((c) => (
-                        <li
-                          key={c}
-                          className="flex items-start gap-2 text-sm text-gray-700 font-medium"
-                        >
-                          <span
-                            className="text-red-400 font-bold mt-0.5"
-                            aria-hidden="true"
-                          >
-                            ✗
-                          </span>{" "}
-                          {c}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div
-                    className={`${item.bg}  px-4 py-3 border ${item.border}`}
-                  >
-                    <p className="text-sm text-gray-700">
-                      <span className={`font-bold ${item.color}`}>
-                        Best for:{" "}
-                      </span>
-                      {item.bestFor}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section aria-labelledby="faq-pdftojpg-heading" className="mb-12">
-          <h2
-            id="faq-pdftojpg-heading"
-            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center"
-          >
-            Frequently Asked Questions
-          </h2>
-          <FaqAccordion faqs={FAQS} />
-        </section>
-      </div>
+      {/* Full-width SEO landing content */}
+      <PdfToJpgSeoContent />
     </>
   );
 }

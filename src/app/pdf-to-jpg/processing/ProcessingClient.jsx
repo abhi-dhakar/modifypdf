@@ -125,7 +125,7 @@ export default function ProcessingClient() {
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-60px)] md:min-h-screen flex items-center justify-center py-4">
-      <div className="w-full grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-4 lg:gap-6 items-stretch">
+      <div className="w-full ">
         <div className="bg-white border border-gray-200 shadow-sm  lg: p-5 sm:p-8 flex flex-col items-center justify-center text-center">
           <div className="flex justify-center mb-4 sm:mb-6" aria-hidden="true">
             {isError ? (
@@ -231,14 +231,6 @@ export default function ProcessingClient() {
           </div>
         </div>
 
-        <div
-          className="border-2 border-dashed border-gray-300 bg-gray-50  lg: flex items-center justify-center min-h-[200px] lg:min-h-0"
-          aria-hidden="true"
-        >
-          <p className="text-gray-400 text-sm font-bold uppercase tracking-wider">
-            Advertisement
-          </p>
-        </div>
       </div>
     </div>
   );

@@ -4,195 +4,16 @@ import { useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useDropzone } from "react-dropzone";
 import ToolLayout from "@/components/ToolLayout";
-import FaqAccordion from "@/components/FaqAccordion";
+import RotatePdfSeoContent from "@/components/RotatePdfSeoContent";
 import dynamic from "next/dynamic";
 import { setStoredFiles, setRotateSettings } from "@/lib/fileStore";
 import { useSidebar } from "@/components/SidebarContext";
-import {
-  ShieldCheck,
-  Zap,
-  Smartphone,
-  RotateCw,
-  MousePointerClick,
-  Download,
-  FileText,
-  Scan,
-  Printer,
-  Layout,
-  UploadCloud,
-  AlertCircle,
-  Loader2,
-  X,
-} from "lucide-react";
+import { RotateCw, UploadCloud, AlertCircle, Loader2, X } from "lucide-react";
 
 const RotatePageSelector = dynamic(
   () => import("@/components/RotatePageSelector"),
   { ssr: false },
 );
-
-// ---------------------------------------------------------------------------
-// Data
-// ---------------------------------------------------------------------------
-const HOW_IT_WORKS = [
-  {
-    step: "1",
-    title: "Upload Your PDF",
-    desc: "Drag & drop your PDF or tap to browse. All pages load as visual thumbnails.",
-    icon: UploadCloud,
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-  },
-  {
-    step: "2",
-    title: "Rotate Pages",
-    desc: "Click Left or Right on individual pages, or use 'All Left / All Right' for the whole document.",
-    icon: RotateCw,
-    color: "text-purple-600",
-    bg: "bg-purple-50",
-  },
-  {
-    step: "3",
-    title: "Download PDF",
-    desc: "Click Apply Rotation and download your corrected PDF instantly — no quality loss.",
-    icon: Download,
-    color: "text-green-600",
-    bg: "bg-green-50",
-  },
-];
-
-const FEATURES = [
-  {
-    icon: RotateCw,
-    title: "Per-Page Control",
-    desc: "Rotate individual pages independently — no need to rotate the whole document.",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-  },
-  {
-    icon: MousePointerClick,
-    title: "Visual Page Preview",
-    desc: "See a live thumbnail of each page as you rotate. What you see is what you get.",
-    color: "text-purple-600",
-    bg: "bg-purple-50",
-  },
-  {
-    icon: ShieldCheck,
-    title: "100% Private",
-    desc: "Files are deleted immediately after processing. Never stored or shared.",
-    color: "text-green-600",
-    bg: "bg-green-50",
-  },
-  {
-    icon: Zap,
-    title: "Instant Processing",
-    desc: "Rotations are applied in seconds regardless of document length.",
-    color: "text-amber-600",
-    bg: "bg-amber-50",
-  },
-  {
-    icon: Smartphone,
-    title: "Mobile Friendly",
-    desc: "Fully optimized for phones and tablets. No app or software required.",
-    color: "text-pink-600",
-    bg: "bg-pink-50",
-  },
-  {
-    icon: Download,
-    title: "Free Download",
-    desc: "No watermarks, no sign-up, no limits. Download your rotated PDF instantly.",
-    color: "text-indigo-600",
-    bg: "bg-indigo-50",
-  },
-];
-
-const USE_CASES = [
-  {
-    icon: Scan,
-    label: "Scanned Docs",
-    desc: "Fix upside-down scanned documents",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-  },
-  {
-    icon: FileText,
-    label: "Contracts",
-    desc: "Correct page orientation in contracts",
-    color: "text-purple-600",
-    bg: "bg-purple-50",
-  },
-  {
-    icon: Printer,
-    label: "Print Ready",
-    desc: "Prepare pages for correct printing",
-    color: "text-green-600",
-    bg: "bg-green-50",
-  },
-  {
-    icon: Layout,
-    label: "Presentations",
-    desc: "Fix slide orientation before sharing",
-    color: "text-amber-600",
-    bg: "bg-amber-50",
-  },
-];
-
-const ROTATION_ANGLES = [
-  {
-    angle: 0,
-    label: "0°",
-    desc: "Original",
-    color: "text-gray-600",
-    bg: "bg-gray-50",
-    border: "border-gray-200",
-  },
-  {
-    angle: 90,
-    label: "90°",
-    desc: "Quarter turn right",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-    border: "border-blue-200",
-  },
-  {
-    angle: 180,
-    label: "180°",
-    desc: "Upside down",
-    color: "text-purple-600",
-    bg: "bg-purple-50",
-    border: "border-purple-200",
-  },
-  {
-    angle: 270,
-    label: "270°",
-    desc: "Quarter turn left",
-    color: "text-green-600",
-    bg: "bg-green-50",
-    border: "border-green-200",
-  },
-];
-
-const FAQS = [
-  {
-    q: "Can I rotate only specific pages?",
-    a: "Yes! Use the left and right buttons on each page card to rotate individual pages. You can rotate some pages 90°, others 180°, and leave the rest untouched.",
-  },
-  {
-    q: "What rotation angles are supported?",
-    a: "You can rotate pages by 90°, 180°, or 270° in either direction. The rotation buttons cycle through these values — just click until you reach the angle you want.",
-  },
-  {
-    q: "Will rotating a PDF reduce its quality?",
-    a: "No. Rotation is a metadata operation — the actual content of the PDF is not re-encoded or compressed in any way. Quality is fully preserved.",
-  },
-  {
-    q: "Can I rotate all pages at once?",
-    a: "Yes! Use the 'All Left' or 'All Right' buttons at the top to apply the same rotation to every page simultaneously.",
-  },
-  {
-    q: "Is there a page limit for rotation?",
-    a: "No limit. You can rotate any number of pages in PDFs up to 100 MB in size.",
-  },
-];
 
 // ---------------------------------------------------------------------------
 // RotatePdfPage
@@ -299,7 +120,6 @@ export default function RotatePdfPage() {
 
               {/* Right: apply + close */}
               <div className="flex items-center gap-2 shrink-0">
-                {/* Apply rotation */}
                 <button
                   onClick={handleRotate}
                   disabled={isLoading || !canApply}
@@ -342,7 +162,6 @@ export default function RotatePdfPage() {
                   </span>
                 </button>
 
-                {/* Close */}
                 <button
                   onClick={removeFile}
                   className="
@@ -358,7 +177,6 @@ export default function RotatePdfPage() {
             </div>
           </div>
 
-          {/* Spacer */}
           <div className="h-[50px]" aria-hidden="true" />
         </>
       )}
@@ -370,7 +188,6 @@ export default function RotatePdfPage() {
         noCard={hasFile}
       >
         <div className="w-full text-left">
-          {/* Error */}
           {error && (
             <div
               role="alert"
@@ -388,7 +205,6 @@ export default function RotatePdfPage() {
             </div>
           )}
 
-          {/* ── EMPTY STATE ──────────────────────────────────────────── */}
           {!hasFile && (
             <div
               {...getRootProps()}
@@ -441,10 +257,8 @@ export default function RotatePdfPage() {
             </div>
           )}
 
-          {/* ── ACTIVE STATE ─────────────────────────────────────────── */}
           {hasFile && (
             <div className="space-y-4">
-              {/* Hint */}
               <div className="bg-indigo-50/50 border border-indigo-100  px-4 py-3">
                 <p className="text-sm text-indigo-700 font-medium">
                   Use the rotate buttons on each page, or use{" "}
@@ -453,7 +267,6 @@ export default function RotatePdfPage() {
                 </p>
               </div>
 
-              {/* Page selector */}
               <div className="bg-white border border-gray-200 shadow-sm  p-4 sm:p-5">
                 <RotatePageSelector
                   file={file}
@@ -466,178 +279,8 @@ export default function RotatePdfPage() {
         </div>
       </ToolLayout>
 
-      {/* SEO Content */}
-      <div className="max-w-5xl mx-auto mt-12 sm:mt-16 px-4">
-        <section
-          aria-labelledby="how-rotate-heading"
-          className="mb-12 sm:mb-16"
-        >
-          <h2
-            id="how-rotate-heading"
-            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center"
-          >
-            How to Rotate a PDF
-          </h2>
-          <ol className="grid grid-cols-1 sm:grid-cols-3 gap-5 list-none">
-            {HOW_IT_WORKS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li key={item.step}>
-                  <div className="bg-white border border-gray-200 shadow-sm  p-6 text-center hover:shadow-md transition-shadow h-full">
-                    <div
-                      className={`w-14 h-14 mx-auto ${item.bg} ${item.color}  flex items-center justify-center mb-4`}
-                      aria-hidden="true"
-                    >
-                      <Icon size={28} />
-                    </div>
-                    <div
-                      className={`inline-flex items-center ${item.bg} ${item.color} text-xs font-bold px-3 py-1  mb-3 uppercase tracking-wide`}
-                    >
-                      Step {item.step}
-                    </div>
-                    <h3 className="font-bold text-gray-900 text-lg mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
-        <section
-          aria-labelledby="features-rotate-heading"
-          className="mb-12 sm:mb-16"
-        >
-          <div className="text-center mb-8">
-            <h2
-              id="features-rotate-heading"
-              className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3"
-            >
-              Why Use ModifyPDF to Rotate PDFs?
-            </h2>
-            <p className="text-gray-600 text-base sm:text-lg">
-              Precise page-by-page rotation with a live visual preview.
-            </p>
-          </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 list-none">
-            {FEATURES.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li
-                  key={item.title}
-                  className="bg-white border border-gray-200  p-5 flex gap-4 items-start hover:shadow-sm transition-shadow"
-                >
-                  <div
-                    className={`${item.bg} ${item.color} w-12 h-12  flex items-center justify-center shrink-0`}
-                    aria-hidden="true"
-                  >
-                    <Icon size={24} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900 text-base mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section aria-labelledby="angles-heading" className="mb-12 sm:mb-16">
-          <h2
-            id="angles-heading"
-            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center"
-          >
-            Supported Rotation Angles
-          </h2>
-          <ul className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto list-none">
-            {ROTATION_ANGLES.map((item) => (
-              <li
-                key={item.angle}
-                className={`bg-white border-1 ${item.border} shadow-sm  p-5 text-center`}
-              >
-                <div
-                  className={`w-14 h-20 mx-auto mb-4 ${item.bg} border-1 ${item.border}  flex items-center justify-center`}
-                  style={{ transform: `rotate(${item.angle}deg)` }}
-                  aria-hidden="true"
-                >
-                  <div className="flex flex-col gap-1.5 w-8">
-                    <div
-                      className={`h-1.5  bg-current ${item.color}`}
-                    />
-                    <div
-                      className={`h-1.5  bg-current ${item.color} w-5`}
-                    />
-                    <div
-                      className={`h-1.5  bg-current ${item.color}`}
-                    />
-                  </div>
-                </div>
-                <p className={`font-bold text-xl ${item.color}`}>
-                  {item.label}
-                </p>
-                <p className="text-sm font-medium text-gray-500 mt-1">
-                  {item.desc}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section
-          aria-labelledby="usecases-rotate-heading"
-          className="mb-12 sm:mb-16"
-        >
-          <h2
-            id="usecases-rotate-heading"
-            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center"
-          >
-            Popular Use Cases
-          </h2>
-          <ul className="grid grid-cols-2 sm:grid-cols-4 gap-4 list-none">
-            {USE_CASES.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li
-                  key={item.label}
-                  className="bg-white border border-gray-200  p-5 text-center hover:shadow-sm transition-shadow"
-                >
-                  <div
-                    className={`${item.bg} ${item.color} w-14 h-14  flex items-center justify-center mx-auto mb-3`}
-                    aria-hidden="true"
-                  >
-                    <Icon size={26} />
-                  </div>
-                  <p className="font-bold text-gray-900 text-sm sm:text-base mb-1">
-                    {item.label}
-                  </p>
-                  <p className="text-sm text-gray-500 hidden sm:block">
-                    {item.desc}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section aria-labelledby="faq-rotate-heading" className="mb-12">
-          <h2
-            id="faq-rotate-heading"
-            className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center"
-          >
-            Frequently Asked Questions
-          </h2>
-          <FaqAccordion faqs={FAQS} />
-        </section>
-      </div>
+      {/* Full-width SEO landing content */}
+      <RotatePdfSeoContent />
     </>
   );
 }
