@@ -41,7 +41,7 @@ export const metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "ModifyPDF — Free Online PDF Tools",
@@ -53,7 +53,7 @@ export const metadata = {
     title: "Free PDF Tools Online — Merge, Split, Compress | ModifyPDF",
     description:
       "Merge, split, compress, convert and rotate PDFs online for free.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.png"],
   },
 };
 

@@ -15,10 +15,10 @@ function safeLocaleDate(date) {
   const d = new Date(date);
   return date && !isNaN(d)
     ? d.toLocaleDateString("en-IN", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    })
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      })
     : "No date";
 }
 
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }) {
       type: "article",
       images: [
         {
-          url: "/og-image.jpg",
+          url: "/og-image.png",
           width: 1200,
           height: 630,
           alt: post.title,
@@ -67,7 +67,7 @@ function PostJsonLd({ post }) {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    image: `https://www.modifypdf.in/og-image.jpg`,
+    image: `https://www.modifypdf.in/og-image.png`,
     // ✅ SAFE DATE
     datePublished: safeISODate(post.date),
     author: {

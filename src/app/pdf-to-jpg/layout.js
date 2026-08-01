@@ -16,7 +16,7 @@ export const metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "PDF to JPG — ModifyPDF",
@@ -28,7 +28,7 @@ export const metadata = {
     title: "Convert PDF to JPG Online Free — PDF to Image | ModifyPDF",
     description:
       "Convert PDF pages to JPG or PNG images instantly. Free, no sign-up.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.png"],
   },
 };
 

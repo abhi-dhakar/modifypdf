@@ -31,7 +31,7 @@ export const metadata = {
     url: "https://www.modifypdf.in/privacy-policy",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "ModifyPDF Privacy Policy",
@@ -43,7 +43,7 @@ export const metadata = {
     title: "Privacy Policy - ModifyPDF",
     description:
       "Read how ModifyPDF handles your data and protects your privacy.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.png"],
   },
 };
 

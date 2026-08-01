@@ -18,7 +18,7 @@ export const metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Merge PDF Online Free — ModifyPDF",
@@ -30,7 +30,7 @@ export const metadata = {
     title: "Merge PDF Online Free — Combine PDF Files | ModifyPDF",
     description:
       "Combine multiple PDF files into one document instantly. Free, no sign-up.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.png"],
   },
 };
 

@@ -17,7 +17,7 @@ export const metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Compress PDF — ModifyPDF",
@@ -29,7 +29,7 @@ export const metadata = {
     title: "Compress PDF Online Free — Reduce File Size | ModifyPDF",
     description:
       "Reduce PDF file size without losing quality. Free, no sign-up.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.png"],
   },
 };
 

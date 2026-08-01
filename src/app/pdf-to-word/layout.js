@@ -16,7 +16,7 @@ export const metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "PDF to Word Converter — ModifyPDF",
@@ -28,7 +28,7 @@ export const metadata = {
     title: "PDF to Word Converter — Free Online | ModifyPDF",
     description:
       "Convert PDF to Word (.docx) online for free. Fast, secure, no signup.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,

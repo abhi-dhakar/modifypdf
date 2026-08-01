@@ -16,7 +16,7 @@ export const metadata = {
     url: "https://www.modifypdf.in/contact",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Contact ModifyPDF",

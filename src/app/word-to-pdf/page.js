@@ -13,7 +13,6 @@ import {
   Smartphone,
 } from "lucide-react";
 
-
 export const metadata = {
   title: "Word to PDF - Convert DOCX to PDF Free | ModifyPDF",
   description:
@@ -28,7 +27,7 @@ export const metadata = {
     url: "https://www.modifypdf.in/word-to-pdf",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "ModifyPDF - Word to PDF Converter",
@@ -39,7 +38,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Word to PDF - Convert DOCX to PDF Free | ModifyPDF",
     description: "Convert Word documents to PDF format online for free.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.png"],
   },
 };
 

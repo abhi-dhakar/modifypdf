@@ -18,7 +18,7 @@ export const metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Add Watermark to PDF — ModifyPDF",
@@ -30,7 +30,7 @@ export const metadata = {
     title: "Add Watermark to PDF Free — ModifyPDF",
     description:
       "Stamp custom text watermarks on your PDF. Free, fast, and secure.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.png"],
   },
 };
 

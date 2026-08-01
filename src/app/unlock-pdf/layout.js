@@ -16,7 +16,7 @@ export const metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Unlock PDF — ModifyPDF",
@@ -28,7 +28,7 @@ export const metadata = {
     title: "Unlock PDF Online Free — Remove PDF Password | ModifyPDF",
     description:
       "Remove password protection from PDF files instantly. Free and secure.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.png"],
   },
 };
 

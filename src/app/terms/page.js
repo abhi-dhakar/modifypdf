@@ -14,7 +14,6 @@ import {
   FileText,
 } from "lucide-react";
 
-
 export const metadata = {
   title: "Terms of Service - ModifyPDF",
   description:
@@ -28,7 +27,7 @@ export const metadata = {
     url: "https://www.modifypdf.in/terms",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "ModifyPDF Terms of Service",
@@ -39,7 +38,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Terms of Service - ModifyPDF",
     description: "Read the terms and conditions for using ModifyPDF services.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.png"],
   },
 };
 

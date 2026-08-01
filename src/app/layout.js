@@ -60,7 +60,7 @@ export const metadata = {
     siteName: "ModifyPDF",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "ModifyPDF - Free Online PDF Tools",
@@ -74,7 +74,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "ModifyPDF — Free PDF Tools Online",
     description: "Merge, split, compress, convert PDF files for free.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.png"],
   },
 
   robots: {
@@ -124,14 +124,6 @@ const websiteSchema = {
   url: BASE_URL,
   description:
     "Free online PDF tools. Merge, split, compress, convert, rotate PDF files instantly.",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${BASE_URL}/blog?q={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
 };
 
 const organizationSchema = {

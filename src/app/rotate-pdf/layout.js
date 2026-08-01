@@ -16,7 +16,7 @@ export const metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Rotate PDF — ModifyPDF",
@@ -27,7 +27,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Rotate PDF Online Free — Flip PDF Pages 90° | ModifyPDF",
     description: "Rotate PDF pages 90° or 180° instantly. Free, no sign-up.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.png"],
   },
 };
 

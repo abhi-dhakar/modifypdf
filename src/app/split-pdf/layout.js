@@ -18,7 +18,7 @@ export const metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Split PDF Online Free — ModifyPDF",
@@ -30,7 +30,7 @@ export const metadata = {
     title: "Split PDF Online Free — Extract Pages & Ranges | ModifyPDF",
     description:
       "Split a PDF into multiple files or extract specific pages. Free, no sign-up.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.png"],
   },
 };
 
