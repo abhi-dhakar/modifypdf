@@ -18,10 +18,10 @@
 }
 
 @theme {
-  --color-primary: #EF4444;
-  --color-primary-hover: #DC2626;
+  --color-primary: #ef4444;
+  --color-primary-hover: #dc2626;
   --color-secondary: #111827;
-  --color-background: #FFFFFF;
+  --color-background: #ffffff;
 }
 /* ---------------------------------------------------------------------------
    Base Styles
@@ -50,7 +50,13 @@ body {
    Scroll Reveal Animations
    --------------------------------------------------------------------------- */
 @layer utilities {
+  /* Progressive enhancement: content stays visible unless JS is active. */
   [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  html.js [data-reveal] {
     opacity: 0;
     transform: translateY(28px);
     transition:
@@ -59,27 +65,28 @@ body {
     transition-delay: var(--reveal-delay, 0ms);
   }
 
-  [data-reveal="fade"] {
+  html.js [data-reveal="fade"] {
     transform: none;
   }
 
-  [data-reveal="scale"] {
+  html.js [data-reveal="scale"] {
     transform: translateY(24px) scale(0.96);
   }
 
   /* will-change only applied during active animation to avoid GPU memory waste */
-  [data-reveal]:not(.is-visible) {
+  html.js [data-reveal]:not(.is-visible) {
     will-change: opacity, transform;
   }
 
-  [data-reveal].is-visible {
+  html.js [data-reveal].is-visible {
     opacity: 1;
     transform: translateY(0) scale(1);
     will-change: auto;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-reveal] {
+    [data-reveal],
+    html.js [data-reveal] {
       opacity: 1;
       transform: none;
       transition: none;
@@ -93,9 +100,18 @@ body {
    --------------------------------------------------------------------------- */
 @layer utilities {
   @keyframes float {
-    0%   { transform: translate(-50%, 0);     opacity: 0.6; }
-    50%  { transform: translate(-50%, -12px); opacity: 1;   }
-    100% { transform: translate(-50%, 0);     opacity: 0.6; }
+    0% {
+      transform: translate(-50%, 0);
+      opacity: 0.6;
+    }
+    50% {
+      transform: translate(-50%, -12px);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, 0);
+      opacity: 0.6;
+    }
   }
 
   .animate-float {
@@ -103,8 +119,14 @@ body {
   }
 
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0);    }
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .animate-fadeIn {

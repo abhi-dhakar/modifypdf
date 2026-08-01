@@ -160,6 +160,10 @@ export default function RootLayout({ children }) {
         - Tool pages override with their own bg-gray-100 on the content div
       */}
       <body className="bg-white text-gray-900">
+        <Script id="set-js-class" strategy="beforeInteractive">
+          {`document.documentElement.classList.add('js');`}
+        </Script>
+
         {/* ── GA Consent Mode v2 — correct loading order ── */}
 
         {/* STEP 1: Set consent=denied BEFORE GA loads */}
