@@ -141,3 +141,51 @@ body {
     border-radius: 8px;
   }
 }
+
+@layer base {
+  html {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    font-synthesis: none;
+  }
+
+  body {
+    font-family: inherit;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sora), var(--font-inter), system-ui, sans-serif;
+    font-weight: 600;
+  }
+
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      font-weight: 500;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    strong,
+    b {
+      font-weight: 700;
+    }
+  }
+}

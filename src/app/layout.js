@@ -2,6 +2,21 @@ import "./globals.css";
 import AppShell from "@/components/AppShell";
 import CookieConsent from "@/components/CookieConsent";
 import Script from "next/script";
+import { Inter, Sora } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800", "900"],
+});
+
+const sora = Sora({
+  subsets: ["latin"],
+  variable: "--font-sora",
+  display: "swap",
+  weight: ["500", "600", "700", "800"],
+});
 
 // ---------------------------------------------------------------------------
 // Viewport
@@ -151,7 +166,7 @@ const ADSENSE_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
 // ---------------------------------------------------------------------------
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${sora.variable}`}>
       {/*
         Body background:
         - Homepage uses bg-white (handled by the page itself)
