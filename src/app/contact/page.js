@@ -3,17 +3,21 @@ import ToolLayout from "@/components/ToolLayout";
 import ContactPageClient from "@/components/ContactPageClient";
 
 export const metadata = {
-  title: "Contact ModifyPDF - Support, Help & Feedback",
+  title: "Contact ModifyPDF — Support, Help & Feedback",
   description:
-    "Contact ModifyPDF for support, feedback, bug reports, and tool suggestions. We usually reply within 24–48 hours.",
+    "Contact ModifyPDF for support, feedback, bug reports, and tool suggestions. We usually reply within 24–48 hours. Reach us anytime.",
+  keywords: ["contact modifypdf", "pdf support", "modifypdf help"],
   alternates: {
     canonical: "https://www.modifypdf.in/contact",
   },
   openGraph: {
-    title: "Contact ModifyPDF - Support, Help & Feedback",
+    title: "Contact ModifyPDF — Support, Help & Feedback",
     description:
-      "Need help with a PDF tool or want to share feedback? Contact ModifyPDF.",
+      "Need help with a PDF tool or want to share feedback? Contact the ModifyPDF team.",
     url: "https://www.modifypdf.in/contact",
+    siteName: "ModifyPDF",
+    type: "website",
+    locale: "en_IN",
     images: [
       {
         url: "/og-image.png",
@@ -23,6 +27,13 @@ export const metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact ModifyPDF — Support & Feedback",
+    description: "Get help with PDF tools or share feedback. We reply within 24–48 hours.",
+    images: ["/og-image.png"],
+  },
+  robots: { index: true, follow: true },
 };
 
 const faqs = [

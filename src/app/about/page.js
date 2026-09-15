@@ -19,11 +19,39 @@ import {
 import Link from "next/link";
 
 export const metadata = {
-  title: "About ModifyPDF - Free PDF Tools",
+  title: "About ModifyPDF — Free PDF Tools for Everyone",
   description:
-    "Learn about ModifyPDF and our mission to provide free, fast, and secure PDF tools for everyone.",
+    "Learn about ModifyPDF's mission to provide free, fast, private PDF tools for everyone. Secure browser-based tools with no sign-up or watermarks.",
+  keywords: ["about modifypdf", "free pdf tools", "pdf company"],
   alternates: {
     canonical: "https://www.modifypdf.in/about",
+  },
+  openGraph: {
+    title: "About ModifyPDF — Free PDF Tools for Everyone",
+    description:
+      "ModifyPDF offers free, fast, private PDF tools. Learn about our mission and team.",
+    url: "https://www.modifypdf.in/about",
+    siteName: "ModifyPDF",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "About ModifyPDF",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About ModifyPDF — Free PDF Tools",
+    description: "Learn about ModifyPDF and our mission to make PDF tools free for everyone.",
+    images: ["/og-image.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

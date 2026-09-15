@@ -8,23 +8,34 @@ export default function robots() {
         allow: "/",
         disallow: [
           "/api/",
-          // Disallow processing sub-pages explicitly (not universally wildcard-safe)
+          "/_next/",
+          // Processing / transient pages – must stay out of the index
           "/compress-pdf/processing",
+          "/compress-pdf/processing/",
           "/merge-pdf/processing",
+          "/merge-pdf/processing/",
           "/split-pdf/processing",
+          "/split-pdf/processing/",
           "/rotate-pdf/processing",
+          "/rotate-pdf/processing/",
           "/pdf-to-jpg/processing",
+          "/pdf-to-jpg/processing/",
           "/pdf-to-word/processing",
+          "/pdf-to-word/processing/",
           "/jpg-to-pdf/processing",
+          "/jpg-to-pdf/processing/",
         ],
       },
       {
-        // Allow image bots to index tool preview images for rich results
+        // Ensure Google image bot can crawl SEO illustrations for rich results
         userAgent: "Googlebot-Image",
+        allow: "/",
+      },
+      {
+        userAgent: "Googlebot",
         allow: "/",
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
   };
 }

@@ -18,17 +18,21 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Privacy Policy - ModifyPDF",
+  title: "Privacy Policy — ModifyPDF",
   description:
-    "Read how ModifyPDF handles your data, uploaded files, cookies, analytics, and privacy protection.",
+    "Read how ModifyPDF handles your data, uploaded files, cookies, analytics, and privacy protection. Your privacy matters to us.",
+  keywords: ["privacy policy", "modifypdf privacy", "data protection"],
   alternates: {
     canonical: "https://www.modifypdf.in/privacy-policy",
   },
   openGraph: {
-    title: "Privacy Policy - ModifyPDF",
+    title: "Privacy Policy — ModifyPDF",
     description:
-      "Read how ModifyPDF handles your data and protects your privacy.",
+      "Read how ModifyPDF handles your data and protects your privacy. No file storage, no accounts.",
     url: "https://www.modifypdf.in/privacy-policy",
+    siteName: "ModifyPDF",
+    type: "website",
+    locale: "en_IN",
     images: [
       {
         url: "/og-image.png",
@@ -40,11 +44,11 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Privacy Policy - ModifyPDF",
-    description:
-      "Read how ModifyPDF handles your data and protects your privacy.",
+    title: "Privacy Policy — ModifyPDF",
+    description: "Read how ModifyPDF handles your data and protects your privacy.",
     images: ["/og-image.png"],
   },
+  robots: { index: true, follow: true },
 };
 
 const highlights = [
