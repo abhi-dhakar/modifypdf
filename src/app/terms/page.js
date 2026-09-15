@@ -15,16 +15,20 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Terms of Service - ModifyPDF",
+  title: "Terms of Service — ModifyPDF",
   description:
-    "Read the terms and conditions for using ModifyPDF services, tools, and website features.",
+    "Read the terms and conditions for using ModifyPDF services, tools, and website features. Simple and transparent terms.",
+  keywords: ["terms of service", "modifypdf terms"],
   alternates: {
     canonical: "https://www.modifypdf.in/terms",
   },
   openGraph: {
-    title: "Terms of Service - ModifyPDF",
+    title: "Terms of Service — ModifyPDF",
     description: "Read the terms and conditions for using ModifyPDF services.",
     url: "https://www.modifypdf.in/terms",
+    siteName: "ModifyPDF",
+    type: "website",
+    locale: "en_IN",
     images: [
       {
         url: "/og-image.png",
@@ -36,10 +40,11 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Terms of Service - ModifyPDF",
+    title: "Terms of Service — ModifyPDF",
     description: "Read the terms and conditions for using ModifyPDF services.",
     images: ["/og-image.png"],
   },
+  robots: { index: true, follow: true },
 };
 
 const highlights = [

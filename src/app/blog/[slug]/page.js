@@ -1,9 +1,10 @@
 // src/app/blog/[slug]/page.js
 import { getAllPosts, getPostBySlug } from "@/lib/mdx";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Clock, ArrowLeft, Tag, Calendar, PenSquare } from "lucide-react";
+import { Clock, ArrowLeft, Tag, Calendar, PenSquare, Home, ChevronRight } from "lucide-react";
 
 // ✅ SAFE DATE HELPERS
 function safeISODate(date) {
@@ -32,20 +33,30 @@ export async function generateMetadata({ params }) {
 
   if (!slug) return {};
 
-  const post = getPostBySlug(slug);
+  let post;
+  try {
+    post = getPostBySlug(slug);
+  } catch {
+    return {};
+  }
   if (!post) return {};
+
+  const canonical = `https://www.modifypdf.in/blog/${slug}`;
 
   return {
     title: `${post.title} | ModifyPDF Blog`,
     description: post.excerpt,
+    keywords: [post.tag?.toLowerCase(), "pdf guide", "pdf tutorial", post.title.split(" ").slice(0, 3).join(" ")].filter(Boolean),
     alternates: {
-      canonical: `https://www.modifypdf.in/blog/${slug}`,
+      canonical,
     },
     openGraph: {
       title: `${post.title} — ModifyPDF`,
       description: post.excerpt,
-      url: `https://www.modifypdf.in/blog/${slug}`,
+      url: canonical,
+      siteName: "ModifyPDF",
       type: "article",
+      locale: "en_IN",
       images: [
         {
           url: "/og-image.png",
@@ -54,22 +65,43 @@ export async function generateMetadata({ params }) {
           alt: post.title,
         },
       ],
-      // ✅ SAFE DATE
       publishedTime: safeISODate(post.date),
       authors: [post.author || "ModifyPDF Team"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} — ModifyPDF`,
+      description: post.excerpt,
+      images: ["/og-image.png"],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
   };
 }
 
-function PostJsonLd({ post }) {
+function PostJsonLd({ post, slug }) {
+  const canonical = `https://www.modifypdf.in/blog/${slug}`;
   const schema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
     image: `https://www.modifypdf.in/og-image.png`,
-    // ✅ SAFE DATE
     datePublished: safeISODate(post.date),
+    dateModified: safeISODate(post.date),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonical,
+    },
     author: {
       "@type": "Organization",
       name: post.author || "ModifyPDF",
@@ -93,12 +125,35 @@ function PostJsonLd({ post }) {
   );
 }
 
+function BreadcrumbJsonLd({ post, slug }) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.modifypdf.in" },
+      { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.modifypdf.in/blog" },
+      { "@type": "ListItem", position: 3, name: post.title, item: `https://www.modifypdf.in/blog/${slug}` },
+    ],
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
 export default async function BlogPost({ params }) {
   const { slug } = await params;
 
   if (!slug) return notFound();
 
-  const post = getPostBySlug(slug);
+  let post;
+  try {
+    post = getPostBySlug(slug);
+  } catch {
+    return notFound();
+  }
   if (!post) return notFound();
 
   const allPosts = getAllPosts();
@@ -106,14 +161,30 @@ export default async function BlogPost({ params }) {
 
   return (
     <>
-      <PostJsonLd post={post} />
+      <PostJsonLd post={post} slug={slug} />
+      <BreadcrumbJsonLd post={post} slug={slug} />
 
       <div className="max-w-3xl mx-auto">
+        {/* Breadcrumbs – visible */}
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm text-gray-500 mt-6 sm:mt-0 mb-6">
+          <Link href="/" className="hover:text-red-600 inline-flex items-center gap-1">
+            <Home size={14} /> Home
+          </Link>
+          <ChevronRight size={14} className="text-gray-400" />
+          <Link href="/blog" className="hover:text-red-600">
+            Blog
+          </Link>
+          <ChevronRight size={14} className="text-gray-400" />
+          <span aria-current="page" className="font-semibold text-gray-900 truncate max-w-[160px]">
+            {post.title}
+          </span>
+        </nav>
+
         {/* Back */}
         <Link
           href="/blog"
           className="inline-flex items-center gap-2 text-sm font-medium text-gray-500
-                     hover:text-red-600 transition-colors mb-8 mt-6 sm:mt-0 group"
+                     hover:text-red-600 transition-colors mb-6 group"
         >
           <ArrowLeft
             size={16}
@@ -157,14 +228,14 @@ export default async function BlogPost({ params }) {
           </div>
         </header>
 
-        {/* Content */}
-        <div className="prose prose-base sm:prose-lg max-w-none">
-          <MDXRemote source={post.content} />
-        </div>
+        {/* Content – ensure headings are crawlable + GFM tables */}
+        <article className="prose prose-base sm:prose-lg max-w-none prose-headings:tracking-tight prose-a:text-red-600 hover:prose-a:text-red-700 prose-table:border prose-th:bg-gray-50">
+          <MDXRemote source={post.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+        </article>
 
-        {/* Related */}
+        {/* Related – internal linking helps indexing */}
         {related.length > 0 && (
-          <div className="border-t pt-10 mb-0">
+          <div className="border-t pt-10 mt-12 mb-8">
             <h2 className="text-xl font-bold mb-5">Related Articles</h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -172,10 +243,10 @@ export default async function BlogPost({ params }) {
                 <Link
                   key={p.slug}
                   href={`/blog/${p.slug}`}
-                  className="bg-white border rounded-sm p-5 hover:shadow-md transition"
+                  className="bg-white border rounded-sm p-5 hover:shadow-md hover:border-red-200 transition"
                 >
-                  <h3 className="font-bold text-base mb-2">{p.title}</h3>
-
+                  <h3 className="font-bold text-base mb-2 line-clamp-2">{p.title}</h3>
+                  <p className="text-sm text-gray-500 line-clamp-2">{p.excerpt}</p>
                   <p className="text-sm text-gray-500 flex items-center gap-1.5 mt-3">
                     <Clock size={14} /> {p.readingTime}
                   </p>

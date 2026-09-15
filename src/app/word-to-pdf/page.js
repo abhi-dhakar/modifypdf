@@ -13,34 +13,7 @@ import {
   Smartphone,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Word to PDF - Convert DOCX to PDF Free | ModifyPDF",
-  description:
-    "Convert Word documents (.doc, .docx) to PDF format online for free. No sign-up, no watermark. Preserves formatting perfectly. Coming soon to ModifyPDF.",
-  alternates: {
-    canonical: "https://www.modifypdf.in/word-to-pdf",
-  },
-  openGraph: {
-    title: "Word to PDF - Convert DOCX to PDF Free | ModifyPDF",
-    description:
-      "Convert Word documents to PDF format online for free. No sign-up, no watermark.",
-    url: "https://www.modifypdf.in/word-to-pdf",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "ModifyPDF - Word to PDF Converter",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Word to PDF - Convert DOCX to PDF Free | ModifyPDF",
-    description: "Convert Word documents to PDF format online for free.",
-    images: ["/og-image.png"],
-  },
-};
+
 
 const upcomingFeatures = [
   {
@@ -131,33 +104,9 @@ const alternativeTools = [
   },
 ];
 
-function WordToPdfJsonLd() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "Word to PDF - Convert DOCX to PDF Free",
-    url: "https://www.modifypdf.in/word-to-pdf",
-    description:
-      "Convert Word documents to PDF format online for free. Coming soon to ModifyPDF.",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "ModifyPDF",
-      url: "https://www.modifypdf.in",
-    },
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
-}
-
 export default function WordToPdf() {
   return (
     <>
-      <WordToPdfJsonLd />
 
       <ToolLayout
         title="Word to PDF"

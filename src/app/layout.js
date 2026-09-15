@@ -25,10 +25,11 @@ export const viewport = {
   themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
+  colorScheme: "light",
 };
 
 // ---------------------------------------------------------------------------
-// Metadata
+// Metadata – site-wide defaults (page-level metadata overrides these)
 // ---------------------------------------------------------------------------
 const BASE_URL = "https://www.modifypdf.in";
 
@@ -53,11 +54,19 @@ export const metadata = {
     "jpg to pdf",
     "pdf to jpg",
     "rotate pdf",
+    "lock pdf",
+    "unlock pdf",
+    "add watermark pdf",
     "free pdf tools online",
     "pdf converter",
     "online pdf editor",
     "pdf tools india",
   ],
+
+  authors: [{ name: "ModifyPDF", url: BASE_URL }],
+  creator: "ModifyPDF",
+  publisher: "ModifyPDF",
+  category: "Utilities",
 
   alternates: {
     canonical: BASE_URL,
@@ -90,6 +99,7 @@ export const metadata = {
     title: "ModifyPDF — Free PDF Tools Online",
     description: "Merge, split, compress, convert PDF files for free.",
     images: ["/og-image.png"],
+    creator: "@modifypdf",
   },
 
   robots: {
@@ -109,9 +119,7 @@ export const metadata = {
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
     ],
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
     other: [
       {
         url: "/android-chrome-192x192.png",
@@ -130,7 +138,7 @@ export const metadata = {
 };
 
 // ---------------------------------------------------------------------------
-// JSON-LD Structured Data
+// JSON-LD Structured Data – helps Google understand the site + show sitelinks
 // ---------------------------------------------------------------------------
 const websiteSchema = {
   "@context": "https://schema.org",
@@ -139,6 +147,20 @@ const websiteSchema = {
   url: BASE_URL,
   description:
     "Free online PDF tools. Merge, split, compress, convert, rotate PDF files instantly.",
+  inLanguage: "en-IN",
+  publisher: {
+    "@type": "Organization",
+    name: "ModifyPDF",
+    url: BASE_URL,
+  },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${BASE_URL}/blog?search={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
+  },
 };
 
 const organizationSchema = {
@@ -171,8 +193,6 @@ export default function RootLayout({ children }) {
         Body background:
         - Homepage uses bg-white (handled by the page itself)
         - Tool pages use bg-gray-100 (set by AppShell inner content area)
-        - We set bg-white here as the base so the homepage looks clean
-        - Tool pages override with their own bg-gray-100 on the content div
       */}
       <body className="bg-white text-gray-900">
         <Script id="set-js-class" strategy="beforeInteractive">
@@ -244,7 +264,7 @@ export default function RootLayout({ children }) {
           />
         )}
 
-        {/* JSON-LD */}
+        {/* JSON-LD – Organization + WebSite */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
@@ -256,7 +276,7 @@ export default function RootLayout({ children }) {
           }}
         />
 
-        {/* Skip to main content */}
+        {/* Skip to main content – accessibility + crawlability */}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4
