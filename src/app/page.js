@@ -300,7 +300,7 @@ export default function Home() {
               Every PDF tool
               <br />
               <span className="bg-gradient-to-r from-red-600 to-rose-500 bg-clip-text text-transparent">
-                you'll ever need
+                you&apos;ll ever need
               </span>
             </h1>
 

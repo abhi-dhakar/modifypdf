@@ -382,8 +382,8 @@ export default function PdfToWordPage() {
                     ℹ️
                   </span>
                   <p className="text-sm text-amber-900 leading-relaxed">
-                    <strong>Pro Tip:</strong> For scanned PDFs, use "Image +
-                    Text" mode. Formatted mode is best for standard text PDFs.
+                    <strong>Pro Tip:</strong> For scanned PDFs, use &quot;Image +
+                    Text&quot; mode. Formatted mode is best for standard text PDFs.
                   </p>
                 </div>
               </div>
