@@ -61,107 +61,107 @@ export default function About() {
       name: "Merge PDF",
       path: "/merge-pdf",
       icon: Combine,
-      color: "text-red-600",
-      bg: "bg-red-50",
+      color: "text-nb-coral-deep",
+      bg: "bg-nb-coral",
     },
     {
       name: "Add Watermark",
       path: "/add-watermark",
       icon: Stamp,
-      color: "text-cyan-600",
-      bg: "bg-cyan-50",
+      color: "text-nb-ink",
+      bg: "bg-nb-sky/40",
     },
     {
       name: "Split PDF",
       path: "/split-pdf",
       icon: Scissors,
-      color: "text-purple-600",
-      bg: "bg-purple-50",
+      color: "text-nb-ink",
+      bg: "bg-nb-lilac/40",
     },
     {
       name: "Compress PDF",
       path: "/compress-pdf",
       icon: Archive,
-      color: "text-orange-500",
-      bg: "bg-orange-50",
+      color: "text-nb-ink",
+      bg: "bg-nb-lemon-soft",
     },
     {
       name: "PDF to Word",
       path: "/pdf-to-word",
       icon: FileText,
-      color: "text-green-600",
-      bg: "bg-green-50",
+      color: "text-nb-ink",
+      bg: "bg-nb-mint/40",
     },
     {
       name: "Word to PDF",
       path: "/word-to-pdf",
       icon: FileText,
-      color: "text-indigo-600",
-      bg: "bg-indigo-50",
+      color: "text-nb-ink",
+      bg: "bg-nb-lilac/40",
     },
     {
       name: "JPG to PDF",
       path: "/jpg-to-pdf",
       icon: FileImage,
-      color: "text-pink-500",
-      bg: "bg-pink-50",
+      color: "text-nb-coral-deep",
+      bg: "bg-nb-coral",
     },
     {
       name: "PDF to JPG",
       path: "/pdf-to-jpg",
       icon: FileImage,
-      color: "text-yellow-600",
-      bg: "bg-yellow-50",
+      color: "text-nb-ink",
+      bg: "bg-nb-lemon-soft",
     },
     {
       name: "Rotate PDF",
       path: "/rotate-pdf",
       icon: RotateCw,
-      color: "text-teal-600",
-      bg: "bg-teal-50",
+      color: "text-nb-ink",
+      bg: "bg-nb-mint/40",
     },
     {
       name: "Lock PDF",
       path: "/lock-pdf",
       icon: Lock,
-      color: "text-red-600",
-      bg: "bg-red-50",
+      color: "text-nb-coral-deep",
+      bg: "bg-nb-coral",
     },
     {
       name: "Unlock PDF",
       path: "/unlock-pdf",
       icon: Unlock,
-      color: "text-emerald-600",
-      bg: "bg-emerald-50",
+      color: "text-nb-ink",
+      bg: "bg-nb-mint/40",
     },
   ];
 
   const values = [
     {
       icon: Zap,
-      color: "text-yellow-600",
-      bg: "bg-yellow-50",
+      color: "text-nb-ink",
+      bg: "bg-nb-lemon-soft",
       title: "Fast & Lightweight",
       desc: "Built on Next.js for instant page loads and snappy performance on any device.",
     },
     {
       icon: ShieldCheck,
-      color: "text-green-600",
-      bg: "bg-green-50",
+      color: "text-nb-ink",
+      bg: "bg-nb-mint/40",
       title: "Privacy First",
       desc: "No accounts, no file storage. Your documents are processed securely and deleted.",
     },
     {
       icon: Globe,
-      color: "text-red-600",
-      bg: "bg-red-50",
+      color: "text-nb-coral-deep",
+      bg: "bg-nb-coral",
       title: "Accessible to All",
       desc: "100% free with no hidden limits. Works perfectly on desktop, tablet, and mobile browsers.",
     },
     {
       icon: Heart,
-      color: "text-red-500",
-      bg: "bg-red-50",
+      color: "text-nb-coral-deep",
+      bg: "bg-nb-coral",
       title: "Built with Care",
       desc: "Every tool is designed to be intuitive and reliable — no clutter, no confusion.",
     },
@@ -173,26 +173,27 @@ export default function About() {
       description="Free, fast, and private PDF tools for everyone."
     >
       <div className="max-w-3xl mx-auto text-left">
-        <div className="bg-gradient-to-r from-red-600 to-red-700  p-6 sm:p-10 mb-8 text-white shadow-md">
-          <div className="inline-flex items-center gap-2 bg-white/20 text-white text-sm font-medium px-4 py-1.5 mb-5">
-          Built in India
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+        <div className="nb-noise relative mb-8 border-[3px] border-nb-ink bg-nb-coral-deep p-6 text-nb-cream shadow-nb sm:p-10">
+          <span className="nb-chip nb-chip-cream nb-sticker mb-5">Made in India 🇮🇳</span>
+          <h2 className="mb-4 font-display text-2xl leading-tight tracking-tight text-nb-cream sm:text-3xl">
             PDF tools that just work.
           </h2>
-          <p className="text-red-50 text-base leading-relaxed max-w-xl">
+          <p className="max-w-xl text-base leading-relaxed text-nb-cream/90">
             ModifyPDF was created to give everyone access to powerful PDF tools
             — for free, without sign-ups, without watermarks, and without
             complexity. Just upload, process, and download.
           </p>
         </div>
 
-        <div className="bg-white border border-gray-200 shadow-sm  p-6 sm:p-8 mb-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">The Story</h2>
-          <div className="text-base text-gray-600 leading-relaxed flex flex-col gap-4">
+        <div className="mb-8 border-[3px] border-nb-ink bg-nb-paper p-6 shadow-nb sm:p-8">
+          <p className="nb-kicker mb-3">The story</p>
+          <h2 className="mb-4 font-display text-2xl tracking-tight text-nb-ink">
+            Built by one person, for everyone.
+          </h2>
+          <div className="text-base text-nb-ink-soft leading-relaxed flex flex-col gap-4">
             <p>
               ModifyPDF started as a personal project by{" "}
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-nb-ink">
                 Abhishek Nagar
               </span>
               , frustrated by PDF tools that were slow, required sign-ups, added
@@ -218,18 +219,18 @@ export default function About() {
             return (
               <div
                 key={item.title}
-                className="bg-white border border-gray-200 shadow-sm  p-6 hover:shadow-md transition-shadow flex gap-4 items-start"
+                className="flex items-start gap-4 border-[3px] border-nb-ink bg-nb-paper p-6 shadow-nb-xs transition-all hover:-translate-y-1 hover:shadow-nb"
               >
                 <div
-                  className={`${item.bg} ${item.color} w-12 h-12  flex items-center justify-center shrink-0`}
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center border-[3px] border-nb-ink text-nb-ink ${item.bg}`}
                 >
                   <Icon size={24} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-2">
+                  <h3 className="mb-2 font-display text-lg tracking-tight text-nb-ink">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <p className="text-sm text-nb-ink-soft leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -238,9 +239,11 @@ export default function About() {
           })}
         </div>
 
-        <div className="bg-white border border-gray-200 shadow-sm  p-6 sm:p-8 mb-10">
-          <h2 className="text-xl font-bold text-gray-900 mb-2">All Tools</h2>
-          <p className="text-sm text-gray-500 mb-6">
+        <div className="mb-10 border-[3px] border-nb-ink bg-nb-paper p-6 shadow-nb sm:p-8">
+          <h2 className="mb-2 font-display text-2xl tracking-tight text-nb-ink">
+            Every tool, all free
+          </h2>
+          <p className="text-sm text-nb-ink-soft/75 mb-6">
             11 free PDF tools — more coming soon.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -250,61 +253,57 @@ export default function About() {
                 <Link
                   key={tool.name}
                   href={tool.path}
-                  className="flex flex-col items-center gap-3 p-4  border border-gray-100
-                             hover:border-red-300 hover:bg-red-50/50 hover:shadow-sm transition-all group text-center min-h-[100px]"
+                  className="group flex min-h-[110px] flex-col items-center gap-3 border-2 border-nb-ink bg-nb-paper p-4 text-center transition-all hover:-translate-y-1 hover:bg-nb-lemon hover:shadow-nb"
                 >
                   <div
-                    className={`${tool.bg} ${tool.color} w-12 h-12  flex items-center justify-center`}
+                    className={`flex h-12 w-12 items-center justify-center border-2 border-nb-ink text-nb-ink transition-transform group-hover:-rotate-6 ${tool.bg}`}
                   >
                     <Icon size={24} />
                   </div>
-                  <span className="text-sm font-semibold text-gray-800 group-hover:text-red-600 transition-colors">
-                    {tool.name}
-                  </span>
+                  <span className="text-sm font-bold text-nb-ink">{tool.name}</span>
                 </Link>
               );
             })}
           </div>
         </div>
 
-        <div className="bg-gray-900  p-6 sm:p-8 mb-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+        <div className="mb-10 flex flex-col items-center justify-between gap-6 border-[3px] border-nb-ink bg-nb-ink p-6 text-center shadow-nb sm:flex-row sm:p-8 sm:text-left">
           <div>
-            <h3 className="text-lg font-bold text-white mb-2">
+            <h3 className="mb-2 font-display text-xl tracking-tight text-nb-cream">
               Have feedback or a suggestion?
             </h3>
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-nb-cream/70">
               We read every message. Help us make ModifyPDF better.
             </p>
           </div>
           <Link
             href="/contact"
-            className="shrink-0 flex items-center justify-center gap-2 bg-red-600 text-white text-base
-                       font-bold px-6 py-3  hover:bg-red-500 transition-colors min-h-[48px] w-full sm:w-auto touch-manipulation"
+            className="nb-btn nb-btn-yellow w-full shrink-0 touch-manipulation sm:w-auto"
           >
-            Contact Us <ArrowRight size={18} />
+            Contact us <ArrowRight size={17} strokeWidth={3} aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left pb-8">
-          <p className="text-sm text-gray-500 font-medium">
+        <div className="flex flex-col items-center justify-between gap-4 border-t-2 border-dashed border-nb-ink/40 pb-8 pt-6 text-center sm:flex-row sm:text-left">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-nb-ink-soft/75">
             © {new Date().getFullYear()} ModifyPDF by Abhishek Nagar.
           </p>
-          <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 text-sm text-gray-500 font-medium">
+          <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-[11px] font-bold uppercase tracking-wider text-nb-ink-soft/75 sm:gap-6">
             <Link
               href="/privacy-policy"
-              className="hover:text-red-600 transition-colors py-2"
+              className="hover:text-nb-coral-deep transition-colors py-2"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms"
-              className="hover:text-red-600 transition-colors py-2"
+              className="hover:text-nb-coral-deep transition-colors py-2"
             >
               Terms of Service
             </Link>
             <Link
               href="/contact"
-              className="hover:text-red-600 transition-colors py-2"
+              className="hover:text-nb-coral-deep transition-colors py-2"
             >
               Contact
             </Link>

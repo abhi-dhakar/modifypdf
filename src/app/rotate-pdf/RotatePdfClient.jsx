@@ -83,28 +83,18 @@ export default function RotatePdfPage() {
       {hasFile && (
         <>
           <div
-            className={`
-              fixed right-0 z-40
-              bg-white/95 backdrop-blur-md
-              border-b border-gray-200 shadow-sm
-              flex items-center
-              px-3 sm:px-5
-              transition-[left] duration-300 ease-in-out
-              top-[56px] left-0
-              md:top-0
-              ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
-            `}
+            className={`fixed right-0 z-40 bg-nb-cream/95 backdrop-blur border-b-[3px] border-nb-ink shadow-nb-sm flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
               {/* Left: file info */}
               <div className="flex items-center gap-2 min-w-0">
                 <span
-                  className="inline-flex items-center justify-center w-6 h-6  bg-[#53629E] text-white text-[10px] font-black shrink-0"
+                  className="inline-flex items-center justify-center w-6 h-6 bg-nb-lilac text-nb-ink text-[10px] font-black shrink-0"
                   aria-hidden="true"
                 >
                   {rotatedCount}
                 </span>
-                <span className="text-xs sm:text-sm font-semibold text-gray-700 truncate">
+                <span className="text-xs sm:text-sm font-semibold text-nb-ink-soft truncate">
                   <span className="hidden sm:inline">
                     {rotatedCount > 0
                       ? `${rotatedCount} page${rotatedCount !== 1 ? "s" : ""} rotated`
@@ -123,20 +113,7 @@ export default function RotatePdfPage() {
                 <button
                   onClick={handleRotate}
                   disabled={isLoading || !canApply}
-                  className={`
-                    flex items-center gap-1.5
-                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px] 
-                    font-bold text-xs sm:text-sm text-white
-                    transition-all shadow-sm
-                    focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#53629E]
-                    ${
-                      !canApply
-                        ? "bg-gray-300 cursor-not-allowed"
-                        : isLoading
-                          ? "bg-[#53629E]/50 cursor-wait"
-                          : "bg-[#53629E] hover:bg-[#3a4a7d] active:scale-[0.98]"
-                    }
-                  `}
+                  className={`nb-btn nb-btn-sm ${!canApply ? "cursor-not-allowed border-dashed bg-nb-paper text-nb-ink/40 shadow-none" : isLoading ? "cursor-wait bg-nb-lemon-soft" : "bg-nb-lemon hover:bg-nb-ink hover:text-nb-cream"}`}
                   title={
                     !canApply ? "Rotate at least one page first" : undefined
                   }
@@ -164,11 +141,7 @@ export default function RotatePdfPage() {
 
                 <button
                   onClick={removeFile}
-                  className="
-                    text-gray-400 hover:text-red-500
-                    transition-colors min-h-[34px] px-1.5
-                    focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400 rounded
-                  "
+                  className="text-nb-ink-soft/65 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1.5 focus-visible:outline-none"
                   aria-label="Remove file and start over"
                 >
                   <X size={16} aria-hidden="true" />
@@ -191,13 +164,13 @@ export default function RotatePdfPage() {
           {error && (
             <div
               role="alert"
-              className="mb-4 flex items-center gap-3  border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral px-4 py-3 text-sm text-nb-cream"
             >
               <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
               <span className="flex-1">{error}</span>
               <button
                 onClick={() => setError(null)}
-                className="text-red-400 hover:text-red-600 font-bold text-lg"
+                className="text-nb-coral-deep hover:text-nb-coral-deep font-bold text-lg"
                 aria-label="Dismiss"
               >
                 ×
@@ -208,18 +181,7 @@ export default function RotatePdfPage() {
           {!hasFile && (
             <div
               {...getRootProps()}
-              className={`
-                border-1 border-dashed  cursor-pointer
-                p-10 sm:p-16 lg:p-20
-                text-center flex flex-col items-center justify-center
-                transition-colors duration-200 min-h-[280px]
-                focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#53629E]
-                ${
-                  isDragActive
-                    ? "border-[#53629E] bg-indigo-50"
-                    : "border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100"
-                }
-              `}
+              className={`border-[3px] border-dashed border-nb-ink cursor-pointer p-10 sm:p-16 lg:p-20 text-center flex flex-col items-center justify-center transition-colors duration-200 min-h-[280px] focus-visible:outline-none ${ isDragActive ? "border-nb-ink bg-nb-lilac/40" : "border-nb-ink bg-nb-cream hover:-translate-y-0.5 hover:bg-nb-cream-deep hover:shadow-nb" }`}
             >
               <input
                 {...getInputProps()}
@@ -227,28 +189,24 @@ export default function RotatePdfPage() {
               />
 
               <div
-                className="w-16 h-16 bg-white border border-gray-200 text-[#53629E]  flex items-center justify-center mb-5 shadow-sm"
+                className="-rotate-3 mb-6 flex h-16 w-16 items-center justify-center border-[3px] border-nb-ink bg-nb-lemon text-nb-ink shadow-nb-sm"
                 aria-hidden="true"
               >
                 <UploadCloud size={30} strokeWidth={1.5} />
               </div>
 
-              <p className="font-bold text-lg sm:text-xl text-gray-900 mb-2">
+              <p className="font-display text-xl tracking-tight text-nb-ink sm:text-2xl">
                 {isDragActive
                   ? "Drop your PDF here"
                   : "Drag & drop a PDF file here"}
               </p>
-              <p className="text-gray-500 text-sm sm:text-base mb-8">
+              <p className="text-nb-ink-soft/75 text-sm sm:text-base mb-8">
                 or click the button below to browse
               </p>
 
               <button
                 type="button"
-                className="
-                  bg-[#53629E] text-white px-8 py-3  text-sm sm:text-base
-                  font-bold shadow-md min-h-[48px] flex items-center gap-2
-                  pointer-events-none select-none
-                "
+                className="bg-nb-lilac text-nb-ink px-8 py-3 text-sm sm:text-base font-bold shadow-nb min-h-[48px] flex items-center gap-2 pointer-events-none select-none"
                 aria-hidden="true"
                 tabIndex={-1}
               >
@@ -259,15 +217,15 @@ export default function RotatePdfPage() {
 
           {hasFile && (
             <div className="space-y-4">
-              <div className="bg-indigo-50/50 border border-indigo-100  px-4 py-3">
-                <p className="text-sm text-indigo-700 font-medium">
+              <div className="bg-nb-lilac/25 border-2 border-nb-ink px-4 py-3">
+                <p className="text-sm text-nb-ink font-medium">
                   Use the rotate buttons on each page, or use{" "}
                   <strong>All Left / All Right</strong> to rotate every page at
                   once.
                 </p>
               </div>
 
-              <div className="bg-white border border-gray-200 shadow-sm  p-4 sm:p-5">
+              <div className="bg-nb-paper border-2 border-nb-ink shadow-nb-sm p-4 sm:p-5">
                 <RotatePageSelector
                   file={file}
                   rotations={rotations}

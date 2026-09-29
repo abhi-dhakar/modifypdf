@@ -6,7 +6,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
  * @param {string}    title        — Page h1 heading
  * @param {string}    description  — Subtitle below the heading
  * @param {boolean}   hideHeader   — When true, hides title + description
- * @param {boolean}   noCard       — When true, removes the white card wrapper
+ * @param {boolean}   noCard       — When true, removes the paper card wrapper
  * @param {string}    breadcrumbLabel — Label used for breadcrumb last item (defaults to title)
  * @param {ReactNode} children     — Tool content
  */
@@ -23,13 +23,13 @@ const TITLE_TO_PATH = {
   "Lock PDF": "/lock-pdf",
   "Unlock PDF": "/unlock-pdf",
   "About ModifyPDF": "/about",
-  "About": "/about",
-  "Contact": "/contact",
+  About: "/about",
+  Contact: "/contact",
   "Contact Us": "/contact",
   "Privacy Policy": "/privacy-policy",
   "Terms of Service": "/terms",
-  "Terms": "/terms",
-  "Blog": "/blog",
+  Terms: "/terms",
+  Blog: "/blog",
 };
 
 export default function ToolLayout({
@@ -42,23 +42,26 @@ export default function ToolLayout({
   breadcrumbPath,
 }) {
   const crumbName = breadcrumbLabel || title;
-  const crumbPath = breadcrumbPath || TITLE_TO_PATH[title] || `/${crumbName.toLowerCase().replace(/\s+/g, "-")}`;
+  const crumbPath =
+    breadcrumbPath ||
+    TITLE_TO_PATH[title] ||
+    `/${crumbName.toLowerCase().replace(/\s+/g, "-")}`;
 
   return (
-    <div className="max-w-5xl mx-auto w-full">
+    <div className="mx-auto w-full max-w-5xl">
       {/* Breadcrumbs – visible + JSON-LD for SEO */}
       {!hideHeader && crumbName && (
         <Breadcrumbs items={[{ name: crumbName, href: crumbPath }]} />
       )}
-      {/* Fallback breadcrumb when header hidden (tool active state) still show minimal trail for crawlers via hidden? No need */}
 
       {/* Heading */}
       {!hideHeader && (
-        <div className="text-center sm:text-left mb-6 sm:mb-8 mt-0">
-          <h1 className="text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight mb-2 sm:mb-3">
+        <div className="mb-6 mt-1 sm:mb-8">
+          <p className="nb-kicker mb-3">Free PDF tool</p>
+          <h1 className="text-[34px] leading-[0.98] tracking-[-0.03em] text-nb-ink sm:text-[52px]">
             {title}
           </h1>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto sm:mx-0 leading-relaxed px-1 sm:px-0">
+          <p className="mt-3 max-w-2xl text-base leading-7 text-nb-ink-soft sm:text-lg">
             {description}
           </p>
         </div>
@@ -69,11 +72,7 @@ export default function ToolLayout({
         <div className="w-full">{children}</div>
       ) : (
         <div
-          className="
-            bg-white sm:border border-gray-200 sm:shadow-sm
-            px-2 py-5 sm:p-8 lg:p-12
-            overflow-x-hidden w-full
-          "
+          className="w-full overflow-x-hidden bg-nb-paper px-2 py-5 sm:border-[3px] sm:border-nb-ink sm:p-8 sm:shadow-nb lg:p-10"
         >
           {children}
         </div>

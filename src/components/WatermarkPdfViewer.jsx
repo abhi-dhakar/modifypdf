@@ -11,7 +11,7 @@ export default function WatermarkPdfViewer({ previewUrl, numPages, setNumPages, 
   if (!previewUrl) {
     return (
       <div className="flex items-center justify-center h-full">
-        <Loader2 size={32} className="animate-spin text-gray-300" />
+        <Loader2 size={32} className="animate-spin text-nb-ink-soft/45" />
       </div>
     );
   }
@@ -22,10 +22,10 @@ export default function WatermarkPdfViewer({ previewUrl, numPages, setNumPages, 
         file={previewUrl}
         onLoadSuccess={({ numPages }) => setNumPages(numPages)}
         loading={
-          <div className="flex flex-col items-center gap-3 text-gray-500 my-20">
+          <div className="flex flex-col items-center gap-3 text-nb-ink-soft/75 my-20">
             <Loader2
               size={24}
-              className="animate-spin text-cyan-600"
+              className="animate-spin text-nb-ink"
             />
             <span className="text-sm font-medium">
               Loading document...
@@ -41,7 +41,7 @@ export default function WatermarkPdfViewer({ previewUrl, numPages, setNumPages, 
               className="relative mb-6 group transition-all duration-300 ease-in-out"
             >
               {/* Page Number Indicator */}
-              <div className="absolute -left-12 top-0 text-[10px] font-bold text-gray-400 hidden sm:block">
+              <div className="absolute -left-12 top-0 hidden font-mono text-[11px] font-bold text-nb-ink-soft/70 sm:block">
                 {index + 1}
               </div>
 
@@ -50,7 +50,7 @@ export default function WatermarkPdfViewer({ previewUrl, numPages, setNumPages, 
                 renderTextLayer={false}
                 renderAnnotationLayer={false}
                 scale={zoom}
-                className="shadow-md transition-shadow group-hover:shadow-xl"
+                className="transition-shadow group-hover:shadow-nb"
               />
             </div>
           ))}

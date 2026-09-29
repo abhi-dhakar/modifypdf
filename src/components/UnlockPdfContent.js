@@ -187,28 +187,18 @@ export default function UnlockPdfContent() {
       {step === 2 && file && (
         <>
           <div
-            className={`
-              fixed right-0 z-40
-              bg-white/95 backdrop-blur-md
-              border-b border-gray-200 shadow-sm
-              flex items-center
-              px-3 sm:px-5
-              transition-[left] duration-300 ease-in-out
-              top-[56px] left-0
-              md:top-0
-              ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
-            `}
+            className={`fixed right-0 z-40 bg-nb-cream/95 backdrop-blur border-b-[3px] border-nb-ink shadow-nb-sm flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
               {/* Left: file info */}
               <div className="flex items-center gap-2 min-w-0">
                 <div
-                  className="w-6 h-6 bg-emerald-100  flex items-center justify-center shrink-0"
+                  className="w-6 h-6 bg-nb-mint/40 flex items-center justify-center shrink-0"
                   aria-hidden="true"
                 >
-                  <Unlock size={12} className="text-emerald-600" />
+                  <Unlock size={12} className="text-nb-ink" />
                 </div>
-                <span className="text-xs sm:text-sm font-semibold text-gray-700 truncate">
+                <span className="text-xs sm:text-sm font-semibold text-nb-ink-soft truncate">
                   {file.name}
                 </span>
               </div>
@@ -218,20 +208,7 @@ export default function UnlockPdfContent() {
                 <button
                   onClick={handleUnlock}
                   disabled={!canUnlock}
-                  className={`
-                    flex items-center gap-1.5
-                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px]
-                    font-bold text-xs sm:text-sm text-white
-                    transition-all shadow-sm
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400
-                    ${
-                      !password
-                        ? "bg-gray-300 cursor-not-allowed"
-                        : isProcessing
-                          ? "bg-emerald-300 cursor-wait"
-                          : "bg-[#16a34a] hover:bg-emerald-700 active:scale-[0.98]"
-                    }
-                  `}
+                  className={`nb-btn nb-btn-sm ${!password ? "cursor-not-allowed border-dashed bg-nb-paper text-nb-ink/40 shadow-none" : isProcessing ? "cursor-wait bg-nb-lemon-soft" : "bg-nb-lemon hover:bg-nb-ink hover:text-nb-cream"}`}
                   title={!password ? "Enter the password first" : undefined}
                 >
                   {isProcessing ? (
@@ -253,11 +230,7 @@ export default function UnlockPdfContent() {
 
                 <button
                   onClick={reset}
-                  className="
-                    text-gray-400 hover:text-red-500
-                    transition-colors min-h-[34px] px-1.5
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded
-                  "
+                  className="text-nb-ink-soft/65 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1.5 focus-visible:outline-none"
                   aria-label="Remove file and start over"
                 >
                   <X size={16} aria-hidden="true" />
@@ -275,42 +248,27 @@ export default function UnlockPdfContent() {
       {step === 1 && (
         <div
           {...getRootProps()}
-          className={`
-            border-2 border-dashed  cursor-pointer
-            p-10 sm:p-16 lg:p-20
-            text-center flex flex-col items-center justify-center
-            transition-colors duration-200 min-h-[300px]
-            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400
-            ${
-              isDragActive
-                ? "border-[#16a34a] bg-emerald-50"
-                : "border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100"
-            }
-          `}
+          className={`border-[3px] border-dashed cursor-pointer p-10 sm:p-16 lg:p-20 text-center flex flex-col items-center justify-center transition-colors duration-200 min-h-[300px] focus-visible:outline-none ${ isDragActive ? "border-[#16a34a] bg-nb-mint/40" : "border-nb-ink bg-nb-cream hover:-translate-y-0.5 hover:bg-nb-cream-deep hover:shadow-nb" }`}
         >
           <input {...getInputProps()} aria-label="Upload protected PDF file" />
 
           <div
-            className="w-20 h-20 bg-white border border-gray-200 text-[#16a34a]  flex items-center justify-center mb-6 shadow-sm"
+            className="-rotate-3 mb-6 flex h-20 w-20 items-center justify-center border-[3px] border-nb-ink bg-nb-lemon text-nb-ink shadow-nb-sm"
             aria-hidden="true"
           >
             <Unlock size={36} strokeWidth={2} />
           </div>
 
-          <h3 className="font-bold text-xl sm:text-2xl text-gray-900 mb-2">
+          <h3 className="font-bold text-xl sm:text-2xl text-nb-ink mb-2">
             Select protected PDF
           </h3>
-          <p className="text-gray-500 text-base mb-6">
+          <p className="text-nb-ink-soft/75 text-base mb-6">
             Drag and drop your PDF here, or click to browse
           </p>
 
           <button
             type="button"
-            className="
-              bg-[#16a34a] text-white px-8 py-3  text-base
-              font-bold shadow-md min-h-[54px] flex items-center gap-2
-              pointer-events-none select-none
-            "
+            className="pointer-events-none flex min-h-[54px] select-none items-center gap-2 border-[3px] border-nb-ink bg-nb-lemon px-8 py-3 font-display text-base tracking-tight text-nb-ink shadow-nb"
             aria-hidden="true"
             tabIndex={-1}
           >
@@ -321,7 +279,7 @@ export default function UnlockPdfContent() {
           {error && (
             <div
               role="alert"
-              className="mt-6 p-4 bg-red-50 border border-red-200  text-sm font-medium text-red-700 flex items-center justify-center gap-2"
+              className="mt-6 p-4 bg-nb-coral border-2 border-nb-ink text-sm font-medium text-nb-cream flex items-center justify-center gap-2"
             >
               <AlertCircle size={18} aria-hidden="true" /> {error}
             </div>
@@ -333,28 +291,28 @@ export default function UnlockPdfContent() {
       {step === 2 && (
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 items-start">
           {/* Left: form */}
-          <div className="bg-white border border-gray-200  p-6 sm:p-8 shadow-sm">
+          <div className="bg-nb-paper border-2 border-nb-ink p-6 sm:p-8 shadow-nb-sm">
             {/* File info */}
-            <div className="flex items-center gap-4 bg-emerald-50 border border-emerald-100  p-4 sm:p-5 mb-6">
+            <div className="flex items-center gap-4 bg-nb-mint/40 border-2 border-nb-ink p-4 sm:p-5 mb-6">
               <div
-                className="w-12 h-12 bg-white border border-emerald-200 text-[#16a34a]  flex items-center justify-center shrink-0 shadow-sm"
+                className="w-12 h-12 bg-nb-paper border-2 border-nb-ink text-nb-ink flex items-center justify-center shrink-0 shadow-nb-sm"
                 aria-hidden="true"
               >
                 <FileIcon size={24} />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="font-bold text-gray-900 text-base truncate">
+                <p className="font-bold text-nb-ink text-base truncate">
                   {file?.name}
                 </p>
-                <p className="text-sm text-gray-500">Protected PDF</p>
+                <p className="text-sm text-nb-ink-soft/75">Protected PDF</p>
               </div>
             </div>
 
             {/* Warning */}
-            <div className="bg-yellow-50 text-yellow-800 p-4  text-sm font-medium mb-6 flex gap-3 items-start border border-yellow-200">
+            <div className="mb-6 flex items-start gap-3 border-[3px] border-nb-ink bg-nb-lemon-soft p-4 text-sm font-medium text-nb-ink">
               <Unlock
                 size={18}
-                className="shrink-0 text-yellow-600 mt-0.5"
+                className="mt-0.5 shrink-0 text-nb-ink"
                 aria-hidden="true"
               />
               <span>
@@ -367,7 +325,7 @@ export default function UnlockPdfContent() {
             <div className="mb-6">
               <label
                 htmlFor="unlock-password"
-                className="block text-sm font-bold text-gray-800 mb-2"
+                className="block text-sm font-bold text-nb-ink mb-2"
               >
                 Enter Current Password
               </label>
@@ -381,18 +339,12 @@ export default function UnlockPdfContent() {
                     if (error) setError(null);
                   }}
                   placeholder="Enter the document password"
-                  className={`
-                    w-full border  px-4 py-3
-                    min-h-[54px] text-base font-medium text-gray-900
-                    focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500
-                    outline-none transition-all shadow-sm pr-12
-                    ${error ? "border-red-400 bg-red-50" : "border-gray-300"}
-                  `}
+                  className={`w-full border-2 px-4 py-3 min-h-[54px] text-base font-medium text-nb-ink focus:border-nb-ink outline-none transition-all shadow-nb-sm pr-12 ${error ? "border-nb-ink bg-nb-coral" : "border-nb-ink"}`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-nb-ink-soft/65 hover:text-nb-ink-soft p-1"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? (
@@ -407,7 +359,7 @@ export default function UnlockPdfContent() {
               {error && (
                 <div
                   role="alert"
-                  className="flex items-center gap-1.5 text-red-600 text-sm font-bold mt-2"
+                  className="flex items-center gap-1.5 text-nb-coral-deep text-sm font-bold mt-2"
                 >
                   <AlertCircle size={15} aria-hidden="true" /> {error}
                 </div>
@@ -423,14 +375,14 @@ export default function UnlockPdfContent() {
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-label="Unlock progress"
-                  className="w-full bg-gray-100  h-2.5 overflow-hidden"
+                  className="w-full bg-nb-cream-deep h-2.5 overflow-hidden"
                 >
                   <div
-                    className="bg-[#16a34a] h-full  transition-all duration-300"
+                    className="h-full border-r-2 border-nb-ink bg-nb-lemon transition-all duration-300"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
-                <p className="text-xs text-gray-400 mt-1 text-right">
+                <p className="text-xs text-nb-ink-soft/65 mt-1 text-right">
                   {progress}%
                 </p>
               </div>
@@ -440,18 +392,7 @@ export default function UnlockPdfContent() {
             <button
               onClick={handleUnlock}
               disabled={!canUnlock}
-              className={`
-                w-full text-white py-4 
-                flex justify-center items-center gap-2
-                font-bold text-lg transition-all
-                active:scale-[0.98] min-h-[60px] touch-manipulation
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400
-                ${
-                  !password || isProcessing
-                    ? "bg-gray-300 text-gray-500 cursor-not-allowed shadow-none"
-                    : "bg-[#16a34a] hover:bg-emerald-700 shadow-lg shadow-emerald-600/20"
-                }
-              `}
+              className={`nb-btn nb-btn-lg w-full py-4 text-lg min-h-[60px] touch-manipulation focus-visible:outline-none ${ !password || isProcessing ? "bg-nb-ink/25 text-nb-ink-soft/75 cursor-not-allowed shadow-none" : "bg-nb-lemon hover:bg-nb-mint shadow-nb" }`}
             >
               {isProcessing ? (
                 <>
@@ -473,9 +414,9 @@ export default function UnlockPdfContent() {
 
           {/* Right: ad panel */}
           <div className="lg:sticky lg:top-6">
-            <div className="bg-white border border-gray-200  shadow-sm overflow-hidden">
-              <div className="px-4 py-3 border-b border-gray-200 bg-gray-50">
-                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+            <div className="bg-nb-paper border-2 border-nb-ink shadow-nb-sm overflow-hidden">
+              <div className="px-4 py-3 border-b-[3px] border-nb-ink bg-nb-cream">
+                <span className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider">
                   Sponsored
                 </span>
               </div>
@@ -484,10 +425,10 @@ export default function UnlockPdfContent() {
                 {isProcessing ? (
                   <>
                     <div className="mb-4">
-                      <p className="text-sm font-bold text-gray-900 mb-1">
+                      <p className="text-sm font-bold text-nb-ink mb-1">
                         Unlocking your PDF…
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-nb-ink-soft/75">
                         Please wait while protection is being removed.
                       </p>
                     </div>
@@ -497,28 +438,28 @@ export default function UnlockPdfContent() {
                       aria-valuemin={0}
                       aria-valuemax={100}
                       aria-label="Processing progress"
-                      className="w-full bg-gray-100  h-2 overflow-hidden mb-4"
+                      className="w-full bg-nb-cream-deep h-2 overflow-hidden mb-4"
                     >
                       <div
-                        className="bg-emerald-600 h-full  transition-all duration-500"
+                        className="bg-nb-mint h-full transition-all duration-500"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
                     <div
-                      className="bg-gray-50 border border-dashed border-gray-200  p-10 text-center min-h-[260px] flex items-center justify-center"
+                      className="bg-nb-cream border-[3px] border-dashed border-nb-ink p-10 text-center min-h-[260px] flex items-center justify-center"
                       aria-hidden="true"
                     >
-                      <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">
+                      <p className="text-xs text-nb-ink-soft/65 font-bold uppercase tracking-wider">
                         Advertisement
                       </p>
                     </div>
                   </>
                 ) : (
                   <div
-                    className="bg-gray-50 border border-dashed border-gray-200  p-10 text-center min-h-[320px] flex items-center justify-center"
+                    className="bg-nb-cream border-[3px] border-dashed border-nb-ink p-10 text-center min-h-[320px] flex items-center justify-center"
                     aria-hidden="true"
                   >
-                    <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">
+                    <p className="text-xs text-nb-ink-soft/65 font-bold uppercase tracking-wider">
                       Advertisement
                     </p>
                   </div>
@@ -533,30 +474,23 @@ export default function UnlockPdfContent() {
       {step === 3 && (
         <div className="max-w-md mx-auto text-center">
           <div
-            className="w-24 h-24 mx-auto mb-6  bg-emerald-50 text-emerald-500 flex items-center justify-center shadow-inner border border-emerald-100"
+            className="w-24 h-24 mx-auto mb-6 bg-nb-mint/40 text-nb-ink flex items-center justify-center shadow-none border-2 border-nb-ink"
             aria-hidden="true"
           >
             <Check size={48} strokeWidth={3} />
           </div>
 
-          <h2 className="text-3xl font-extrabold text-gray-900 mb-3">
+          <h2 className="text-3xl font-extrabold text-nb-ink mb-3">
             Unlocked Successfully! 🔓
           </h2>
-          <p className="text-base text-gray-600 mb-8">
+          <p className="text-base text-nb-ink-soft mb-8">
             Your PDF has been decrypted. It is now a standard file with no
             restrictions.
           </p>
 
           <button
             onClick={handleDownload}
-            className="
-              w-full bg-[#16a34a] hover:bg-emerald-700 text-white
-              py-4  mb-4
-              flex justify-center items-center gap-2
-              font-bold text-lg shadow-lg shadow-emerald-600/20
-              transition-all active:scale-[0.98] min-h-[60px] touch-manipulation
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400
-            "
+            className="nb-btn nb-btn-yellow nb-btn-lg mb-4 w-full py-4 text-lg shadow-nb transition-all active:scale-[0.98] min-h-[60px] touch-manipulation focus-visible:outline-none"
           >
             <Download size={22} aria-hidden="true" />
             Download Unlocked PDF
@@ -564,13 +498,7 @@ export default function UnlockPdfContent() {
 
           <button
             onClick={reset}
-            className="
-              inline-flex items-center justify-center gap-2 w-full
-              text-gray-700 bg-gray-50 hover:bg-gray-100
-              py-3  font-bold transition-colors
-              min-h-[54px] touch-manipulation border border-gray-200
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400
-            "
+            className="inline-flex items-center justify-center gap-2 w-full text-nb-ink-soft bg-nb-cream hover:bg-nb-cream-deep py-3 font-bold transition-colors min-h-[54px] touch-manipulation border-2 border-nb-ink focus-visible:outline-none"
           >
             <ArrowLeft size={18} aria-hidden="true" />
             Unlock another PDF

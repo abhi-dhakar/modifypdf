@@ -39,8 +39,10 @@ export default function PdfPreview({ file }) {
 
   if (error) {
     return (
-      <div className="w-full h-24 sm:h-32 bg-red-50 border border-red-200 flex items-center justify-center">
-        <p className="text-red-500 text-xs">Preview failed</p>
+      <div className="flex h-24 w-full items-center justify-center border-2 border-nb-ink bg-nb-coral/40 sm:h-32">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-nb-ink">
+          Preview unavailable
+        </p>
       </div>
     );
   }
@@ -58,8 +60,10 @@ export default function PdfPreview({ file }) {
           setError(err);
         }}
         loading={
-          <div className="w-full h-24 sm:h-32 bg-gray-100 animate-pulse flex items-center justify-center">
-            <span className="text-gray-400 text-xs">Loading...</span>
+          <div className="flex h-24 w-full animate-pulse items-center justify-center border-2 border-nb-ink bg-nb-cream-deep sm:h-32">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-nb-ink-soft/70">
+              Loading…
+            </span>
           </div>
         }
       >
@@ -72,7 +76,7 @@ export default function PdfPreview({ file }) {
       </Document>
 
       {numPages && (
-        <p className="text-xs text-gray-400 mt-1">
+        <p className="mt-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-nb-ink-soft/70">
           {numPages} {numPages === 1 ? "page" : "pages"}
         </p>
       )}

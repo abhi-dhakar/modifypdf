@@ -163,30 +163,30 @@ export default function ProcessingClient() {
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-56px)] md:min-h-screen flex items-center justify-center py-4">
-      <div className="w-full ">
+      <div className="w-full">
         {/* Processing card */}
-        <div className="bg-white border border-gray-200 shadow-sm p-5 sm:p-8 flex flex-col items-center justify-center text-center">
+        <div className="flex flex-col items-center justify-center border-[3px] border-nb-ink bg-nb-paper p-5 text-center shadow-nb sm:p-8">
           <div className="flex justify-center mb-4 sm:mb-6" aria-hidden="true">
             {isError ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50 flex items-center justify-center">
-                <AlertCircle size={36} className="text-red-500" />
+              <div className="flex h-16 w-16 items-center justify-center border-[3px] border-nb-ink bg-nb-coral shadow-nb-sm sm:h-20 sm:w-20">
+                <AlertCircle size={36} strokeWidth={2.4} className="text-nb-ink" />
               </div>
             ) : isLoading ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50 flex items-center justify-center">
-                <Loader2 size={36} className="text-primary animate-spin" />
+              <div className="flex h-16 w-16 items-center justify-center border-[3px] border-nb-ink bg-nb-coral shadow-nb-sm sm:h-20 sm:w-20">
+                <Loader2 size={36} strokeWidth={2.4} className="animate-spin text-nb-ink" />
               </div>
             ) : stats?.couldNotCompress ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50 flex items-center justify-center">
-                <Info size={36} className="text-red-300" />
+              <div className="flex h-16 w-16 items-center justify-center border-[3px] border-nb-ink bg-nb-coral shadow-nb-sm sm:h-20 sm:w-20">
+                <Info size={36} className="text-nb-coral-deep" />
               </div>
             ) : (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50 flex items-center justify-center">
-                <CheckCircle size={36} className="text-primary" />
+              <div className="flex h-16 w-16 items-center justify-center border-[3px] border-nb-ink bg-nb-coral shadow-nb-sm sm:h-20 sm:w-20">
+                <CheckCircle size={36} strokeWidth={2.4} className="text-nb-ink" />
               </div>
             )}
           </div>
 
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-gray-900 mb-2 sm:mb-3">
+          <h1 className="mb-2 font-display text-2xl leading-tight tracking-tight text-nb-ink sm:mb-3 sm:text-3xl">
             {isError
               ? "Compression Failed"
               : isLoading
@@ -197,7 +197,7 @@ export default function ProcessingClient() {
           </h1>
 
           <p
-            className="text-sm sm:text-base text-gray-600 mb-5 sm:mb-6"
+            className="text-sm sm:text-base text-nb-ink-soft mb-5 sm:mb-6"
             aria-live="polite"
             aria-atomic="true"
           >
@@ -218,16 +218,16 @@ export default function ProcessingClient() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="Compression progress"
-                className="w-full bg-gray-100 h-2.5 sm:h-3.5 overflow-hidden shadow-inner"
+                className="w-full bg-nb-cream-deep h-2.5 sm:h-3.5 overflow-hidden shadow-none"
               >
                 <div
-                  className="bg-primary h-full transition-all duration-300 ease-out"
+                  className="h-full border-r-2 border-nb-ink bg-nb-lemon transition-all duration-500 ease-out"
                   style={{ width: `${progress}%` }}
                 />
               </div>
               <div className="flex justify-between items-center mt-1.5 px-0.5">
-                <p className="text-xs font-bold text-gray-400">Processing…</p>
-                <p className="text-xs sm:text-sm font-bold text-gray-900">
+                <p className="text-xs font-bold text-nb-ink-soft/65">Processing…</p>
+                <p className="text-xs sm:text-sm font-bold text-nb-ink">
                   {progress}%
                 </p>
               </div>
@@ -236,29 +236,29 @@ export default function ProcessingClient() {
 
           {/* Stats */}
           {stats && isReady && (
-            <div className="w-full bg-gray-50 border border-gray-200 p-4 sm:p-6 mb-5">
-              <div className="grid grid-cols-3 gap-3 text-center divide-x divide-gray-200">
+            <div className="w-full bg-nb-cream border-2 border-nb-ink p-4 sm:p-6 mb-5">
+              <div className="grid grid-cols-3 gap-3 text-center divide-x divide-nb-ink">
                 <div>
-                  <p className="text-[10px] font-bold text-gray-400 uppercase mb-1">
+                  <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase mb-1">
                     Original
                   </p>
-                  <p className="text-sm sm:text-lg font-bold text-gray-900">
+                  <p className="text-sm sm:text-lg font-bold text-nb-ink">
                     {formatSize(stats.originalSize)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-gray-400 uppercase mb-1">
+                  <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase mb-1">
                     Reduced
                   </p>
-                  <p className="text-sm sm:text-lg font-bold text-primary">
+                  <p className="text-sm sm:text-lg font-bold text-nb-coral-deep">
                     {stats.reduction}%
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-gray-400 uppercase mb-1">
+                  <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase mb-1">
                     New Size
                   </p>
-                  <p className="text-sm sm:text-lg font-bold text-primary">
+                  <p className="text-sm sm:text-lg font-bold text-nb-coral-deep">
                     {formatSize(stats.compressedSize)}
                   </p>
                 </div>
@@ -271,16 +271,7 @@ export default function ProcessingClient() {
               <a
                 href={downloadUrl}
                 download="compressed_document.pdf"
-                className="
-                  w-full sm:w-auto flex items-center justify-center gap-2
-                  bg-primary hover:bg-primary-hover active:bg-primary-active
-                  text-white font-bold text-sm sm:text-base
-                  px-6 py-3 sm:px-8 sm:py-4 min-h-[48px]
-                  transition-all
-                  shadow-[0_4px_14px_0_rgba(22,163,74,0.39)]
-                  active:scale-[0.98] touch-manipulation
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
-                "
+                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-nb-coral-deep hover:bg-nb-ink active:bg-nb-ink text-nb-cream font-bold text-sm sm:text-base px-6 py-3 sm:px-8 sm:py-4 min-h-[48px] transition-all shadow-nb-sm active:scale-[0.98] touch-manipulation focus-visible:outline-none"
               >
                 <Download size={18} aria-hidden="true" />
                 Download Compressed PDF
@@ -290,17 +281,7 @@ export default function ProcessingClient() {
             {(isReady || isError) && (
               <Link
                 href="/compress-pdf"
-                className="
-                  w-full sm:w-auto flex items-center justify-center gap-2
-                  bg-white border-1 border-gray-200
-                  hover:border-gray-700
-                  text-black hover:bg-gray-50
-                  font-bold text-sm sm:text-base
-                  px-6 py-3 sm:px-8 sm:py-4 min-h-[48px]
-                  transition-all
-                  active:scale-[0.98] touch-manipulation
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
-                "
+                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-nb-paper border-1 border-nb-ink hover:border-nb-ink text-nb-ink hover:bg-nb-cream font-bold text-sm sm:text-base px-6 py-3 sm:px-8 sm:py-4 min-h-[48px] transition-all active:scale-[0.98] touch-manipulation focus-visible:outline-none"
               >
                 <ArrowLeft size={16} aria-hidden="true" />
                 Compress Another

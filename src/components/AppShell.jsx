@@ -41,12 +41,13 @@ function RouteAnnouncer() {
 function PageLoadingFallback() {
   return (
     <div className="flex-1 flex items-center justify-center min-h-[50vh]">
-      <div className="flex flex-col items-center gap-3">
-        <div
-          className="w-8 h-8 border-2 border-red-600 border-t-transparent rounded-full animate-spin"
-          aria-hidden="true"
-        />
-        <p className="text-sm text-gray-500">Loading…</p>
+      <div className="flex flex-col items-center gap-4">
+        <div className="relative h-12 w-12" aria-hidden="true">
+          <span className="absolute inset-0 border-[3px] border-nb-ink bg-nb-coral" />
+          <span className="absolute inset-0 border-[3px] border-nb-ink bg-nb-lemon animate-ping" />
+          <span className="absolute inset-[11px] bg-nb-ink" />
+        </div>
+        <p className="nb-chip">Loading…</p>
       </div>
     </div>
   );
@@ -59,7 +60,7 @@ function ShellInner({ children }) {
 
   if (isHome) {
     return (
-      <div id="main-content" className="min-h-screen bg-white">
+      <div id="main-content" className="min-h-screen bg-nb-cream">
         <Suspense fallback={<PageLoadingFallback />}>{children}</Suspense>
         <Footer />
       </div>
@@ -79,7 +80,7 @@ function ShellInner({ children }) {
       <div
         id="main-content"
         className={[
-          "min-h-screen flex flex-col bg-gray-100",
+          "min-h-screen flex flex-col bg-nb-cream",
           "transition-[margin-left] duration-300 ease-in-out",
           "pt-[56px] md:pt-0",
           isCollapsed ? "md:ml-[70px]" : "md:ml-[180px]",

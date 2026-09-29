@@ -128,19 +128,19 @@ const faqs = [
 
 export default function WatermarkSeoContent() {
   return (
-    <div className="mt-16 border-t border-gray-200">
+    <div className="mt-16 border-t-[3px] border-nb-ink">
       {/* Intro section */}
-      <section className="bg-gray-50 px-4 py-14 sm:px-6 lg:px-8">
+      <section className="border-t-[3px] border-nb-ink bg-nb-cream px-4 py-14 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl text-center">
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-primary">
+          <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-nb-coral-deep">
             Free online PDF watermark tool
           </p>
 
-          <h2 className="mx-auto max-w-3xl text-2xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+          <h2 className="mx-auto max-w-3xl text-[30px] leading-[1.05] tracking-tight text-nb-ink sm:text-[42px]">
             Add a professional watermark to your PDF in a few clicks
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-nb-ink-soft sm:text-lg">
             Add text watermarks to PDF documents for copyright protection,
             branding, confidentiality, document status, and more. Customize the
             watermark and preview it before downloading.
@@ -150,15 +150,15 @@ export default function WatermarkSeoContent() {
             {highlights.map(({ icon: Icon, title, text }) => (
               <div
                 key={title}
-                className="border border-gray-200 bg-white p-5 text-left shadow-sm"
+                className="border-[3px] border-nb-ink bg-nb-paper p-5 text-left shadow-nb-xs"
               >
-                <div className="mb-4 flex h-11 w-11 items-center justify-center bg-red-50 text-primary">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center bg-nb-coral text-nb-cream">
                   <Icon size={22} aria-hidden="true" />
                 </div>
 
-                <h3 className="mb-2 font-bold text-gray-900">{title}</h3>
+                <h3 className="mb-2 font-bold text-nb-ink">{title}</h3>
 
-                <p className="text-sm leading-6 text-gray-600">{text}</p>
+                <p className="text-sm leading-6 text-nb-ink-soft">{text}</p>
               </div>
             ))}
           </div>
@@ -172,19 +172,15 @@ export default function WatermarkSeoContent() {
         return (
           <section
             key={section.heading}
-            className={`px-4 py-14 sm:px-6 sm:py-20 lg:px-8 ${
-              index % 2 === 0 ? "bg-white" : "bg-gray-50"
-            }`}
+            className={`px-4 py-14 sm:px-6 sm:py-20 lg:px-8 ${ index % 2 === 0 ? "bg-nb-paper" : "bg-nb-cream" }`}
           >
             <div
-              className={`mx-auto flex max-w-6xl flex-col items-center gap-10 lg:gap-16 ${
-                imageOnRight ? "lg:flex-row-reverse" : "lg:flex-row"
-              }`}
+              className={`mx-auto flex max-w-6xl flex-col items-center gap-10 lg:gap-16 ${ imageOnRight ? "lg:flex-row-reverse" : "lg:flex-row" }`}
             >
               {/* Image with browser-style frame */}
               {/* Image */}
               <div className="w-full lg:w-1/2">
-                <div className="relative aspect-[16/9] overflow-hidden border border-gray-200 bg-gray-50 shadow-lg">
+                <div className="relative aspect-[16/9] overflow-hidden border-2 border-nb-ink bg-nb-cream shadow-nb">
                   <Image
                     src={section.image}
                     alt={section.imageAlt}
@@ -198,15 +194,15 @@ export default function WatermarkSeoContent() {
 
               {/* Content */}
               <div className="w-full lg:w-1/2">
-                <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
+                <p className="nb-kicker mb-4">
                   {section.eyebrow}
                 </p>
 
-                <h2 className="mb-5 text-2xl font-extrabold leading-tight text-gray-900 sm:text-3xl">
+                <h2 className="mb-5 text-2xl font-extrabold leading-tight text-nb-ink sm:text-3xl">
                   {section.heading}
                 </h2>
 
-                <div className="space-y-4 text-base leading-7 text-gray-600">
+                <div className="space-y-4 text-base leading-7 text-nb-ink-soft">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -216,9 +212,9 @@ export default function WatermarkSeoContent() {
                   {section.bullets.map((bullet) => (
                     <li
                       key={bullet}
-                      className="flex items-start gap-3 text-sm leading-6 text-gray-700 sm:text-base"
+                      className="flex items-start gap-3 text-sm leading-6 text-nb-ink-soft sm:text-base"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-red-50 text-primary">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-nb-coral text-nb-cream">
                         <Check size={13} strokeWidth={3} aria-hidden="true" />
                       </span>
                       <span>{bullet}</span>
@@ -232,14 +228,14 @@ export default function WatermarkSeoContent() {
       })}
 
       {/* FAQ section */}
-      <section className="bg-white px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <section className="border-t-[3px] border-nb-ink bg-nb-paper px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
+            <p className="nb-kicker mb-4">
               Questions and answers
             </p>
 
-            <h2 className="text-2xl font-extrabold text-gray-900 sm:text-3xl">
+            <h2 className="text-2xl font-extrabold text-nb-ink sm:text-3xl">
               Frequently asked questions about PDF watermarks
             </h2>
           </div>
@@ -249,17 +245,17 @@ export default function WatermarkSeoContent() {
               <details
                 key={faq.question}
                 open={index === 0}
-                className="group border border-gray-200 bg-gray-50"
+                className="group border-[3px] border-nb-ink bg-nb-cream shadow-nb-xs open:bg-nb-lemon-soft open:shadow-nb"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-bold text-gray-900 marker:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-bold text-nb-ink marker:hidden">
                   <span>{faq.question}</span>
 
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-white text-primary transition-transform group-open:rotate-45">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center border-2 border-nb-ink bg-nb-paper transition-transform group-open:rotate-45">
                     <span className="text-xl font-normal leading-none">+</span>
                   </span>
                 </summary>
 
-                <div className="border-t border-gray-200 bg-white px-5 py-4 text-sm leading-7 text-gray-600 sm:text-base">
+                <div className="border-t-[3px] border-nb-ink bg-nb-paper px-5 py-4 text-sm leading-7 text-nb-ink-soft sm:text-base">
                   {faq.answer}
                 </div>
               </details>
