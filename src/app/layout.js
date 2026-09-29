@@ -2,27 +2,54 @@ import "./globals.css";
 import AppShell from "@/components/AppShell";
 import CookieConsent from "@/components/CookieConsent";
 import Script from "next/script";
-import { Inter, Sora } from "next/font/google";
+import localFont from "next/font/local";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+// ---------------------------------------------------------------------------
+// Self-hosted typography (no external font requests → faster + no CLS)
+//
+//   Archivo Black   → display headlines
+//   Space Grotesk   → body + UI
+//   JetBrains Mono  → kickers, labels, badges, numerals
+//   Instrument Serif→ italic editorial accents
+// ---------------------------------------------------------------------------
+const archivoBlack = localFont({
+  src: "./fonts/archivo-black-latin.woff2",
+  variable: "--font-archivo-black",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: "400",
+  fallback: ["Arial Black", "Helvetica Neue", "sans-serif"],
 });
 
-const sora = Sora({
-  subsets: ["latin"],
-  variable: "--font-sora",
+const spaceGrotesk = localFont({
+  src: "./fonts/space-grotesk-latin.woff2",
+  variable: "--font-space-grotesk",
   display: "swap",
-  weight: ["500", "600", "700", "800"],
+  weight: "300 700",
+  fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "sans-serif"],
+});
+
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+  weight: "100 800",
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+});
+
+const instrumentSerif = localFont({
+  src: "./fonts/instrument-serif-latin-italic.woff2",
+  variable: "--font-instrument-serif",
+  display: "swap",
+  weight: "400",
+  style: "italic",
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
 // ---------------------------------------------------------------------------
 // Viewport
 // ---------------------------------------------------------------------------
 export const viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#fdf6e3",
   width: "device-width",
   initialScale: 1,
   colorScheme: "light",
@@ -188,13 +215,11 @@ const ADSENSE_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
 // ---------------------------------------------------------------------------
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable}`}>
-      {/*
-        Body background:
-        - Homepage uses bg-white (handled by the page itself)
-        - Tool pages use bg-gray-100 (set by AppShell inner content area)
-      */}
-      <body className="bg-white text-gray-900">
+    <html
+      lang="en"
+      className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`}
+    >
+      <body className="bg-nb-cream text-nb-ink">
         <Script id="set-js-class" strategy="beforeInteractive">
           {`document.documentElement.classList.add('js');`}
         </Script>
@@ -279,10 +304,7 @@ export default function RootLayout({ children }) {
         {/* Skip to main content – accessibility + crawlability */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4
-                     focus:z-[100] focus:bg-white focus:text-red-600 focus:px-4
-                     focus:py-2 focus:rounded-lg focus:shadow-lg focus:font-semibold
-                     focus:text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:border-[3px] focus:border-nb-ink focus:bg-nb-lemon focus:px-4 focus:py-2.5 focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:tracking-widest focus:text-nb-ink focus:shadow-nb-sm focus:outline-none"
         >
           Skip to main content
         </a>
