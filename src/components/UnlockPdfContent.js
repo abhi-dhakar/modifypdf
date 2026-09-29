@@ -230,7 +230,7 @@ export default function UnlockPdfContent() {
 
                 <button
                   onClick={reset}
-                  className="text-nb-ink-soft/65 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1.5 focus-visible:outline-none"
+                  className="text-nb-ink-soft/75 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1.5 focus-visible:outline-none"
                   aria-label="Remove file and start over"
                 >
                   <X size={16} aria-hidden="true" />
@@ -344,7 +344,7 @@ export default function UnlockPdfContent() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-nb-ink-soft/65 hover:text-nb-ink-soft p-1"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-nb-ink-soft/75 hover:text-nb-ink-soft p-1"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? (
@@ -382,7 +382,7 @@ export default function UnlockPdfContent() {
                     style={{ width: `${progress}%` }}
                   />
                 </div>
-                <p className="text-xs text-nb-ink-soft/65 mt-1 text-right">
+                <p className="text-xs text-nb-ink-soft/75 mt-1 text-right">
                   {progress}%
                 </p>
               </div>
@@ -416,7 +416,7 @@ export default function UnlockPdfContent() {
           <div className="lg:sticky lg:top-6">
             <div className="bg-nb-paper border-2 border-nb-ink shadow-nb-sm overflow-hidden">
               <div className="px-4 py-3 border-b-[3px] border-nb-ink bg-nb-cream">
-                <span className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider">
+                <span className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider">
                   Sponsored
                 </span>
               </div>
@@ -449,7 +449,7 @@ export default function UnlockPdfContent() {
                       className="bg-nb-cream border-[3px] border-dashed border-nb-ink p-10 text-center min-h-[260px] flex items-center justify-center"
                       aria-hidden="true"
                     >
-                      <p className="text-xs text-nb-ink-soft/65 font-bold uppercase tracking-wider">
+                      <p className="text-xs text-nb-ink-soft/75 font-bold uppercase tracking-wider">
                         Advertisement
                       </p>
                     </div>
@@ -459,7 +459,7 @@ export default function UnlockPdfContent() {
                     className="bg-nb-cream border-[3px] border-dashed border-nb-ink p-10 text-center min-h-[320px] flex items-center justify-center"
                     aria-hidden="true"
                   >
-                    <p className="text-xs text-nb-ink-soft/65 font-bold uppercase tracking-wider">
+                    <p className="text-xs text-nb-ink-soft/75 font-bold uppercase tracking-wider">
                       Advertisement
                     </p>
                   </div>

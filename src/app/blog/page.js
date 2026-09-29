@@ -114,7 +114,7 @@ export default function BlogPage() {
                     size={16}
                     strokeWidth={3}
                     aria-hidden="true"
-                    className="text-nb-ink-soft/45 transition-all group-hover:translate-x-1 group-hover:text-nb-coral-deep"
+                    className="text-nb-ink-soft/70 transition-all group-hover:translate-x-1 group-hover:text-nb-coral-deep"
                   />
                 </div>
               </Link>

@@ -160,7 +160,7 @@ export default function SortableItem({ id, file, index, onRemove }) {
         >
           {file.name}
         </p>
-        <p className="text-[10px] text-nb-ink-soft/65 mt-0.5">
+        <p className="text-[10px] text-nb-ink-soft/75 mt-0.5">
           {formatSize(file.size)}
         </p>
       </div>

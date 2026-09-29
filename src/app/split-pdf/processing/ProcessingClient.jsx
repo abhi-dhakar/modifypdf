@@ -215,7 +215,7 @@ export default function ProcessingClient() {
                 />
               </div>
               <div className="flex justify-between items-center mt-1.5 px-0.5">
-                <p className="text-xs font-bold text-nb-ink-soft/65">Processing…</p>
+                <p className="text-xs font-bold text-nb-ink-soft/75">Processing…</p>
                 <p className="text-xs sm:text-sm font-bold text-nb-coral-deep">
                   {progress}%
                 </p>
@@ -253,7 +253,7 @@ export default function ProcessingClient() {
           className="border-[3px] border-dashed border-nb-ink bg-nb-cream flex items-center justify-center min-h-[200px] lg:min-h-0"
           aria-hidden="true"
         >
-          <p className="text-nb-ink-soft/65 text-sm font-bold uppercase tracking-wider">
+          <p className="text-nb-ink-soft/75 text-sm font-bold uppercase tracking-wider">
             Advertisement
           </p>
         </div> */}

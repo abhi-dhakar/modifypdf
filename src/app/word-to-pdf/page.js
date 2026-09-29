@@ -222,7 +222,7 @@ export default function WordToPdf() {
                   </div>
                   <ArrowRight
                     size={18}
-                    className="text-nb-ink-soft/65 group-hover:text-nb-coral-deep shrink-0 transition-colors"
+                    className="text-nb-ink-soft/75 group-hover:text-nb-coral-deep shrink-0 transition-colors"
                   />
                 </Link>
               ))}

@@ -230,7 +230,7 @@ export default function LockPdfContent() {
 
                 <button
                   onClick={reset}
-                  className="text-nb-ink-soft/65 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1.5 focus-visible:outline-none"
+                  className="text-nb-ink-soft/75 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1.5 focus-visible:outline-none"
                   aria-label="Remove file and start over"
                 >
                   <X size={16} aria-hidden="true" />
@@ -343,7 +343,7 @@ export default function LockPdfContent() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-nb-ink-soft/65 hover:text-nb-ink-soft p-1"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-nb-ink-soft/75 hover:text-nb-ink-soft p-1"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? (

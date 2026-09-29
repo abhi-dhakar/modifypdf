@@ -179,7 +179,7 @@ export default function ProcessingClient() {
                 />
               </div>
               <div className="flex justify-between items-center mt-1.5 px-0.5">
-                <p className="text-xs font-bold text-nb-ink-soft/65">Processing…</p>
+                <p className="text-xs font-bold text-nb-ink-soft/75">Processing…</p>
                 <p className="text-xs sm:text-sm font-bold text-nb-coral-deep">
                   {progress}%
                 </p>

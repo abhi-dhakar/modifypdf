@@ -226,7 +226,7 @@ export default function ProcessingClient() {
                 />
               </div>
               <div className="flex justify-between items-center mt-1.5 px-0.5">
-                <p className="text-xs font-bold text-nb-ink-soft/65">Processing…</p>
+                <p className="text-xs font-bold text-nb-ink-soft/75">Processing…</p>
                 <p className="text-xs sm:text-sm font-bold text-nb-ink">
                   {progress}%
                 </p>
@@ -239,7 +239,7 @@ export default function ProcessingClient() {
             <div className="w-full bg-nb-cream border-2 border-nb-ink p-4 sm:p-6 mb-5">
               <div className="grid grid-cols-3 gap-3 text-center divide-x divide-nb-ink">
                 <div>
-                  <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase mb-1">
+                  <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase mb-1">
                     Original
                   </p>
                   <p className="text-sm sm:text-lg font-bold text-nb-ink">
@@ -247,7 +247,7 @@ export default function ProcessingClient() {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase mb-1">
+                  <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase mb-1">
                     Reduced
                   </p>
                   <p className="text-sm sm:text-lg font-bold text-nb-coral-deep">
@@ -255,7 +255,7 @@ export default function ProcessingClient() {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase mb-1">
+                  <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase mb-1">
                     New Size
                   </p>
                   <p className="text-sm sm:text-lg font-bold text-nb-coral-deep">

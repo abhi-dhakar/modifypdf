@@ -21,7 +21,7 @@ const PageSelector = dynamic(() => import("@/components/PageSelector"), {
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center py-20">
-      <Loader2 size={28} className="animate-spin text-nb-ink-soft/65" />
+      <Loader2 size={28} className="animate-spin text-nb-ink-soft/75" />
     </div>
   ),
 });
@@ -248,7 +248,7 @@ export default function SplitPdfClient({ onFilesChange }) {
                 {/* Close */}
                 <button
                   onClick={removeFile}
-                  className="text-nb-ink-soft/65 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1.5 focus-visible:outline-none"
+                  className="text-nb-ink-soft/75 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1.5 focus-visible:outline-none"
                   aria-label="Remove file and start over"
                 >
                   <X size={16} aria-hidden="true" />
@@ -363,7 +363,7 @@ export default function SplitPdfClient({ onFilesChange }) {
                 <strong className="text-nb-ink-soft">{file.name}</strong> will be
                 saved as a separate PDF, bundled in a single ZIP download.
               </p>
-              <p className="text-xs text-nb-ink-soft/65">
+              <p className="text-xs text-nb-ink-soft/75">
                 Click <strong>Split All Pages</strong> in the toolbar above to
                 proceed.
               </p>

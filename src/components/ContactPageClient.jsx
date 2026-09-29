@@ -228,7 +228,7 @@ export default function ContactPageClient({ faqs, socials }) {
                   </div>
                   <ExternalLink
                     size={16}
-                    className="text-nb-ink-soft/65 shrink-0 group-hover:text-nb-coral-deep transition-colors"
+                    className="text-nb-ink-soft/75 shrink-0 group-hover:text-nb-coral-deep transition-colors"
                   />
                 </a>
               ))}

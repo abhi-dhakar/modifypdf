@@ -49,11 +49,13 @@ export default function SeoFaqSection({
               </button>
 
               <div
-                className={`overflow-hidden transition-all duration-300 ${ open === i ? "max-h-96" : "max-h-0" }`}
+                className={`grid transition-[grid-template-rows] duration-300 ease-out ${ open === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]" }`}
               >
-                <p className="px-5 pb-5 text-sm leading-7 text-nb-ink-soft sm:px-6 sm:text-base">
-                  {faq.answer}
-                </p>
+                <div className="overflow-hidden">
+                  <p className="px-5 pb-5 text-sm leading-7 text-nb-ink-soft sm:px-6 sm:text-base">
+                    {faq.answer}
+                  </p>
+                </div>
               </div>
             </div>
           ))}

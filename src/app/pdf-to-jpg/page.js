@@ -25,7 +25,7 @@ const PageSelector = dynamic(() => import("@/components/PageSelector"), {
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center py-16">
-      <Loader2 size={28} className="animate-spin text-nb-ink-soft/65" />
+      <Loader2 size={28} className="animate-spin text-nb-ink-soft/75" />
     </div>
   ),
 });
@@ -196,7 +196,7 @@ export default function PdfToJPGPage() {
                 >
                   <Settings2 size={13} aria-hidden="true" />
                   <span className="hidden sm:inline">Settings</span>
-                  <span className="hidden md:inline text-[10px] text-nb-ink-soft/65 ml-0.5">
+                  <span className="hidden md:inline text-[10px] text-nb-ink-soft/75 ml-0.5">
                     ({settingsSummary})
                   </span>
                   <ChevronDown
@@ -234,7 +234,7 @@ export default function PdfToJPGPage() {
 
                 <button
                   onClick={removeFile}
-                  className="text-nb-ink-soft/65 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1 focus-visible:outline-none"
+                  className="text-nb-ink-soft/75 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1 focus-visible:outline-none"
                   aria-label="Remove file"
                 >
                   <X size={16} aria-hidden="true" />
@@ -261,7 +261,7 @@ export default function PdfToJPGPage() {
                       </p>
                       <button
                         onClick={() => setShowSettings(false)}
-                        className="text-nb-ink-soft/65 hover:text-nb-ink-soft p-1"
+                        className="text-nb-ink-soft/75 hover:text-nb-ink-soft p-1"
                         aria-label="Close"
                       >
                         <X size={14} />
@@ -269,7 +269,7 @@ export default function PdfToJPGPage() {
                     </div>
                     <div className="space-y-4">
                       <div>
-                        <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider mb-2">
+                        <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider mb-2">
                           Format
                         </p>
                         <div className="flex gap-2">
@@ -286,7 +286,7 @@ export default function PdfToJPGPage() {
                       </div>
                       <div>
                         <div className="flex justify-between items-center mb-2">
-                          <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider">
+                          <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider">
                             Quality
                           </p>
                           <span className="text-[10px] font-bold text-nb-ink-soft bg-nb-cream-deep px-2 py-0.5">
@@ -302,19 +302,19 @@ export default function PdfToJPGPage() {
                           disabled={format === "png"}
                           className="w-full accent-primary h-1.5 bg-nb-cream-deep appearance-none cursor-pointer disabled:opacity-40"
                         />
-                        <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/65 mt-1">
+                        <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/75 mt-1">
                           <span>Small</span>
                           <span>Best</span>
                         </div>
                         {format === "png" && (
-                          <p className="text-[10px] text-nb-ink-soft/65 mt-1">
+                          <p className="text-[10px] text-nb-ink-soft/75 mt-1">
                             PNG is always lossless
                           </p>
                         )}
                       </div>
                       <div>
                         <div className="flex justify-between items-center mb-2">
-                          <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider">
+                          <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider">
                             Resolution
                           </p>
                           <span className="text-[10px] font-bold text-nb-ink-soft bg-nb-cream-deep px-2 py-0.5">
@@ -330,7 +330,7 @@ export default function PdfToJPGPage() {
                           onChange={(e) => setScale(Number(e.target.value))}
                           className="w-full accent-primary h-1.5 bg-nb-cream-deep appearance-none cursor-pointer"
                         />
-                        <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/65 mt-1">
+                        <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/75 mt-1">
                           <span>72 DPI</span>
                           <span>288 DPI</span>
                         </div>
@@ -359,7 +359,7 @@ export default function PdfToJPGPage() {
                   </div>
                   <div className="space-y-4">
                     <div>
-                      <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider mb-2">
+                      <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider mb-2">
                         Format
                       </p>
                       <div className="flex gap-2">
@@ -376,7 +376,7 @@ export default function PdfToJPGPage() {
                     </div>
                     <div>
                       <div className="flex justify-between items-center mb-2">
-                        <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider">
+                        <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider">
                           Quality
                         </p>
                         <span className="text-[10px] font-bold text-nb-ink-soft bg-nb-cream-deep px-2 py-0.5">
@@ -392,19 +392,19 @@ export default function PdfToJPGPage() {
                         disabled={format === "png"}
                         className="w-full accent-gray-700 h-1.5 bg-nb-cream-deep appearance-none cursor-pointer disabled:opacity-40"
                       />
-                      <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/65 mt-1">
+                      <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/75 mt-1">
                         <span>Small Size</span>
                         <span>Best Quality</span>
                       </div>
                       {format === "png" && (
-                        <p className="text-[10px] text-nb-ink-soft/65 mt-1">
+                        <p className="text-[10px] text-nb-ink-soft/75 mt-1">
                           PNG is always lossless
                         </p>
                       )}
                     </div>
                     <div>
                       <div className="flex justify-between items-center mb-2">
-                        <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider">
+                        <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider">
                           Resolution
                         </p>
                         <span className="text-[10px] font-bold text-nb-ink-soft bg-nb-cream-deep px-2 py-0.5">
@@ -420,7 +420,7 @@ export default function PdfToJPGPage() {
                         onChange={(e) => setScale(Number(e.target.value))}
                         className="w-full accent-gray-700 h-1.5 bg-nb-cream-deep appearance-none cursor-pointer"
                       />
-                      <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/65 mt-1">
+                      <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/75 mt-1">
                         <span>72 DPI</span>
                         <span>288 DPI (HD)</span>
                       </div>
@@ -536,7 +536,7 @@ export default function PdfToJPGPage() {
                     be converted to {format.toUpperCase()} at{" "}
                     {SCALE_LABELS[scale]}.
                   </p>
-                  <p className="text-xs text-nb-ink-soft/65">
+                  <p className="text-xs text-nb-ink-soft/75">
                     Click <strong>Convert All</strong> in the toolbar above to
                     start.
                   </p>

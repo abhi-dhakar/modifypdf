@@ -151,7 +151,7 @@ export default function JpgToPDFPage() {
                   <Settings2 size={13} aria-hidden="true" />
                   <span className="hidden sm:inline">Settings</span>
                   {settingsSummary && (
-                    <span className="hidden md:inline text-[10px] text-nb-ink-soft/65 ml-1">
+                    <span className="hidden md:inline text-[10px] text-nb-ink-soft/75 ml-1">
                       ({settingsSummary})
                     </span>
                   )}
@@ -173,7 +173,7 @@ export default function JpgToPDFPage() {
                       </p>
                       <button
                         onClick={() => setShowSettings(false)}
-                        className="text-nb-ink-soft/65 hover:text-nb-ink-soft p-1"
+                        className="text-nb-ink-soft/75 hover:text-nb-ink-soft p-1"
                         aria-label="Close settings"
                       >
                         <X size={14} />
@@ -185,7 +185,7 @@ export default function JpgToPDFPage() {
                       <div>
                         <label
                           htmlFor="dd-page-size"
-                          className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider block mb-1"
+                          className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider block mb-1"
                         >
                           Page Size
                         </label>
@@ -221,7 +221,7 @@ export default function JpgToPDFPage() {
                       <div>
                         <label
                           htmlFor="dd-orientation"
-                          className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider block mb-1"
+                          className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider block mb-1"
                         >
                           Orientation
                         </label>
@@ -230,7 +230,7 @@ export default function JpgToPDFPage() {
                           value={orientation}
                           onChange={(e) => setOrientation(e.target.value)}
                           disabled={pageSize === "fit"}
-                          className="w-full border-2 border-nb-ink px-3 h-10 text-sm font-medium text-nb-ink focus:outline-none bg-nb-paper disabled:bg-nb-cream-deep disabled:text-nb-ink-soft/65"
+                          className="w-full border-2 border-nb-ink px-3 h-10 text-sm font-medium text-nb-ink focus:outline-none bg-nb-paper disabled:bg-nb-cream-deep disabled:text-nb-ink-soft/75"
                         >
                           <option value="auto">Auto (based on image)</option>
                           <option value="portrait">Portrait ↕</option>
@@ -243,7 +243,7 @@ export default function JpgToPDFPage() {
                         <div className="flex justify-between items-center mb-1">
                           <label
                             htmlFor="dd-margin"
-                            className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider"
+                            className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider"
                           >
                             Margin
                           </label>
@@ -260,7 +260,7 @@ export default function JpgToPDFPage() {
                           onChange={(e) => setMargin(Number(e.target.value))}
                           className="h-1.5 w-full cursor-pointer appearance-none bg-nb-cream-deep accent-nb-coral-deep"
                         />
-                        <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/65 mt-1">
+                        <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/75 mt-1">
                           <span>None</span>
                           <span>Large</span>
                         </div>
@@ -310,7 +310,7 @@ export default function JpgToPDFPage() {
               {/* Close */}
               <button
                 onClick={handleClear}
-                className="text-nb-ink-soft/65 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1 focus-visible:outline-none"
+                className="text-nb-ink-soft/75 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1 focus-visible:outline-none"
                 aria-label="Clear all images"
               >
                 <X size={16} aria-hidden="true" />

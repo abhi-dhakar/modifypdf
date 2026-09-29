@@ -117,7 +117,7 @@ export default function RotatePageSelector({ file, rotations, setRotations }) {
           <div
             className="w-full h-36 sm:h-48 bg-nb-cream-deep animate-pulse flex items-center justify-center"
           >
-            <span className="text-nb-ink-soft/65 text-sm">Loading PDF...</span>
+            <span className="text-nb-ink-soft/75 text-sm">Loading PDF...</span>
           </div>
         }
       >

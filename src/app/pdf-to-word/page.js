@@ -178,7 +178,7 @@ export default function PdfToWordPage() {
                 <span className="text-xs sm:text-sm font-semibold text-nb-ink-soft truncate">
                   {file.name}
                 </span>
-                <span className="hidden sm:inline text-[10px] font-bold text-nb-ink-soft/65 bg-nb-cream-deep px-2 py-0.5">
+                <span className="hidden sm:inline text-[10px] font-bold text-nb-ink-soft/75 bg-nb-cream-deep px-2 py-0.5">
                   {MODES.find((m) => m.key === mode)?.label}
                 </span>
               </div>
@@ -211,7 +211,7 @@ export default function PdfToWordPage() {
                 {/* Close */}
                 <button
                   onClick={removeFile}
-                  className="text-nb-ink-soft/65 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1.5 focus-visible:outline-none"
+                  className="text-nb-ink-soft/75 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1.5 focus-visible:outline-none"
                   aria-label="Remove file"
                 >
                   <X size={16} aria-hidden="true" />
@@ -274,7 +274,7 @@ export default function PdfToWordPage() {
               <p className="text-nb-ink-soft/75 text-sm sm:text-base mb-2">
                 or click the button below to browse
               </p>
-              <p className="text-xs text-nb-ink-soft/65 mb-8">
+              <p className="text-xs text-nb-ink-soft/75 mb-8">
                 Maximum file size: 50 MB
               </p>
 

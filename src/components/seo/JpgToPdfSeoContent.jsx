@@ -235,7 +235,7 @@ export default function JpgToPdfSeoContent() {
                     <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center border-[3px] border-nb-ink bg-nb-lemon text-nb-ink shadow-nb-xs">
                       <Icon size={24} />
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-nb-ink-soft/65 mb-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-nb-ink-soft/75 mb-2">
                       Step {item.step}
                     </span>
                     <h3 className="mb-2 font-display text-lg leading-tight tracking-tight text-nb-ink">

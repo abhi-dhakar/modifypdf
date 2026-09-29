@@ -186,7 +186,7 @@ export default function CompressPdfClient({ onFilesChange }) {
                 ))}
 
                 {/* File size badge */}
-                <span className="hidden sm:inline-flex text-[10px] font-bold text-nb-ink-soft/65 bg-nb-cream-deep px-2 py-1 whitespace-nowrap">
+                <span className="hidden sm:inline-flex text-[10px] font-bold text-nb-ink-soft/75 bg-nb-cream-deep px-2 py-1 whitespace-nowrap">
                   {formatSize(file.size)}
                 </span>
               </div>
@@ -217,7 +217,7 @@ export default function CompressPdfClient({ onFilesChange }) {
                 {/* Close */}
                 <button
                   onClick={removeFile}
-                  className="text-nb-ink-soft/65 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1.5 focus-visible:outline-none"
+                  className="text-nb-ink-soft/75 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1.5 focus-visible:outline-none"
                   aria-label="Remove file and start over"
                 >
                   <X size={16} aria-hidden="true" />
@@ -327,7 +327,7 @@ export default function CompressPdfClient({ onFilesChange }) {
                 <div className="flex-1">
                   <label
                     htmlFor="target-size"
-                    className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider block mb-1"
+                    className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider block mb-1"
                   >
                     Target Size
                   </label>
@@ -345,7 +345,7 @@ export default function CompressPdfClient({ onFilesChange }) {
                 <div className="w-[100px] shrink-0">
                   <label
                     htmlFor="target-unit"
-                    className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider block mb-1"
+                    className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider block mb-1"
                   >
                     Unit
                   </label>
@@ -387,7 +387,7 @@ export default function CompressPdfClient({ onFilesChange }) {
 
                   {/* Quick targets */}
                   <div className="mt-4">
-                    <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider mb-2">
+                    <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider mb-2">
                       Quick targets
                     </p>
                     <div className="flex flex-wrap gap-2">

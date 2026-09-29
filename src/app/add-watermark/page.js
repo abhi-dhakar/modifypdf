@@ -421,7 +421,7 @@ export default function AddWatermarkPage() {
                   {file?.name}
                 </p>
                 {numPages && (
-                  <span className="text-[10px] text-nb-ink-soft/65 font-medium shrink-0">
+                  <span className="text-[10px] text-nb-ink-soft/75 font-medium shrink-0">
                     {numPages} pg{numPages !== 1 ? "s" : ""}
                   </span>
                 )}
@@ -483,7 +483,7 @@ export default function AddWatermarkPage() {
                 <div className="flex items-center justify-center h-full">
                   <Loader2
                     size={30}
-                    className="animate-spin text-nb-ink-soft/65"
+                    className="animate-spin text-nb-ink-soft/75"
                     aria-label="Loading preview"
                   />
                 </div>
@@ -503,7 +503,7 @@ export default function AddWatermarkPage() {
                   <div>
                     <label
                       htmlFor="wm-text"
-                      className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider mb-1 block"
+                      className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider mb-1 block"
                     >
                       Watermark Text
                     </label>
@@ -521,7 +521,7 @@ export default function AddWatermarkPage() {
                     <div className="flex-1">
                       <label
                         htmlFor="wm-font"
-                        className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider mb-1 block"
+                        className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider mb-1 block"
                       >
                         Font
                       </label>
@@ -543,7 +543,7 @@ export default function AddWatermarkPage() {
 
                     {/* Color */}
                     <div>
-                      <label className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider mb-1 block">
+                      <label className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider mb-1 block">
                         Color
                       </label>
                       <div className="relative w-10 h-10 overflow-hidden border-2 border-nb-ink cursor-pointer hover:scale-105 transition-transform">
@@ -563,7 +563,7 @@ export default function AddWatermarkPage() {
 
                 {/* Position grid — compact */}
                 <div>
-                  <p className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider mb-2">
+                  <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider mb-2">
                     Position
                   </p>
                   <div
@@ -616,7 +616,7 @@ export default function AddWatermarkPage() {
                       <div className="flex justify-between items-center mb-1">
                         <label
                           htmlFor={`sl-${s.key}`}
-                          className="text-[10px] font-bold text-nb-ink-soft/65 uppercase tracking-wider"
+                          className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider"
                         >
                           {s.label}
                         </label>
@@ -696,7 +696,7 @@ export default function AddWatermarkPage() {
               className="border-[3px] border-dashed border-nb-ink bg-nb-cream flex items-center justify-center min-h-[200px] lg:min-h-0"
               aria-hidden="true"
             >
-              <p className="text-nb-ink-soft/65 text-sm font-bold uppercase tracking-wider">
+              <p className="text-nb-ink-soft/75 text-sm font-bold uppercase tracking-wider">
                 Advertisement
               </p>
             </div> */}

@@ -164,7 +164,7 @@ export default function MergePdfClient({ onFilesChange }) {
                 {/* Clear */}
                 <button
                   onClick={handleClear}
-                  className="text-xs text-nb-ink-soft/65 hover:text-nb-coral-deep font-medium transition-colors px-1 min-h-[36px] focus-visible:outline-none hidden sm:block"
+                  className="text-xs text-nb-ink-soft/75 hover:text-nb-coral-deep font-medium transition-colors px-1 min-h-[36px] focus-visible:outline-none hidden sm:block"
                   aria-label="Clear all files"
                 >
                   Clear
@@ -173,7 +173,7 @@ export default function MergePdfClient({ onFilesChange }) {
                 {/* Mobile clear — icon only */}
                 <button
                   onClick={handleClear}
-                  className="sm:hidden text-nb-ink-soft/65 hover:text-nb-coral-deep transition-colors min-h-[36px] px-1 focus-visible:outline-none"
+                  className="sm:hidden text-nb-ink-soft/75 hover:text-nb-coral-deep transition-colors min-h-[36px] px-1 focus-visible:outline-none"
                   aria-label="Clear all files"
                 >
                   <span className="text-xs font-medium">✕</span>

@@ -255,7 +255,7 @@ export default function PageSelector({
             </span>
           )}
           {mode === "ranges" && rangeStart === null && ranges.length === 0 && (
-            <span className="ml-2 text-nb-ink-soft/65">— Tap a start page</span>
+            <span className="ml-2 text-nb-ink-soft/75">— Tap a start page</span>
           )}
           {mode === "ranges" && rangeStart !== null && (
             <span className="ml-2 text-nb-ink font-medium">
@@ -321,7 +321,7 @@ export default function PageSelector({
                   onClick={() =>
                     setRanges((prev) => prev.filter((_, idx) => idx !== i))
                   }
-                  className="text-nb-ink-soft/65 hover:text-nb-coral-deep ml-1 touch-manipulation"
+                  className="text-nb-ink-soft/75 hover:text-nb-coral-deep ml-1 touch-manipulation"
                   aria-label={`Remove range ${i + 1}`}
                 >
                   ×
@@ -344,7 +344,7 @@ export default function PageSelector({
         onLoadSuccess={({ numPages: n }) => setNumPages(n)}
         loading={
           <div className="w-full h-48 bg-nb-cream-deep animate-pulse flex items-center justify-center">
-            <span className="text-nb-ink-soft/65 text-sm">Loading PDF…</span>
+            <span className="text-nb-ink-soft/75 text-sm">Loading PDF…</span>
           </div>
         }
       >

@@ -11,7 +11,7 @@ export default function WatermarkPdfViewer({ previewUrl, numPages, setNumPages, 
   if (!previewUrl) {
     return (
       <div className="flex items-center justify-center h-full">
-        <Loader2 size={32} className="animate-spin text-nb-ink-soft/45" />
+        <Loader2 size={32} className="animate-spin text-nb-ink-soft/70" />
       </div>
     );
   }
