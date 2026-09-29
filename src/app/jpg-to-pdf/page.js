@@ -116,22 +116,12 @@ export default function JpgToPDFPage() {
       {/* ── FIXED TOP NAVBAR ─────────────────────────────────────────── */}
       {hasFiles && (
         <div
-          className={`
-            fixed right-0 z-40
-            bg-white/95 backdrop-blur-md
-            border-b border-gray-300
-            flex items-center
-            px-3 sm:px-5
-            transition-[left] duration-300 ease-in-out
-            top-[56px] left-0
-            md:top-0
-            ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
-          `}
+          className={`fixed right-0 z-40 bg-nb-cream border-b-[3px] border-nb-ink flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
         >
           <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
             {/* Left: file count + add more */}
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-xs sm:text-sm font-semibold text-gray-700 truncate">
+              <span className="text-xs sm:text-sm font-semibold text-nb-ink-soft truncate">
                 <span className="hidden sm:inline">
                   {files.length} image{files.length !== 1 ? "s" : ""}
                 </span>
@@ -141,15 +131,7 @@ export default function JpgToPDFPage() {
               <button
                 type="button"
                 onClick={open}
-                className="
-                  flex items-center gap-1
-                  px-2.5 py-1.5 min-h-[34px]
-                  border border-gray-300 bg-white
-                  text-xs font-bold text-gray-700
-                  hover:bg-gray-50 hover:border-gray-400
-                  transition-colors ml-1
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
-                "
+                className="ml-1 flex min-h-[34px] items-center gap-1 border-2 border-nb-ink bg-nb-paper px-2.5 py-1.5 text-xs font-bold text-nb-ink shadow-nb-xs transition-all hover:-translate-y-0.5 hover:bg-nb-lemon focus-visible:outline-none"
               >
                 <FilePlus2 size={13} aria-hidden="true" />
                 <span className="hidden sm:inline">Add</span>
@@ -162,24 +144,14 @@ export default function JpgToPDFPage() {
               <div className="relative" ref={settingsRef}>
                 <button
                   onClick={() => setShowSettings(!showSettings)}
-                  className={`
-                    flex items-center gap-1
-                    px-2.5 py-1.5 min-h-[34px]
-                    text-xs font-bold transition-all
-                    focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gray-400
-                    ${
-                      showSettings
-                        ? "bg-[#4A70A9]/10 text-gray-900 border border-gray-400"
-                        : "border border-gray-300 text-gray-600 hover:bg-gray-100"
-                    }
-                  `}
+                  className={`flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] text-xs font-bold transition-all focus-visible:outline-none ${ showSettings ? "border-2 border-nb-ink bg-nb-lemon text-nb-ink shadow-nb-xs" : "border-2 border-nb-ink text-nb-ink-soft hover:bg-nb-lemon-soft" }`}
                   aria-expanded={showSettings}
                   aria-haspopup="true"
                 >
                   <Settings2 size={13} aria-hidden="true" />
                   <span className="hidden sm:inline">Settings</span>
                   {settingsSummary && (
-                    <span className="hidden md:inline text-[10px] text-gray-400 ml-1">
+                    <span className="hidden md:inline text-[10px] text-nb-ink-soft/75 ml-1">
                       ({settingsSummary})
                     </span>
                   )}
@@ -193,21 +165,15 @@ export default function JpgToPDFPage() {
                 {/* Settings dropdown panel */}
                 {showSettings && (
                   <div
-                    className="
-                      absolute right-0 top-full mt-2 z-50
-                      w-[320px] sm:w-[380px]
-                      bg-white border border-gray-200
-                      shadow-2xl p-4 sm:p-5
-                      animate-in fade-in slide-in-from-top-2 duration-200
-                    "
+                    className="absolute right-0 top-full mt-2 z-50 w-[320px] sm:w-[380px] bg-nb-paper border-2 border-nb-ink shadow-nb-lg p-4 sm:p-5 animate-fadeIn"
                   >
                     <div className="flex items-center justify-between mb-4">
-                      <p className="text-sm font-bold text-gray-900">
+                      <p className="text-sm font-bold text-nb-ink">
                         Document Settings
                       </p>
                       <button
                         onClick={() => setShowSettings(false)}
-                        className="text-gray-400 hover:text-gray-600 p-1"
+                        className="text-nb-ink-soft/75 hover:text-nb-ink-soft p-1"
                         aria-label="Close settings"
                       >
                         <X size={14} />
@@ -219,7 +185,7 @@ export default function JpgToPDFPage() {
                       <div>
                         <label
                           htmlFor="dd-page-size"
-                          className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-1"
+                          className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider block mb-1"
                         >
                           Page Size
                         </label>
@@ -227,7 +193,7 @@ export default function JpgToPDFPage() {
                           id="dd-page-size"
                           value={pageSize}
                           onChange={(e) => setPageSize(e.target.value)}
-                          className="w-full border border-gray-200 px-3 h-10 text-sm font-medium text-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-400 bg-white"
+                          className="w-full border-2 border-nb-ink px-3 h-10 text-sm font-medium text-nb-ink focus:outline-none bg-nb-paper"
                         >
                           <optgroup label="Auto">
                             <option value="fit">Fit to Image</option>
@@ -255,7 +221,7 @@ export default function JpgToPDFPage() {
                       <div>
                         <label
                           htmlFor="dd-orientation"
-                          className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-1"
+                          className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider block mb-1"
                         >
                           Orientation
                         </label>
@@ -264,7 +230,7 @@ export default function JpgToPDFPage() {
                           value={orientation}
                           onChange={(e) => setOrientation(e.target.value)}
                           disabled={pageSize === "fit"}
-                          className="w-full border border-gray-200 px-3 h-10 text-sm font-medium text-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-400 bg-white disabled:bg-gray-100 disabled:text-gray-400"
+                          className="w-full border-2 border-nb-ink px-3 h-10 text-sm font-medium text-nb-ink focus:outline-none bg-nb-paper disabled:bg-nb-cream-deep disabled:text-nb-ink-soft/75"
                         >
                           <option value="auto">Auto (based on image)</option>
                           <option value="portrait">Portrait ↕</option>
@@ -277,11 +243,11 @@ export default function JpgToPDFPage() {
                         <div className="flex justify-between items-center mb-1">
                           <label
                             htmlFor="dd-margin"
-                            className="text-[10px] font-bold text-gray-400 uppercase tracking-wider"
+                            className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider"
                           >
                             Margin
                           </label>
-                          <span className="text-[10px] font-bold text-gray-600 bg-gray-100 px-2 py-0.5">
+                          <span className="text-[10px] font-bold text-nb-ink-soft bg-nb-cream-deep px-2 py-0.5">
                             {margin}px
                           </span>
                         </div>
@@ -292,22 +258,22 @@ export default function JpgToPDFPage() {
                           max="50"
                           value={margin}
                           onChange={(e) => setMargin(Number(e.target.value))}
-                          className="w-full accent-[#4A70A9] h-1.5 bg-gray-200 appearance-none cursor-pointer"
+                          className="h-1.5 w-full cursor-pointer appearance-none bg-nb-cream-deep accent-nb-coral-deep"
                         />
-                        <div className="flex justify-between text-[10px] font-bold text-gray-400 mt-1">
+                        <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/75 mt-1">
                           <span>None</span>
                           <span>Large</span>
                         </div>
                       </div>
 
                       {pageSize !== "fit" && (
-                        <div className="bg-blue-50 border border-blue-100 p-2.5 flex items-start gap-2">
+                        <div className="flex items-start gap-2 border-2 border-nb-ink bg-nb-sky/40 p-2.5">
                           <Maximize2
                             size={12}
-                            className="text-black shrink-0 mt-0.5"
+                            className="text-nb-ink shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
-                          <p className="text-[11px] font-medium text-gray-700">
+                          <p className="text-[11px] font-medium text-nb-ink-soft">
                             Images will be centered and scaled to fit the
                             selected page size.
                           </p>
@@ -322,18 +288,7 @@ export default function JpgToPDFPage() {
               <button
                 onClick={handleConvert}
                 disabled={isLoading || files.length === 0}
-                className={`
-                  flex items-center gap-1.5
-                  px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px]
-                  font-bold text-xs sm:text-sm text-white
-                  transition-all shadow-sm
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
-                  ${
-                    isLoading
-                      ? "bg-primary/50 cursor-wait"
-                      : "bg-primary hover:bg-primary-hover active:scale-[0.98]"
-                  }
-                `}
+                className={`nb-btn nb-btn-sm ${isLoading || files.length === 0 ? "cursor-not-allowed border-dashed bg-nb-paper text-nb-ink/40 shadow-none" : "bg-nb-lemon hover:bg-nb-ink hover:text-nb-cream"}`}
               >
                 {isLoading ? (
                   <Loader2
@@ -355,11 +310,7 @@ export default function JpgToPDFPage() {
               {/* Close */}
               <button
                 onClick={handleClear}
-                className="
-                  text-gray-400 hover:text-red-500
-                  transition-colors min-h-[34px] px-1
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400
-                "
+                className="text-nb-ink-soft/75 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1 focus-visible:outline-none"
                 aria-label="Clear all images"
               >
                 <X size={16} aria-hidden="true" />
@@ -386,13 +337,13 @@ export default function JpgToPDFPage() {
           {error && (
             <div
               role="alert"
-              className="mb-4 flex items-center gap-3 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral/30 px-4 py-3 text-sm text-nb-cream"
             >
               <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
               <span className="flex-1">{error}</span>
               <button
                 onClick={() => setError(null)}
-                className="text-red-400 hover:text-red-600 font-bold text-lg leading-none"
+                className="text-nb-coral-deep hover:text-nb-coral-deep font-bold text-lg leading-none"
                 aria-label="Dismiss"
               >
                 ×
@@ -404,38 +355,27 @@ export default function JpgToPDFPage() {
           {!hasFiles && (
             <div
               {...getRootProps()}
-              className={`
-                border-2 border-dashed cursor-pointer
-                p-10 sm:p-16 lg:p-20
-                text-center flex flex-col items-center justify-center
-                transition-colors duration-200 min-h-[280px]
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
-                ${
-                  isDragActive
-                    ? "border-primary bg-red-50"
-                    : "border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100"
-                }
-              `}
+              className={`border-[3px] border-dashed cursor-pointer p-10 sm:p-16 lg:p-20 text-center flex flex-col items-center justify-center transition-colors duration-200 min-h-[280px] focus-visible:outline-none ${ isDragActive ? "border-nb-ink bg-nb-coral" : "border-nb-ink bg-nb-cream hover:-translate-y-0.5 hover:bg-nb-cream-deep hover:shadow-nb" }`}
             >
               <input {...getInputProps()} aria-label="Upload images" />
               <div
-                className="w-16 h-16 bg-white border border-gray-200 text-primary flex items-center justify-center mb-5 shadow-sm"
+                className="mb-6 flex h-16 w-16 -rotate-3 items-center justify-center border-[3px] border-nb-ink bg-nb-lemon text-nb-ink shadow-nb-sm"
                 aria-hidden="true"
               >
                 <ImageIcon size={30} strokeWidth={1.5} />
               </div>
-              <p className="font-bold text-lg sm:text-xl text-gray-900 mb-2">
+              <p className="font-display text-xl tracking-tight text-nb-ink sm:text-2xl">
                 {isDragActive
                   ? "Drop your images here"
                   : "Drag & drop images here"}
               </p>
-              <p className="text-gray-500 text-sm sm:text-base mb-8">
+              <p className="text-nb-ink-soft/75 text-sm sm:text-base mb-8">
                 Supports JPG, JPEG, and PNG
               </p>
               <button
                 type="button"
                 onClick={open}
-                className="bg-primary hover:bg-primary-hover text-white px-8 py-3 text-sm sm:text-base font-bold shadow-md min-h-[48px] flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gray-400 focus-visible:ring-offset-2"
+                className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none"
               >
                 <FilePlus2 size={20} aria-hidden="true" /> Select Images
               </button>

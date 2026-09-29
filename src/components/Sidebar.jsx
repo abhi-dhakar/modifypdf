@@ -32,67 +32,67 @@ const TOOLS = [
     name: "Merge PDF",
     path: "/merge-pdf",
     icon: Combine,
-    softColor: "text-orange-600",
+    accent: "bg-nb-lemon",
   },
   {
     name: "Add Watermark",
     path: "/add-watermark",
     icon: Stamp,
-    softColor: "text-teal-600",
+    accent: "bg-nb-berry",
   },
   {
     name: "Split PDF",
     path: "/split-pdf",
     icon: Scissors,
-    softColor: "text-blue-600",
+    accent: "bg-nb-sky",
   },
   {
     name: "Compress PDF",
     path: "/compress-pdf",
     icon: Archive,
-    softColor: "text-green-600",
+    accent: "bg-nb-lime",
   },
   {
     name: "PDF to Word",
     path: "/pdf-to-word",
     icon: FileText,
-    softColor: "text-indigo-600",
+    accent: "bg-nb-mint",
   },
   {
     name: "Word to PDF",
     path: "/word-to-pdf",
     icon: FileText,
-    softColor: "text-violet-600",
+    accent: "bg-nb-mint",
   },
   {
     name: "JPG to PDF",
     path: "/jpg-to-pdf",
     icon: FileImage,
-    softColor: "text-pink-600",
+    accent: "bg-nb-tangerine",
   },
   {
     name: "PDF to JPG",
     path: "/pdf-to-jpg",
     icon: FileImage,
-    softColor: "text-rose-600",
+    accent: "bg-nb-tangerine",
   },
   {
     name: "Rotate PDF",
     path: "/rotate-pdf",
     icon: RotateCw,
-    softColor: "text-amber-600",
+    accent: "bg-nb-lilac",
   },
   {
     name: "Lock PDF",
     path: "/lock-pdf",
     icon: Lock,
-    softColor: "text-red-600",
+    accent: "bg-nb-coral",
   },
   {
     name: "Unlock PDF",
     path: "/unlock-pdf",
     icon: Unlock,
-    softColor: "text-emerald-600",
+    accent: "bg-nb-coral",
   },
 ];
 
@@ -101,7 +101,7 @@ const RESOURCES = [
     name: "Blog",
     path: "/blog",
     icon: BookOpen,
-    softColor: "text-slate-700",
+    accent: "bg-nb-cream-deep",
   },
 ];
 
@@ -119,25 +119,25 @@ function Brand({ collapsed = false }) {
   return (
     <Link
       href="/"
-      className="group flex  items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+      className="group flex items-center gap-2.5 focus-visible:outline-none"
       aria-label="ModifyPDF home"
     >
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-red-100 shadow-sm">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center border-[3px] border-nb-ink bg-nb-lemon shadow-nb-xs transition-transform group-hover:-rotate-6">
         <Image
           src="/logo.png"
-          alt="ModifyPDF logo"
-          width={24}
-          height={24}
-          className="h-6 w-6 object-contain"
+          alt=""
+          width={22}
+          height={22}
+          className="h-5 w-5 object-contain"
         />
       </div>
       {!collapsed && (
-        <div className="flex min-w-[120px] flex-col">
-          <span className="text-base font-black tracking-tight text-gray-900 transition-colors group-hover:text-red-600">
-            Modify<span className="text-red-600">PDF</span>
+        <div className="flex min-w-[110px] flex-col">
+          <span className="font-display text-[17px] leading-none tracking-tight text-nb-ink">
+            Modify<span className="text-nb-coral-deep">PDF</span>
           </span>
-          <span className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">
-            Free PDF Tools
+          <span className="mt-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-nb-ink-soft/70">
+            Free PDF tools
           </span>
         </div>
       )}
@@ -151,18 +151,12 @@ function Brand({ collapsed = false }) {
 function CollapsedTooltip({ label }) {
   return (
     <span
-      className="
-        absolute left-full  ml-4 whitespace-nowrap border border-gray-200
-        bg-white px-3 py-1.5 text-sm font-semibold text-gray-900 shadow-xl
-        opacity-0 scale-95 -translate-x-2 transition-all duration-200
-        pointer-events-none z-[100]
-        group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-0
-      "
+      className="absolute left-full ml-3 whitespace-nowrap border-[3px] border-nb-ink bg-nb-lemon px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-nb-ink shadow-nb-sm opacity-0 scale-95 -translate-x-2 transition-all duration-200 pointer-events-none z-[100] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-x-0"
       role="tooltip"
     >
       {label}
       <span
-        className="absolute right-full top-1/2 -translate-y-1/2 border-4 border-transparent border-r-white"
+        className="absolute right-full top-1/2 -translate-y-1/2 border-4 border-transparent border-r-nb-ink"
         aria-hidden="true"
       />
     </span>
@@ -179,35 +173,19 @@ function DesktopNavLink({ item, isActive, isCollapsed }) {
     <Link
       href={item.path}
       aria-current={isActive ? "page" : undefined}
-      className={`
-        group relative flex min-h-[46px] items-center gap-3 px-3 py-2.5
-        transition-all duration-200 outline-none
-        focus-visible:ring-2 focus-visible:ring-red-500
-        ${isCollapsed ? "justify-center" : ""}
-        ${
-          isActive
-            ? `bg-gray-100 border rounded-r-full ${item.softColor} ring-1 ring-white shadow-sm`
-            : "text-gray-600 hover:bg-gray-200 hover:text-gray-900"
-        }
-      `}
+      className={`group relative flex min-h-[46px] items-center gap-2.5 px-2.5 py-2 outline-none transition-all duration-150 ${isCollapsed ? "justify-center" : ""} ${ isActive ? "border-2 border-nb-ink bg-nb-lemon text-nb-ink shadow-nb-xs" : "border-2 border-transparent text-nb-ink-soft hover:border-nb-ink hover:bg-nb-cream-deep hover:text-nb-ink" }`}
     >
       <span
-        className={`
-    flex h-8 w-8 shrink-0 items-center justify-center transition-all
-    ${item.softColor}
-    
-  `}
+        className={`flex h-7 w-7 shrink-0 items-center justify-center border-2 border-nb-ink transition-transform group-hover:-rotate-6 ${isActive ? "bg-nb-paper" : item.accent}`}
         aria-hidden="true"
       >
-        <Icon size={18} />
+        <Icon size={15} strokeWidth={2.4} />
       </span>
 
       {!isCollapsed && (
-        <>
-          <span className="flex-1 whitespace-nowrap text-sm font-semibold">
-            {item.name}
-          </span>
-        </>
+        <span className="flex-1 whitespace-nowrap text-[13px] font-bold">
+          {item.name}
+        </span>
       )}
 
       {isCollapsed && <CollapsedTooltip label={item.name} />}
@@ -221,7 +199,7 @@ function DesktopNavLink({ item, isActive, isCollapsed }) {
 function SectionLabel({ label, hidden }) {
   if (hidden) return null;
   return (
-    <p className="mb-2 px-3 text-[10px] font-black uppercase tracking-[0.22em] text-gray-400">
+    <p className="mb-2 px-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-nb-ink-soft/70">
       {label}
     </p>
   );
@@ -242,12 +220,7 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={`
-        fixed left-0 top-0 z-50 hidden h-screen flex-col
-        border-r border-gray-300 bg-gray-50 shadow-xl shadow-gray-100/50
-        transition-[width] duration-300 ease-in-out md:flex
-        ${isCollapsed ? "w-[70px]" : "w-[180px]"}
-      `}
+      className={`fixed left-0 top-0 z-50 hidden h-screen flex-col border-r-[3px] border-nb-ink bg-nb-cream transition-[width] duration-300 ease-in-out md:flex ${isCollapsed ? "w-[70px]" : "w-[180px]"}`}
       aria-label="Main navigation"
     >
       {/* Collapse toggle */}
@@ -255,11 +228,7 @@ export default function Sidebar() {
         onClick={toggleCollapsed}
         aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         aria-expanded={!isCollapsed}
-        className="
-          absolute -right-3 top-10 z-50 rounded-2xl border border-gray-300 bg-white p-1
-          text-gray-500 shadow-lg transition-transform hover:scale-105 hover:text-red-600
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500
-        "
+        className="absolute -right-3.5 top-10 z-50 border-[3px] border-nb-ink bg-nb-lemon p-1 text-nb-ink shadow-nb-xs transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-none"
       >
         {isCollapsed ? (
           <ChevronRight size={16} aria-hidden="true" />
@@ -270,9 +239,7 @@ export default function Sidebar() {
 
       {/* Logo */}
       <div
-        className={`mx-0 mb-4 flex shrink-0 items-center justify-center border-b border-gray-300 ${
-          isCollapsed ? "pb-2 pt-2" : "pb-1.5 pt-1 pl-3"
-        }`}
+        className={`mx-0 mb-3 flex shrink-0 items-center justify-center border-b-[3px] border-nb-ink ${ isCollapsed ? "pb-2.5 pt-2.5" : "pb-2.5 pt-2.5 pl-3" }`}
       >
         <Brand collapsed={isCollapsed} />
       </div>
@@ -296,7 +263,7 @@ export default function Sidebar() {
           ))}
         </ul>
 
-        <div className="mt-4 border-t border-gray-200 pt-4">
+        <div className="mx-2 mt-4 border-t-2 border-dashed border-nb-ink/40 pt-4">
           <SectionLabel label="Resources" hidden={isCollapsed} />
           <ul className="list-none space-y-1">
             {RESOURCES.map((item) => (
@@ -314,7 +281,7 @@ export default function Sidebar() {
 
       {/* Footer links */}
       {!isCollapsed && (
-        <div className="shrink-0 border-t border-gray-200 px-4 py-4">
+        <div className="shrink-0 border-t-[3px] border-nb-ink bg-nb-cream-deep px-3.5 py-3.5">
           <nav aria-label="Footer navigation">
             <div className="flex flex-wrap gap-x-3 gap-y-2">
               {FOOTER_LINKS.map((link) => (
@@ -322,22 +289,14 @@ export default function Sidebar() {
                   key={link.path}
                   href={link.path}
                   aria-current={pathname === link.path ? "page" : undefined}
-                  className={`
-                    py-1 text-xs font-medium transition-colors
-                    focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500
-                    ${
-                      pathname === link.path
-                        ? "text-red-600"
-                        : "text-gray-400 hover:text-gray-700"
-                    }
-                  `}
+                  className={`py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors focus-visible:outline-none ${ pathname === link.path ? "text-nb-coral-deep" : "text-nb-ink-soft/70 hover:text-nb-ink" }`}
                 >
                   {link.name}
                 </Link>
               ))}
             </div>
           </nav>
-          <p className="mt-3 text-xs text-gray-400">
+          <p className="mt-3 font-mono text-[10px] uppercase tracking-wider text-nb-ink-soft/70">
             © {new Date().getFullYear()} ModifyPDF
           </p>
         </div>

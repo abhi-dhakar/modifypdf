@@ -126,29 +126,29 @@ const RESTRICTIONS = [
     icon: Printer,
     label: "Enable printing",
     desc: "Print PDFs that were previously blocked from printing",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-sky/40",
   },
   {
     icon: Copy,
     label: "Allow copying",
     desc: "Copy text and images from the document for reuse",
-    color: "text-purple-600",
-    bg: "bg-purple-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lilac/40",
   },
   {
     icon: Pencil,
     label: "Enable editing",
     desc: "Modify the PDF or fill in forms without limits",
-    color: "text-emerald-600",
-    bg: "bg-emerald-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-mint/40",
   },
   {
     icon: FileCheck,
     label: "Clean PDF",
     desc: "Behaves like a standard PDF with no owner restrictions",
-    color: "text-amber-600",
-    bg: "bg-amber-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lemon-soft",
   },
 ];
 
@@ -181,19 +181,19 @@ const FAQS = [
 
 export default function UnlockPdfSeoContent() {
   return (
-    <div className="mt-12 sm:mt-16 border-t border-gray-200">
+    <div className="mt-12 sm:mt-16 border-t-[3px] border-nb-ink">
       {/* Intro */}
-      <section className="bg-gray-50 px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <section className="border-t-[3px] border-nb-ink bg-nb-cream px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-5xl text-center">
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
+          <p className="nb-kicker mb-4">
             Free online PDF unlocker
           </p>
 
-          <h2 className="mx-auto max-w-3xl text-2xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+          <h2 className="mx-auto max-w-3xl text-[30px] leading-[1.05] tracking-tight text-nb-ink sm:text-[42px]">
             Unlock protected PDFs and remove restrictions
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-nb-ink-soft sm:text-lg">
             Remove password protection and owner restrictions from PDFs you own.
             Fast, secure, and processed directly in your browser.
           </p>
@@ -202,13 +202,13 @@ export default function UnlockPdfSeoContent() {
             {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
               <div
                 key={title}
-                className="border border-gray-200 bg-white p-5 text-left shadow-sm"
+                className="border-[3px] border-nb-ink bg-nb-paper p-5 text-left shadow-nb-xs"
               >
-                <div className="mb-4 flex h-11 w-11 items-center justify-center bg-red-50 text-primary">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center border-2 border-nb-ink bg-nb-coral text-nb-ink">
                   <Icon size={22} aria-hidden="true" />
                 </div>
-                <h3 className="mb-2 font-bold text-gray-900">{title}</h3>
-                <p className="text-sm leading-6 text-gray-600">{text}</p>
+                <h3 className="mb-2 font-bold text-nb-ink">{title}</h3>
+                <p className="text-sm leading-6 text-nb-ink-soft">{text}</p>
               </div>
             ))}
           </div>
@@ -216,9 +216,9 @@ export default function UnlockPdfSeoContent() {
       </section>
 
       {/* Steps */}
-      <section className="bg-white px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+      <section className="border-t-[3px] border-nb-ink bg-nb-paper px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
         <div className="mx-auto max-w-4xl">
-          <h2 className="text-2xl font-extrabold text-gray-900 text-center mb-8">
+          <h2 className="text-2xl font-extrabold text-nb-ink text-center mb-8">
             How to unlock a PDF file
           </h2>
 
@@ -227,17 +227,17 @@ export default function UnlockPdfSeoContent() {
               const Icon = item.icon;
               return (
                 <li key={item.step}>
-                  <div className="bg-gray-50 border border-gray-200 p-6 text-center h-full flex flex-col">
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center bg-white text-primary shadow-sm">
+                  <div className="flex h-full flex-col border-[3px] border-nb-ink bg-nb-cream p-6 text-center shadow-nb-xs">
+                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center border-[3px] border-nb-ink bg-nb-lemon text-nb-ink shadow-nb-xs">
                       <Icon size={24} />
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-nb-ink-soft/75 mb-2">
                       Step {item.step}
                     </span>
-                    <h3 className="font-bold text-gray-900 text-lg mb-2">
+                    <h3 className="mb-2 font-display text-lg leading-tight tracking-tight text-nb-ink">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-gray-600">{item.desc}</p>
+                    <p className="text-sm text-nb-ink-soft">{item.desc}</p>
                   </div>
                 </li>
               );
@@ -253,24 +253,20 @@ export default function UnlockPdfSeoContent() {
         return (
           <section
             key={section.heading}
-            className={`px-4 py-14 sm:px-6 sm:py-20 lg:px-8 ${
-              index % 2 === 0 ? "bg-gray-50" : "bg-white"
-            }`}
+            className={`px-4 py-14 sm:px-6 sm:py-20 lg:px-8 ${ index % 2 === 0 ? "bg-nb-cream" : "bg-nb-paper" }`}
           >
             <div
-              className={`mx-auto flex max-w-6xl flex-col items-center gap-10 lg:gap-16 ${
-                reverse ? "lg:flex-row-reverse" : "lg:flex-row"
-              }`}
+              className={`mx-auto flex max-w-6xl flex-col items-center gap-10 lg:gap-16 ${ reverse ? "lg:flex-row-reverse" : "lg:flex-row" }`}
             >
               {/* Image */}
               <div className="w-full lg:w-1/2">
-                <div className="overflow-hidden border border-gray-200 bg-white shadow-xl">
-                  <div className="flex items-center gap-1.5 border-b border-gray-200 bg-gray-50 px-3 py-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
+                <div className="overflow-hidden border-2 border-nb-ink bg-nb-paper shadow-nb">
+                  <div className="flex items-center gap-1.5 border-b-[3px] border-nb-ink bg-nb-cream px-3 py-2">
+                    <span className="h-2.5 w-2.5 border-2 border-nb-ink bg-nb-lemon" />
+                    <span className="h-2.5 w-2.5 border-2 border-nb-ink bg-nb-lemon" />
+                    <span className="h-2.5 w-2.5 border-2 border-nb-ink bg-nb-mint" />
                   </div>
-                  <div className="relative aspect-[16/9] bg-gray-50">
+                  <div className="relative aspect-[16/9] bg-nb-cream">
                     <Image
                       src={section.image}
                       alt={section.imageAlt}
@@ -285,14 +281,14 @@ export default function UnlockPdfSeoContent() {
 
               {/* Content */}
               <div className="w-full lg:w-1/2">
-                <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
+                <p className="nb-kicker mb-4">
                   {section.eyebrow}
                 </p>
-                <h2 className="mb-5 text-2xl font-extrabold leading-tight text-gray-900 sm:text-3xl">
+                <h2 className="mb-5 text-2xl font-extrabold leading-tight text-nb-ink sm:text-3xl">
                   {section.heading}
                 </h2>
 
-                <div className="space-y-4 text-base leading-7 text-gray-600">
+                <div className="space-y-4 text-base leading-7 text-nb-ink-soft">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -302,9 +298,9 @@ export default function UnlockPdfSeoContent() {
                   {section.bullets.map((bullet) => (
                     <li
                       key={bullet}
-                      className="flex items-start gap-3 text-sm leading-6 text-gray-700 sm:text-base"
+                      className="flex items-start gap-3 text-sm leading-6 text-nb-ink-soft sm:text-base"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-red-50 text-primary">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-2 border-nb-ink bg-nb-coral text-nb-ink">
                         <Check size={13} strokeWidth={3} aria-hidden="true" />
                       </span>
                       <span>{bullet}</span>
@@ -318,13 +314,13 @@ export default function UnlockPdfSeoContent() {
       })}
 
       {/* Restrictions removed */}
-      <section className="bg-gray-50 px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <section className="border-t-[3px] border-nb-ink bg-nb-cream px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 text-center">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
+            <p className="nb-kicker mb-4">
               What gets removed
             </p>
-            <h2 className="text-2xl font-extrabold text-gray-900 sm:text-3xl">
+            <h2 className="text-2xl font-extrabold text-nb-ink sm:text-3xl">
               Restrictions removed when you unlock a PDF
             </h2>
           </div>
@@ -335,15 +331,15 @@ export default function UnlockPdfSeoContent() {
               return (
                 <li
                   key={item.label}
-                  className="border border-gray-200 bg-white p-5 text-center shadow-sm"
+                  className="border-[3px] border-nb-ink bg-nb-paper p-5 text-center shadow-nb-xs transition-all hover:-translate-y-1 hover:shadow-nb"
                 >
                   <div
                     className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center ${item.bg} ${item.color}`}
                   >
                     <Icon size={26} aria-hidden="true" />
                   </div>
-                  <h3 className="mb-2 font-bold text-gray-900">{item.label}</h3>
-                  <p className="text-sm leading-6 text-gray-600">{item.desc}</p>
+                  <h3 className="mb-2 font-bold text-nb-ink">{item.label}</h3>
+                  <p className="text-sm leading-6 text-nb-ink-soft">{item.desc}</p>
                 </li>
               );
             })}
@@ -352,20 +348,20 @@ export default function UnlockPdfSeoContent() {
       </section>
 
       {/* Device strip */}
-      <section className="bg-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <section className="border-t-[3px] border-nb-ink bg-nb-paper px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div className="mx-auto max-w-4xl text-center">
-          <div className="inline-flex items-center justify-center gap-2 mb-4 bg-red-50 text-primary px-4 py-1.5">
+          <div className="nb-chip nb-sticker mb-4">
             <Smartphone size={16} aria-hidden="true" />
             <span className="text-xs font-bold uppercase tracking-wider">
               Works on any device
             </span>
           </div>
 
-          <h2 className="text-2xl font-extrabold text-gray-900 sm:text-3xl mb-3">
+          <h2 className="text-2xl font-extrabold text-nb-ink sm:text-3xl mb-3">
             Unlock PDFs on desktop, tablet, or phone
           </h2>
 
-          <p className="text-base leading-7 text-gray-600 sm:text-lg mx-auto max-w-2xl">
+          <p className="text-base leading-7 text-nb-ink-soft sm:text-lg mx-auto max-w-2xl">
             No installation. No app download. The Unlock PDF tool runs in any
             modern browser on Windows, Mac, iPhone, and Android.
           </p>
@@ -373,13 +369,13 @@ export default function UnlockPdfSeoContent() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-gray-50 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <section className="border-t-[3px] border-nb-ink bg-nb-cream px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <div className="mb-8 text-center">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
+            <p className="nb-kicker mb-4">
               Questions and answers
             </p>
-            <h2 className="text-2xl font-extrabold text-gray-900 sm:text-3xl">
+            <h2 className="text-2xl font-extrabold text-nb-ink sm:text-3xl">
               Frequently asked questions about unlocking PDFs
             </h2>
           </div>

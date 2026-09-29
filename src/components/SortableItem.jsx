@@ -102,31 +102,13 @@ export default function SortableItem({ id, file, index, onRemove }) {
       style={style}
       {...attributes}
       {...listeners}
-      className={`
-        relative bg-white border border-gray-200
-        select-none list-none
-        transition-shadow duration-200
-        cursor-grab active:cursor-grabbing
-        touch-none
-        ${
-          isDragging
-            ? "opacity-60 shadow-2xl ring-2 ring-blue-400 z-50 scale-[1.03]"
-            : "hover:shadow-md shadow-sm"
-        }
-      `}
+      className={`group relative cursor-grab touch-none select-none list-none border-[3px] border-nb-ink bg-nb-paper transition-all duration-150 active:cursor-grabbing ${ isDragging ? "z-50 scale-[1.03] opacity-70 shadow-nb-lg" : "shadow-nb-xs hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-nb" }`}
       aria-label={`File ${index + 1}: ${file.name}. Drag to reorder.`}
       role="listitem"
     >
       {/* Order badge */}
       <div
-        className="
-          absolute top-2 left-2 z-10
-          w-6 h-6 rounded-2xl
-          bg-blue-600 text-white
-          flex items-center justify-center
-          text-[10px] font-black
-          pointer-events-none
-        "
+        className="pointer-events-none absolute left-2 top-2 z-10 flex h-6 w-6 items-center justify-center border-2 border-nb-ink bg-nb-lemon font-mono text-[10px] font-bold text-nb-ink"
         aria-hidden="true"
       >
         {index + 1}
@@ -142,23 +124,14 @@ export default function SortableItem({ id, file, index, onRemove }) {
         onPointerDown={(e) => e.stopPropagation()}
         onMouseDown={(e) => e.stopPropagation()}
         onTouchStart={(e) => e.stopPropagation()}
-        className="
-          absolute top-2 right-2 z-20
-          w-7 h-7
-          bg-red-500 hover:bg-red-600
-          text-white flex items-center justify-center
-          shadow-md transition-colors
-          cursor-pointer
-          touch-manipulation
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400
-        "
+        className="absolute right-2 top-2 z-20 flex h-7 w-7 cursor-pointer touch-manipulation items-center justify-center border-2 border-nb-ink bg-nb-paper text-nb-ink shadow-nb-xs transition-all hover:-translate-y-0.5 hover:bg-nb-coral focus-visible:outline-none"
         aria-label={`Remove ${file.name}`}
       >
         <X size={13} aria-hidden="true" />
       </button>
 
       {/* PDF Preview */}
-      <div className="w-full aspect-[3/4] flex items-center justify-center bg-gray-50 overflow-hidden pt-8">
+      <div className="flex aspect-[3/4] w-full items-center justify-center overflow-hidden bg-nb-cream-deep pt-8">
         {thumbnailUrl ? (
           <img
             src={thumbnailUrl}
@@ -169,25 +142,25 @@ export default function SortableItem({ id, file, index, onRemove }) {
         ) : (
           // Loading / fallback state
           <div className="flex flex-col items-center gap-2">
-            <div className="w-10 h-12 bg-red-500 flex items-end justify-center pb-1 shadow-sm">
-              <span className="text-white text-[9px] font-black tracking-wider">
+            <div className="flex h-12 w-10 items-end justify-center border-2 border-nb-ink bg-nb-coral pb-1">
+              <span className="font-mono text-[9px] font-bold tracking-wider text-nb-ink">
                 PDF
               </span>
             </div>
-            <div className="w-4 h-4 border-2 rounded-xl border-gray-300 border-t-blue-500  animate-spin" />
+            <div className="h-4 w-4 animate-spin border-2 border-nb-ink border-t-nb-lemon" />
           </div>
         )}
       </div>
 
       {/* File info */}
-      <div className="px-2 py-2 border-t border-gray-100">
+      <div className="px-2 py-2 border-t-[3px] border-nb-ink">
         <p
-          className="text-xs text-gray-700 font-medium truncate"
+          className="text-xs text-nb-ink-soft font-medium truncate"
           title={file.name}
         >
           {file.name}
         </p>
-        <p className="text-[10px] text-gray-400 mt-0.5">
+        <p className="text-[10px] text-nb-ink-soft/75 mt-0.5">
           {formatSize(file.size)}
         </p>
       </div>

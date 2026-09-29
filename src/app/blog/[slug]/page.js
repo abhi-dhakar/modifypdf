@@ -166,16 +166,19 @@ export default async function BlogPost({ params }) {
 
       <div className="max-w-3xl mx-auto">
         {/* Breadcrumbs – visible */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm text-gray-500 mt-6 sm:mt-0 mb-6">
-          <Link href="/" className="hover:text-red-600 inline-flex items-center gap-1">
-            <Home size={14} /> Home
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-6 mt-6 flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-nb-ink-soft sm:mt-0"
+        >
+          <Link href="/" className="inline-flex items-center gap-1.5 transition-colors hover:text-nb-coral-deep">
+            <Home size={13} strokeWidth={3} aria-hidden="true" /> Home
           </Link>
-          <ChevronRight size={14} className="text-gray-400" />
-          <Link href="/blog" className="hover:text-red-600">
+          <ChevronRight size={12} strokeWidth={3} className="text-nb-ink/40" aria-hidden="true" />
+          <Link href="/blog" className="transition-colors hover:text-nb-coral-deep">
             Blog
           </Link>
-          <ChevronRight size={14} className="text-gray-400" />
-          <span aria-current="page" className="font-semibold text-gray-900 truncate max-w-[160px]">
+          <ChevronRight size={12} strokeWidth={3} className="text-nb-ink/40" aria-hidden="true" />
+          <span aria-current="page" className="max-w-[160px] truncate border-b-[3px] border-nb-lemon pb-0.5 text-nb-ink">
             {post.title}
           </span>
         </nav>
@@ -183,36 +186,36 @@ export default async function BlogPost({ params }) {
         {/* Back */}
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-sm font-medium text-gray-500
-                     hover:text-red-600 transition-colors mb-6 group"
+          className="group mb-6 inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-nb-ink-soft transition-colors hover:text-nb-coral-deep"
         >
           <ArrowLeft
-            size={16}
-            className="group-hover:-translate-x-1 transition-transform"
+            size={15}
+            strokeWidth={3}
+            aria-hidden="true"
+            className="transition-transform group-hover:-translate-x-1"
           />
-          Back to Blog
+          Back to blog
         </Link>
 
         {/* Header */}
         <header className="mb-8">
           {post.tag && (
             <div
-              className="inline-flex items-center gap-1.5 bg-red-50 text-red-600
-                            text-sm font-bold px-4 py-2 rounded-sm mb-5"
+              className="nb-chip nb-sticker mb-5"
             >
-              <Tag size={14} /> {post.tag}
+              <Tag size={13} strokeWidth={2.6} aria-hidden="true" /> {post.tag}
             </div>
           )}
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-5">
+          <h1 className="mb-5 text-[34px] leading-[1.0] tracking-[-0.03em] text-nb-ink sm:text-[46px]">
             {post.title}
           </h1>
 
-          <p className="text-gray-600 text-base sm:text-lg mb-6">
+          <p className="mb-6 text-base leading-8 text-nb-ink-soft sm:text-lg">
             {post.excerpt}
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-500 pb-6 border-b">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b-[3px] border-nb-ink pb-6 font-mono text-[11px] font-bold uppercase tracking-wider text-nb-ink-soft">
             <span className="flex items-center gap-1.5">
               <Calendar size={15} />
               {safeLocaleDate(post.date)}
@@ -229,25 +232,27 @@ export default async function BlogPost({ params }) {
         </header>
 
         {/* Content – ensure headings are crawlable + GFM tables */}
-        <article className="prose prose-base sm:prose-lg max-w-none prose-headings:tracking-tight prose-a:text-red-600 hover:prose-a:text-red-700 prose-table:border prose-th:bg-gray-50">
+        <article className="nb-prose prose prose-base max-w-none sm:prose-lg prose-headings:tracking-tight prose-h2:font-display prose-h2:text-[30px] prose-h2:leading-tight sm:prose-h2:text-[36px]">
           <MDXRemote source={post.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
         </article>
 
         {/* Related – internal linking helps indexing */}
         {related.length > 0 && (
-          <div className="border-t pt-10 mt-12 mb-8">
-            <h2 className="text-xl font-bold mb-5">Related Articles</h2>
+          <div className="mt-12 mb-8 border-t-[3px] border-nb-ink pt-10">
+            <h2 className="mb-5 font-display text-2xl tracking-tight text-nb-ink">
+              Keep reading
+            </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {related.map((p) => (
                 <Link
                   key={p.slug}
                   href={`/blog/${p.slug}`}
-                  className="bg-white border rounded-sm p-5 hover:shadow-md hover:border-red-200 transition"
+                  className="border-[3px] border-nb-ink bg-nb-paper p-5 shadow-nb-xs transition-all hover:-translate-y-1 hover:shadow-nb"
                 >
-                  <h3 className="font-bold text-base mb-2 line-clamp-2">{p.title}</h3>
-                  <p className="text-sm text-gray-500 line-clamp-2">{p.excerpt}</p>
-                  <p className="text-sm text-gray-500 flex items-center gap-1.5 mt-3">
+                  <h3 className="mb-2 font-display text-base leading-snug tracking-tight text-nb-ink line-clamp-2">{p.title}</h3>
+                  <p className="text-sm text-nb-ink-soft/75 line-clamp-2">{p.excerpt}</p>
+                  <p className="mt-3 flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-nb-ink-soft/75">
                     <Clock size={14} /> {p.readingTime}
                   </p>
                 </Link>

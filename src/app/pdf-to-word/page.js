@@ -52,22 +52,22 @@ const FEATURES = [
     icon: Shield,
     title: "100% Private",
     desc: "Your files never leave your device. Processing happens locally in your browser — zero server uploads.",
-    color: "text-emerald-600",
-    bg: "bg-emerald-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-mint/40",
   },
   {
     icon: Zap,
     title: "Instant Conversion",
     desc: "No queues, no waiting. Experience lightning-fast PDF to Word conversion powered by client-side tech.",
-    color: "text-amber-600",
-    bg: "bg-amber-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lemon-soft",
   },
   {
     icon: Smartphone,
     title: "Works on Mobile",
     desc: "Convert PDFs to Word on your iPhone, Android, or tablet without needing any app installation.",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-sky/40",
   },
 ];
 
@@ -164,31 +164,21 @@ export default function PdfToWordPage() {
       {hasFile && (
         <>
           <div
-            className={`
-              fixed right-0 z-40
-              bg-white/95 backdrop-blur-md
-              border-b border-gray-200 shadow-sm
-              flex items-center
-              px-3 sm:px-5
-              transition-[left] duration-300 ease-in-out
-              top-[56px] left-0
-              md:top-0
-              ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
-            `}
+            className={`fixed right-0 z-40 bg-nb-cream border-b-[3px] border-nb-ink shadow-nb-sm flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
               {/* Left: file info + mode indicator */}
               <div className="flex items-center gap-2 min-w-0">
                 <div
-                  className="w-6 h-6 bg-blue-100 flex items-center justify-center shrink-0"
+                  className="w-6 h-6 bg-nb-sky/40 flex items-center justify-center shrink-0"
                   aria-hidden="true"
                 >
-                  <FileText size={12} className="text-blue-500" />
+                  <FileText size={12} className="text-nb-ink" />
                 </div>
-                <span className="text-xs sm:text-sm font-semibold text-gray-700 truncate">
+                <span className="text-xs sm:text-sm font-semibold text-nb-ink-soft truncate">
                   {file.name}
                 </span>
-                <span className="hidden sm:inline text-[10px] font-bold text-gray-400 bg-gray-100 px-2 py-0.5">
+                <span className="hidden sm:inline text-[10px] font-bold text-nb-ink-soft/75 bg-nb-cream-deep px-2 py-0.5">
                   {MODES.find((m) => m.key === mode)?.label}
                 </span>
               </div>
@@ -199,18 +189,7 @@ export default function PdfToWordPage() {
                 <button
                   onClick={handleConvert}
                   disabled={isConverting}
-                  className={`
-                    flex items-center gap-1.5
-                    px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px]
-                    font-bold text-xs sm:text-sm text-white
-                    transition-all shadow-sm
-                    focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-1
-                    ${
-                      isConverting
-                        ? "bg-red-100 cursor-wait"
-                        : "bg-primary hover:bg-primary-hover active:scale-[0.98]"
-                    }
-                  `}
+                  className={`nb-btn nb-btn-sm flex items-center gap-1.5 ${ isConverting ? "cursor-wait bg-nb-lemon-soft" : "bg-nb-lemon hover:bg-nb-ink hover:text-nb-cream" }`}
                 >
                   {isConverting ? (
                     <Loader2
@@ -232,11 +211,7 @@ export default function PdfToWordPage() {
                 {/* Close */}
                 <button
                   onClick={removeFile}
-                  className="
-                    text-gray-400 hover:text-red-500
-                    transition-colors min-h-[34px] px-1.5
-                    focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400
-                  "
+                  className="text-nb-ink-soft/75 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1.5 focus-visible:outline-none"
                   aria-label="Remove file"
                 >
                   <X size={16} aria-hidden="true" />
@@ -261,13 +236,13 @@ export default function PdfToWordPage() {
           {error && (
             <div
               role="alert"
-              className="mb-4 flex items-center gap-3 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral/30 px-4 py-3 text-sm text-nb-cream"
             >
               <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
               <span className="flex-1">{error}</span>
               <button
                 onClick={() => setError(null)}
-                className="text-red-400 hover:text-red-600 font-bold text-lg"
+                className="text-nb-coral-deep hover:text-nb-coral-deep font-bold text-lg"
                 aria-label="Dismiss"
               >
                 ×
@@ -279,18 +254,7 @@ export default function PdfToWordPage() {
           {!hasFile && (
             <div
               {...getRootProps()}
-              className={`
-                border-2 border-dashed cursor-pointer
-                p-10 sm:p-16 lg:p-20
-                text-center flex flex-col items-center justify-center
-                transition-colors duration-200 min-h-[280px]
-                focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary
-                ${
-                  isDragActive
-                    ? "border-primary bg-primary/10"
-                    : "border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100"
-                }
-              `}
+              className={`border-[3px] border-dashed cursor-pointer p-10 sm:p-16 lg:p-20 text-center flex flex-col items-center justify-center transition-colors duration-200 min-h-[280px] focus-visible:outline-none ${ isDragActive ? "border-nb-ink bg-nb-lemon" : "border-nb-ink bg-nb-cream hover:-translate-y-0.5 hover:bg-nb-cream-deep hover:shadow-nb" }`}
             >
               <input
                 {...getInputProps()}
@@ -298,32 +262,26 @@ export default function PdfToWordPage() {
               />
 
               <div
-                className="w-16 h-16 bg-white border border-gray-200 text-primary flex items-center justify-center mb-5 shadow-sm"
+                className="mb-6 flex h-16 w-16 -rotate-3 items-center justify-center border-[3px] border-nb-ink bg-nb-lemon text-nb-ink shadow-nb-sm"
                 aria-hidden="true"
               >
                 <UploadCloud size={30} strokeWidth={1.5} />
               </div>
 
-              <p className="font-bold text-lg sm:text-xl text-gray-900 mb-2">
+              <p className="font-display text-xl tracking-tight text-nb-ink sm:text-2xl">
                 {isDragActive ? "Drop your PDF here" : "Drag & drop PDF here"}
               </p>
-              <p className="text-gray-500 text-sm sm:text-base mb-2">
+              <p className="text-nb-ink-soft/75 text-sm sm:text-base mb-2">
                 or click the button below to browse
               </p>
-              <p className="text-xs text-gray-400 mb-8">
+              <p className="text-xs text-nb-ink-soft/75 mb-8">
                 Maximum file size: 50 MB
               </p>
 
               <button
                 type="button"
                 onClick={open}
-                className="
-                  bg-primary hover:bg-primary-hover text-white
-                  px-8 py-3 text-sm sm:text-base
-                  font-bold shadow-md min-h-[48px]
-                  flex items-center gap-2 transition-colors
-                  focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-2
-                "
+                className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none"
               >
                 <FilePlus2 size={20} aria-hidden="true" />
                 Select PDF File
@@ -335,16 +293,16 @@ export default function PdfToWordPage() {
           {hasFile && (
             <div className="space-y-5 max-w-2xl mx-auto">
               {/* Mode hint */}
-              <div className="bg-blue-50/50 border border-blue-100 px-4 py-3">
-                <p className="text-sm text-blue-700 font-medium">
+              <div className="bg-nb-sky/30 border-2 border-nb-ink px-4 py-3">
+                <p className="text-sm text-nb-ink font-medium">
                   Choose a conversion mode below, then click{" "}
                   <strong>Convert to Word</strong> in the toolbar above.
                 </p>
               </div>
 
               {/* Mode selector */}
-              <div className="bg-white border border-gray-200 p-5 sm:p-6 shadow-sm">
-                <h2 className="text-base font-bold text-gray-900 mb-4">
+              <div className="bg-nb-paper border-2 border-nb-ink p-5 sm:p-6 shadow-nb-sm">
+                <h2 className="text-base font-bold text-nb-ink mb-4">
                   Choose Conversion Mode
                 </h2>
 
@@ -353,35 +311,27 @@ export default function PdfToWordPage() {
                     <button
                       key={m.key}
                       onClick={() => setMode(m.key)}
-                      className={`
-                        p-4 border-2 text-left transition-all duration-200
-                        focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary
-                        ${
-                          mode === m.key
-                            ? "border-primary bg-primary/10 shadow-sm"
-                            : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
-                        }
-                      `}
+                      className={`p-4 border-2 text-left transition-all duration-200 focus-visible:outline-none ${ mode === m.key ? "border-nb-ink bg-nb-lemon shadow-nb-sm" : "border-nb-ink bg-nb-paper hover:border-nb-ink hover:bg-nb-cream" }`}
                       aria-pressed={mode === m.key}
                     >
                       <span className="text-2xl mb-2 block" aria-hidden="true">
                         {m.icon}
                       </span>
-                      <p className="font-bold text-gray-900 text-sm">
+                      <p className="font-bold text-nb-ink text-sm">
                         {m.label}
                       </p>
-                      <p className="text-xs text-gray-500 mt-1 leading-relaxed">
+                      <p className="text-xs text-nb-ink-soft/75 mt-1 leading-relaxed">
                         {m.desc}
                       </p>
                     </button>
                   ))}
                 </div>
 
-                <div className="bg-amber-50 border border-amber-100 p-3 mt-4 flex gap-3">
+                <div className="bg-nb-lemon-soft border-2 border-nb-ink p-3 mt-4 flex gap-3">
                   <span className="text-base shrink-0" aria-hidden="true">
                     ℹ️
                   </span>
-                  <p className="text-sm text-amber-900 leading-relaxed">
+                  <p className="text-sm text-nb-ink leading-relaxed">
                     <strong>Pro Tip:</strong> For scanned PDFs, use &quot;Image +
                     Text&quot; mode. Formatted mode is best for standard text PDFs.
                   </p>

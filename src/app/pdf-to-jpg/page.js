@@ -25,7 +25,7 @@ const PageSelector = dynamic(() => import("@/components/PageSelector"), {
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center py-16">
-      <Loader2 size={28} className="animate-spin text-gray-400" />
+      <Loader2 size={28} className="animate-spin text-nb-ink-soft/75" />
     </div>
   ),
 });
@@ -160,17 +160,7 @@ export default function PdfToJPGPage() {
       {hasFile && (
         <>
           <div
-            className={`
-        fixed right-0 z-40
-        bg-white/95 backdrop-blur-md
-        border-b border-gray-200 shadow-sm
-        flex items-center
-        px-3 sm:px-5
-        transition-[left] duration-300 ease-in-out
-        top-[56px] left-0
-        md:top-0
-        ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}
-      `}
+            className={`fixed right-0 z-40 bg-nb-cream border-b-[3px] border-nb-ink shadow-nb-sm flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
               {/* Left: mode tabs */}
@@ -182,16 +172,7 @@ export default function PdfToJPGPage() {
                   <button
                     key={key}
                     onClick={() => handleModeChange(key)}
-                    className={`
-                flex items-center gap-1.5 px-3 py-1.5 
-                text-xs font-bold whitespace-nowrap transition-all min-h-[34px]
-                focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary
-                ${
-                  convertMode === key
-                    ? "bg-primary/20 text-primary"
-                    : "text-gray-500 hover:bg-gray-100 hover:text-gray-700"
-                }
-              `}
+                    className={`flex min-h-[34px] items-center gap-1.5 border-2 px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all focus-visible:outline-none ${ convertMode === key ? "border-nb-ink bg-nb-lemon text-nb-ink" : "border-transparent text-nb-ink-soft/75 hover:bg-nb-cream-deep hover:text-nb-ink-soft" }`}
                   >
                     <Icon size={13} aria-hidden="true" />
                     <span className="hidden sm:inline">{label}</span>
@@ -199,7 +180,7 @@ export default function PdfToJPGPage() {
                 ))}
 
                 {convertMode === "selected" && selectedPages.length > 0 && (
-                  <span className="text-[10px] font-bold text-primary bg-primary/10 px-2 py-1 ">
+                  <span className="border-2 border-nb-ink bg-nb-lemon px-2 py-1 font-mono text-[10px] font-bold text-nb-ink">
                     {selectedPages.length} selected
                   </span>
                 )}
@@ -209,22 +190,13 @@ export default function PdfToJPGPage() {
               <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button
                   onClick={() => setShowSettings(!showSettings)}
-                  className={`
-              flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] 
-              text-xs font-bold transition-all
-              focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary
-              ${
-                showSettings
-                  ? "bg-gray-200 text-black border border-gray-400"
-                  : "border border-gray-300 text-gray-600 hover:bg-gray-200"
-              }
-            `}
+                  className={`flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] text-xs font-bold transition-all focus-visible:outline-none ${ showSettings ? "bg-nb-cream-deep text-nb-ink border-2 border-nb-ink" : "border-2 border-nb-ink text-nb-ink-soft hover:bg-nb-cream-deep" }`}
                   aria-expanded={showSettings}
                   aria-haspopup="true"
                 >
                   <Settings2 size={13} aria-hidden="true" />
-                  <span className="hidden  sm:inline">Settings</span>
-                  <span className="hidden md:inline text-[10px] text-gray-400 ml-0.5">
+                  <span className="hidden sm:inline">Settings</span>
+                  <span className="hidden md:inline text-[10px] text-nb-ink-soft/75 ml-0.5">
                     ({settingsSummary})
                   </span>
                   <ChevronDown
@@ -237,18 +209,7 @@ export default function PdfToJPGPage() {
                 <button
                   onClick={handleConvert}
                   disabled={isLoading || !canConvert}
-                  className={`
-              flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 min-h-[34px] 
-              font-bold text-xs sm:text-sm transition-all shadow-sm
-              focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary
-              ${
-                !canConvert
-                  ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                  : isLoading
-                    ? "bg-primary/50 text-white cursor-wait"
-                    : "bg-primary text-white hover:bg-primary-hover hover:rounded-sm active:scale-[0.98]"
-              }
-            `}
+                  className={`nb-btn nb-btn-sm ${!canConvert ? "cursor-not-allowed border-dashed bg-nb-paper text-nb-ink/40 shadow-none" : isLoading ? "cursor-wait bg-nb-lemon-soft" : "bg-nb-lemon hover:bg-nb-ink hover:text-nb-cream"}`}
                 >
                   {isLoading ? (
                     <Loader2
@@ -273,8 +234,7 @@ export default function PdfToJPGPage() {
 
                 <button
                   onClick={removeFile}
-                  className="text-gray-400 hover:text-red-500 transition-colors min-h-[34px] px-1
-                       focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400 rounded"
+                  className="text-nb-ink-soft/75 hover:text-nb-coral-deep transition-colors min-h-[34px] px-1 focus-visible:outline-none"
                   aria-label="Remove file"
                 >
                   <X size={16} aria-hidden="true" />
@@ -289,19 +249,19 @@ export default function PdfToJPGPage() {
               {/* Mobile */}
               <div className="md:hidden">
                 <div
-                  className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[9998]"
+                  className="fixed inset-0 bg-nb-ink/60 z-[9998]"
                   onClick={() => setShowSettings(false)}
                   aria-hidden="true"
                 />
                 <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 pointer-events-none">
-                  <div className="w-full max-w-[340px] pointer-events-auto bg-white border border-gray-200 rounded-sm shadow-2xl p-5">
+                  <div className="w-full max-w-[340px] pointer-events-auto bg-nb-paper border-2 border-nb-ink shadow-nb-lg p-5">
                     <div className="flex items-center justify-between mb-4">
-                      <p className="text-sm font-bold text-gray-900">
+                      <p className="text-sm font-bold text-nb-ink">
                         Output Settings
                       </p>
                       <button
                         onClick={() => setShowSettings(false)}
-                        className="text-gray-400 hover:text-gray-600 p-1"
+                        className="text-nb-ink-soft/75 hover:text-nb-ink-soft p-1"
                         aria-label="Close"
                       >
                         <X size={14} />
@@ -309,7 +269,7 @@ export default function PdfToJPGPage() {
                     </div>
                     <div className="space-y-4">
                       <div>
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                        <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider mb-2">
                           Format
                         </p>
                         <div className="flex gap-2">
@@ -317,8 +277,7 @@ export default function PdfToJPGPage() {
                             <button
                               key={f}
                               onClick={() => setFormat(f)}
-                              className={`flex-1 py-2.5  text-sm font-bold border-2 transition-all min-h-[44px]
-                          ${format === f ? "border-primary bg-primary/10 text-primary" : "border-gray-200 text-gray-600 hover:border-gray-300"}`}
+                              className={`flex-1 py-2.5 text-sm font-bold border-2 transition-all min-h-[44px] ${format === f ? "border-nb-ink bg-nb-lemon text-nb-coral-deep" : "border-nb-ink text-nb-ink-soft hover:border-nb-ink"}`}
                             >
                               {f.toUpperCase()}
                             </button>
@@ -327,10 +286,10 @@ export default function PdfToJPGPage() {
                       </div>
                       <div>
                         <div className="flex justify-between items-center mb-2">
-                          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                          <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider">
                             Quality
                           </p>
-                          <span className="text-[10px] font-bold text-gray-600 bg-gray-100 px-2 py-0.5 rounded">
+                          <span className="text-[10px] font-bold text-nb-ink-soft bg-nb-cream-deep px-2 py-0.5">
                             {quality}% ({getQualityLabel(quality)})
                           </span>
                         </div>
@@ -341,24 +300,24 @@ export default function PdfToJPGPage() {
                           value={quality}
                           onChange={(e) => setQuality(Number(e.target.value))}
                           disabled={format === "png"}
-                          className="w-full accent-primary h-1.5 bg-gray-200  appearance-none cursor-pointer disabled:opacity-40"
+                          className="w-full accent-primary h-1.5 bg-nb-cream-deep appearance-none cursor-pointer disabled:opacity-40"
                         />
-                        <div className="flex justify-between text-[10px] font-bold text-gray-400 mt-1">
+                        <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/75 mt-1">
                           <span>Small</span>
                           <span>Best</span>
                         </div>
                         {format === "png" && (
-                          <p className="text-[10px] text-gray-400 mt-1">
+                          <p className="text-[10px] text-nb-ink-soft/75 mt-1">
                             PNG is always lossless
                           </p>
                         )}
                       </div>
                       <div>
                         <div className="flex justify-between items-center mb-2">
-                          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                          <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider">
                             Resolution
                           </p>
-                          <span className="text-[10px] font-bold text-gray-600 bg-gray-100 px-2 py-0.5 rounded">
+                          <span className="text-[10px] font-bold text-nb-ink-soft bg-nb-cream-deep px-2 py-0.5">
                             {SCALE_LABELS[scale].split("—")[0].trim()}
                           </span>
                         </div>
@@ -369,9 +328,9 @@ export default function PdfToJPGPage() {
                           step="1"
                           value={scale}
                           onChange={(e) => setScale(Number(e.target.value))}
-                          className="w-full accent-primary h-1.5 bg-gray-200  appearance-none cursor-pointer"
+                          className="w-full accent-primary h-1.5 bg-nb-cream-deep appearance-none cursor-pointer"
                         />
-                        <div className="flex justify-between text-[10px] font-bold text-gray-400 mt-1">
+                        <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/75 mt-1">
                           <span>72 DPI</span>
                           <span>288 DPI</span>
                         </div>
@@ -383,22 +342,16 @@ export default function PdfToJPGPage() {
 
               {/* Desktop */}
               <div
-                className={`
-            hidden md:block
-            fixed z-50
-            top-[52px]
-            transition-[right] duration-300
-            right-15 lg:right-19
-          `}
+                className={`hidden md:block fixed z-50 top-[52px] transition-[right] duration-300 right-15 lg:right-19`}
               >
-                <div className="w-[360px] bg-white border rounded-sm border-gray-200  shadow-2xl p-5">
+                <div className="w-[360px] bg-nb-paper border-2 border-nb-ink shadow-nb-lg p-5">
                   <div className="flex items-center justify-between mb-4">
-                    <p className="text-sm font-bold text-gray-900">
+                    <p className="text-sm font-bold text-nb-ink">
                       Output Settings
                     </p>
                     <button
                       onClick={() => setShowSettings(false)}
-                      className="text-gray-700 hover:text-gray-800 p-1"
+                      className="text-nb-ink-soft hover:text-nb-ink p-1"
                       aria-label="Close"
                     >
                       <X size={14} />
@@ -406,7 +359,7 @@ export default function PdfToJPGPage() {
                   </div>
                   <div className="space-y-4">
                     <div>
-                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                      <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider mb-2">
                         Format
                       </p>
                       <div className="flex gap-2">
@@ -414,8 +367,7 @@ export default function PdfToJPGPage() {
                           <button
                             key={f}
                             onClick={() => setFormat(f)}
-                            className={`flex-1 py-2  text-sm font-bold border-2 transition-all min-h-[40px]
-                        ${format === f ? "border-gray-600 bg-gray-400/10 text-black" : "border-gray-200 text-gray-600 hover:border-gray-400"}`}
+                            className={`flex-1 py-2 text-sm font-bold border-2 transition-all min-h-[40px] ${format === f ? "border-nb-ink bg-nb-ink/10 text-nb-ink" : "border-nb-ink text-nb-ink-soft hover:border-nb-ink"}`}
                           >
                             {f.toUpperCase()}
                           </button>
@@ -424,10 +376,10 @@ export default function PdfToJPGPage() {
                     </div>
                     <div>
                       <div className="flex justify-between items-center mb-2">
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                        <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider">
                           Quality
                         </p>
-                        <span className="text-[10px] font-bold text-gray-600 bg-gray-100 px-2 py-0.5 rounded">
+                        <span className="text-[10px] font-bold text-nb-ink-soft bg-nb-cream-deep px-2 py-0.5">
                           {quality}% ({getQualityLabel(quality)})
                         </span>
                       </div>
@@ -438,24 +390,24 @@ export default function PdfToJPGPage() {
                         value={quality}
                         onChange={(e) => setQuality(Number(e.target.value))}
                         disabled={format === "png"}
-                        className="w-full accent-gray-700 h-1.5 bg-gray-200  appearance-none cursor-pointer disabled:opacity-40"
+                        className="w-full accent-gray-700 h-1.5 bg-nb-cream-deep appearance-none cursor-pointer disabled:opacity-40"
                       />
-                      <div className="flex justify-between text-[10px] font-bold text-gray-400 mt-1">
+                      <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/75 mt-1">
                         <span>Small Size</span>
                         <span>Best Quality</span>
                       </div>
                       {format === "png" && (
-                        <p className="text-[10px] text-gray-400 mt-1">
+                        <p className="text-[10px] text-nb-ink-soft/75 mt-1">
                           PNG is always lossless
                         </p>
                       )}
                     </div>
                     <div>
                       <div className="flex justify-between items-center mb-2">
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                        <p className="text-[10px] font-bold text-nb-ink-soft/75 uppercase tracking-wider">
                           Resolution
                         </p>
-                        <span className="text-[10px] font-bold text-gray-600 bg-gray-100 px-2 py-0.5 rounded">
+                        <span className="text-[10px] font-bold text-nb-ink-soft bg-nb-cream-deep px-2 py-0.5">
                           {SCALE_LABELS[scale].split("—")[0].trim()}
                         </span>
                       </div>
@@ -466,9 +418,9 @@ export default function PdfToJPGPage() {
                         step="1"
                         value={scale}
                         onChange={(e) => setScale(Number(e.target.value))}
-                        className="w-full accent-gray-700 h-1.5 bg-gray-200  appearance-none cursor-pointer"
+                        className="w-full accent-gray-700 h-1.5 bg-nb-cream-deep appearance-none cursor-pointer"
                       />
-                      <div className="flex justify-between text-[10px] font-bold text-gray-400 mt-1">
+                      <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/75 mt-1">
                         <span>72 DPI</span>
                         <span>288 DPI (HD)</span>
                       </div>
@@ -495,13 +447,13 @@ export default function PdfToJPGPage() {
           {error && (
             <div
               role="alert"
-              className="mb-4 flex items-center gap-3  border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral/30 px-4 py-3 text-sm text-nb-cream"
             >
               <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
               <span className="flex-1">{error}</span>
               <button
                 onClick={() => setError(null)}
-                className="text-red-400 hover:text-red-600 font-bold text-lg"
+                className="text-nb-coral-deep hover:text-nb-coral-deep font-bold text-lg"
                 aria-label="Dismiss"
               >
                 ×
@@ -512,18 +464,7 @@ export default function PdfToJPGPage() {
           {!hasFile && (
             <div
               {...getRootProps()}
-              className={`
-                border-2 border-dashed  cursor-pointer
-                p-10 sm:p-16 lg:p-20
-                text-center flex flex-col items-center justify-center
-                transition-colors duration-200 min-h-[280px]
-                focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary
-                ${
-                  isDragActive
-                    ? "border-primary bg-teal-50"
-                    : "border-gray-300 bg-gray-50 hover:border-gray-400 hover:bg-gray-100"
-                }
-              `}
+              className={`border-[3px] border-dashed cursor-pointer p-10 sm:p-16 lg:p-20 text-center flex flex-col items-center justify-center transition-colors duration-200 min-h-[280px] focus-visible:outline-none ${ isDragActive ? "border-nb-ink bg-nb-mint/40" : "border-nb-ink bg-nb-cream hover:-translate-y-0.5 hover:bg-nb-cream-deep hover:shadow-nb" }`}
             >
               <input
                 {...getInputProps()}
@@ -531,28 +472,24 @@ export default function PdfToJPGPage() {
               />
 
               <div
-                className="w-16 h-16 bg-white border border-gray-200 text-primary  flex items-center justify-center mb-5 shadow-sm"
+                className="mb-6 flex h-16 w-16 -rotate-3 items-center justify-center border-[3px] border-nb-ink bg-nb-lemon text-nb-ink shadow-nb-sm"
                 aria-hidden="true"
               >
                 <UploadCloud size={30} strokeWidth={1.5} />
               </div>
 
-              <p className="font-bold text-lg sm:text-xl text-gray-900 mb-2">
+              <p className="font-display text-xl tracking-tight text-nb-ink sm:text-2xl">
                 {isDragActive
                   ? "Drop your PDF here"
                   : "Drag & drop a PDF file here"}
               </p>
-              <p className="text-gray-500 text-sm sm:text-base mb-8">
+              <p className="text-nb-ink-soft/75 text-sm sm:text-base mb-8">
                 or click the button below to browse
               </p>
 
               <button
                 type="button"
-                className="
-                  bg-primary text-white px-8 py-3  text-sm sm:text-base
-                  font-bold shadow-md min-h-[48px] flex items-center gap-2
-                  pointer-events-none select-none
-                "
+                className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none select-none"
                 aria-hidden="true"
                 tabIndex={-1}
               >
@@ -563,8 +500,8 @@ export default function PdfToJPGPage() {
 
           {hasFile && (
             <div className="space-y-4">
-              <div className="bg-blue-50/50 border border-blue-100  px-4 py-3">
-                <p className="text-sm text-blue-500 font-medium">
+              <div className="bg-nb-sky/30 border-2 border-nb-ink px-4 py-3">
+                <p className="text-sm text-nb-ink font-medium">
                   {convertMode === "all"
                     ? "All pages will be converted to images and bundled in a ZIP download."
                     : "Click pages below to select which ones to convert to images."}
@@ -572,7 +509,7 @@ export default function PdfToJPGPage() {
               </div>
 
               {convertMode === "selected" && (
-                <div className="bg-white border border-gray-200 shadow-sm  p-4 sm:p-5">
+                <div className="bg-nb-paper border-2 border-nb-ink shadow-nb-sm p-4 sm:p-5">
                   <PageSelector
                     file={file}
                     mode="extract"
@@ -583,23 +520,23 @@ export default function PdfToJPGPage() {
               )}
 
               {convertMode === "all" && (
-                <div className="bg-white border border-gray-200 shadow-sm  p-8 text-center">
+                <div className="bg-nb-paper border-2 border-nb-ink shadow-nb-sm p-8 text-center">
                   <div
-                    className="w-16 h-16 bg-teal-50 text-primary  flex items-center justify-center mx-auto mb-4"
+                    className="w-16 h-16 bg-nb-mint/40 text-nb-coral-deep flex items-center justify-center mx-auto mb-4"
                     aria-hidden="true"
                   >
                     <ImageDown size={28} />
                   </div>
-                  <h3 className="font-bold text-gray-900 text-lg mb-2">
+                  <h3 className="font-bold text-nb-ink text-lg mb-2">
                     Convert All Pages
                   </h3>
-                  <p className="text-gray-500 text-sm max-w-md mx-auto mb-2">
+                  <p className="text-nb-ink-soft/75 text-sm max-w-md mx-auto mb-2">
                     Every page in{" "}
-                    <strong className="text-gray-700">{file.name}</strong> will
+                    <strong className="text-nb-ink-soft">{file.name}</strong> will
                     be converted to {format.toUpperCase()} at{" "}
                     {SCALE_LABELS[scale]}.
                   </p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-nb-ink-soft/75">
                     Click <strong>Convert All</strong> in the toolbar above to
                     start.
                   </p>
@@ -607,14 +544,14 @@ export default function PdfToJPGPage() {
               )}
 
               {convertMode === "selected" && selectedPages.length > 0 && (
-                <div className="flex items-center justify-between bg-teal-50 border border-teal-100  px-4 py-3 md:hidden">
-                  <p className="text-sm font-medium text-teal-700">
+                <div className="flex items-center justify-between bg-nb-mint/40 border-2 border-nb-ink px-4 py-3 md:hidden">
+                  <p className="text-sm font-medium text-nb-ink">
                     {selectedPages.length} page
                     {selectedPages.length !== 1 ? "s" : ""} selected
                   </p>
                   <button
                     onClick={() => setSelectedPages([])}
-                    className="text-xs font-bold text-teal-500 hover:text-teal-700"
+                    className="text-xs font-bold text-nb-ink hover:text-nb-ink"
                   >
                     Clear
                   </button>

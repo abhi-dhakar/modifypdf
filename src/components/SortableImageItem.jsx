@@ -52,21 +52,13 @@ export default function SortableImageItem({
       style={style}
       {...attributes}
       {...(!isMobile ? listeners : {})}
-      className={`
-        relative bg-white border border-gray-400 overflow-hidden shadow-sm
-        ${!isMobile ? "cursor-grab active:cursor-grabbing" : "cursor-default"}
-        select-none transition-shadow duration-200
-        ${isDragging ? "opacity-50 shadow-xl ring-2 ring-gray-400 z-50 scale-105 touch-none" : "hover:shadow-md"}
-      `}
+      className={`group relative overflow-hidden border-[3px] border-nb-ink bg-nb-paper transition-all duration-150 select-none ${!isMobile ? "cursor-grab active:cursor-grabbing" : "cursor-default"} ${isDragging ? "z-50 scale-105 touch-none opacity-60 shadow-nb-lg" : "shadow-nb-xs hover:-translate-y-0.5 hover:shadow-nb"}`}
     >
       {/* Mobile Move Handle — 4 arrows icon for rearrangement */}
       {isMobile && (
         <div
           {...listeners}
-          className="absolute bottom-1.5 left-1.5 w-8 h-8
-                     bg-gray-300 text-white
-                     flex items-center justify-center shadow-lg z-20
-                     cursor-grab active:cursor-grabbing touch-none"
+          className="absolute bottom-2 left-2 z-20 flex h-8 w-8 cursor-grab touch-none items-center justify-center border-2 border-nb-ink bg-nb-paper text-nb-ink shadow-nb-xs active:cursor-grabbing"
           title="Drag to rearrange"
         >
           <Move size={16} />
@@ -79,20 +71,14 @@ export default function SortableImageItem({
           onRemove(index);
         }}
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute top-1.5 right-1.5 w-6 h-6 sm:w-6 sm:h-6
-                   bg-red-500 text-white
-                   flex items-center justify-center hover:bg-red-600
-                   shadow-md z-20 cursor-pointer
-                   touch-manipulation"
+        className="absolute right-2 top-2 z-20 flex h-6 w-6 cursor-pointer touch-manipulation items-center justify-center border-2 border-nb-ink bg-nb-paper text-nb-ink shadow-nb-xs transition-colors hover:bg-nb-coral"
       >
         <X size={13} />
       </button>
 
       {/* Order badge */}
       <div
-        className="absolute top-1.5 left-1.5 w-5 h-5 sm:w-6 sm:h-6
-                      bg-blue-600 text-white rounded-2xl
-                      flex items-center justify-center text-xs font-bold z-10"
+        className="absolute left-2 top-2 z-10 flex h-6 w-6 items-center justify-center border-2 border-nb-ink bg-nb-lemon font-mono text-[10px] font-bold text-nb-ink"
       >
         {index + 1}
       </div>
@@ -101,17 +87,13 @@ export default function SortableImageItem({
       <button
         onClick={handleRotate}
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute bottom-10 sm:bottom-12 right-1.5
-                   w-7 h-7 bg-white border border-gray-300 rounded-2xl
-                   flex items-center justify-center
-                   hover:bg-gray-100 shadow-sm z-10 cursor-pointer
-                   touch-manipulation"
+        className="absolute bottom-11 right-2 z-10 flex h-7 w-7 cursor-pointer touch-manipulation items-center justify-center border-2 border-nb-ink bg-nb-cream text-nb-ink shadow-nb-xs transition-colors hover:bg-nb-lemon sm:bottom-12"
       >
-        <RotateCw size={12} className="text-gray-600" />
+        <RotateCw size={12} strokeWidth={2.6} className="text-nb-ink" />
       </button>
 
       {/* Image preview */}
-      <div className="w-full aspect-[3/4] flex items-center justify-center p-2 sm:p-3 pt-8 sm:pt-10 bg-gray-50">
+      <div className="flex aspect-[3/4] w-full items-center justify-center bg-nb-cream-deep p-2 pt-8 sm:p-3 sm:pt-10">
         <img
           src={imageUrl}
           alt={file.name}
@@ -123,7 +105,7 @@ export default function SortableImageItem({
 
       {/* File name */}
       <p
-        className="text-xs text-gray-600 text-center truncate px-2 py-1.5 sm:py-2 border-t"
+        className="truncate border-t-[3px] border-nb-ink bg-nb-paper px-2 py-2 text-center font-mono text-[10px] font-bold uppercase tracking-wide text-nb-ink-soft"
         title={file.name}
       >
         {file.name}

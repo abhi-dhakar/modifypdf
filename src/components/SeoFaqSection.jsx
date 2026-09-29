@@ -10,33 +10,34 @@ export default function SeoFaqSection({
   const [open, setOpen] = useState(null);
 
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-      <div className="max-w-3xl mx-auto">
-        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-10">
+    <section className="border-t-[3px] border-nb-ink bg-nb-cream px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-3xl">
+        <p className="nb-kicker mb-4">FAQ</p>
+        <h2 className="mb-10 text-3xl leading-[1.05] tracking-tight text-nb-ink sm:text-[38px]">
           {heading}
         </h2>
 
-        <div className="flex flex-col divide-y divide-gray-200 border border-gray-200 rounded-2xl overflow-hidden">
+        <div className="flex flex-col divide-y-[3px] divide-nb-ink border-[3px] border-nb-ink bg-nb-paper shadow-nb">
           {faqs.map((faq, i) => (
-            <div key={i} className="bg-white">
+            <div key={i} className={open === i ? "bg-nb-lemon-soft" : "bg-nb-paper"}>
               <button
                 onClick={() => setOpen(open === i ? null : i)}
-                className="w-full flex items-center justify-between px-6 py-4 text-left gap-4 hover:bg-gray-50 transition-colors"
+                aria-expanded={open === i}
+                className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-nb-lemon-soft focus-visible:outline-none sm:px-6"
               >
-                <span className="font-semibold text-gray-800 text-sm sm:text-base">
+                <span className="text-sm font-bold leading-snug text-nb-ink sm:text-base">
                   {faq.question}
                 </span>
                 <span
-                  className={`flex-shrink-0 w-6 h-6 rounded-full bg-red-50 flex items-center justify-center transition-transform duration-200 ${
-                    open === i ? "rotate-45" : ""
-                  }`}
+                  className={`flex h-7 w-7 flex-none items-center justify-center border-2 border-nb-ink bg-nb-paper transition-transform duration-200 ${ open === i ? "rotate-45" : "" }`}
+                  aria-hidden="true"
                 >
                   <svg
-                    className="w-3.5 h-3.5 text-red-600"
+                    className="h-3.5 w-3.5 text-nb-ink"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
-                    strokeWidth={2.5}
+                    strokeWidth={3}
                   >
                     <path
                       strokeLinecap="round"
@@ -48,13 +49,13 @@ export default function SeoFaqSection({
               </button>
 
               <div
-                className={`overflow-hidden transition-all duration-300 ${
-                  open === i ? "max-h-96" : "max-h-0"
-                }`}
+                className={`grid transition-[grid-template-rows] duration-300 ease-out ${ open === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]" }`}
               >
-                <p className="px-6 pb-5 text-gray-600 text-sm sm:text-base leading-relaxed">
-                  {faq.answer}
-                </p>
+                <div className="overflow-hidden">
+                  <p className="px-5 pb-5 text-sm leading-7 text-nb-ink-soft sm:px-6 sm:text-base">
+                    {faq.answer}
+                  </p>
+                </div>
               </div>
             </div>
           ))}

@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#F5C857",
+  themeColor: "#fdf6e3",
 };
 
 export default function ProcessingPage() {

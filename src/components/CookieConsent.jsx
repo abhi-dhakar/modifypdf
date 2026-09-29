@@ -59,6 +59,22 @@ export default function CookieConsent() {
   }, []);
 
   // ---------------------------------------------------------------------------
+  // Handlers
+  // ---------------------------------------------------------------------------
+  const dismiss = useCallback((value) => {
+    setAnimating(false);
+    // Wait for slide-out animation before unmounting
+    setTimeout(() => {
+      localStorage.setItem(CONSENT_KEY, value);
+      setVisible(false);
+      dispatchConsentEvent(value);
+    }, 300);
+  }, []);
+
+  const handleAccept = useCallback(() => dismiss(CONSENT.ACCEPTED), [dismiss]);
+  const handleReject = useCallback(() => dismiss(CONSENT.REJECTED), [dismiss]);
+
+  // ---------------------------------------------------------------------------
   // Focus trap: keep keyboard focus inside dialog while visible
   // ---------------------------------------------------------------------------
   useEffect(() => {
@@ -67,7 +83,6 @@ export default function CookieConsent() {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    // Focus the first focusable element
     const focusable = dialog.querySelectorAll(
       'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
     );
@@ -91,11 +106,9 @@ export default function CookieConsent() {
           e.preventDefault();
           last?.focus();
         }
-      } else {
-        if (document.activeElement === last) {
-          e.preventDefault();
-          first?.focus();
-        }
+      } else if (document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
       }
     };
 
@@ -103,22 +116,6 @@ export default function CookieConsent() {
     return () => dialog.removeEventListener("keydown", handleKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
-
-  // ---------------------------------------------------------------------------
-  // Handlers
-  // ---------------------------------------------------------------------------
-  const dismiss = useCallback((value) => {
-    setAnimating(false);
-    // Wait for slide-out animation before unmounting
-    setTimeout(() => {
-      localStorage.setItem(CONSENT_KEY, value);
-      setVisible(false);
-      dispatchConsentEvent(value);
-    }, 300);
-  }, []);
-
-  const handleAccept = useCallback(() => dismiss(CONSENT.ACCEPTED), [dismiss]);
-  const handleReject = useCallback(() => dismiss(CONSENT.REJECTED), [dismiss]);
 
   if (!visible) return null;
 
@@ -130,79 +127,62 @@ export default function CookieConsent() {
       aria-label="Cookie consent"
       aria-describedby="cookie-consent-description"
       className={[
-        "fixed bottom-0 left-0 right-0 z-[9999] p-4 md:pl-[236px]",
+        "fixed bottom-0 left-0 right-0 z-[9999] p-3 sm:p-4 md:pl-[196px]",
         "transition-transform duration-300 ease-out",
         animating ? "translate-y-0" : "translate-y-full",
       ].join(" ")}
     >
-      <div
-        className="relative max-w-4xl mx-auto bg-gray-800 text-white
-                   shadow-2xl p-5 sm:p-6"
-      >
-        {/* Close button — positioned relative to this container */}
+      <div className="nb-card relative mx-auto flex max-w-4xl flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-5">
+        {/* Close button */}
         <button
           onClick={handleReject}
-          className="absolute top-3 right-3 text-gray-500 hover:text-white rounded-3xl
-                     transition-colors p-1
-                     focus:outline-none focus:ring-2 focus:ring-white/50"
+          className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center border-2 border-nb-ink bg-nb-paper text-nb-ink transition-transform hover:rotate-6 focus-visible:outline-none"
           aria-label="Dismiss cookie consent"
         >
-          <X size={18} aria-hidden="true" />
+          <X size={15} strokeWidth={3} aria-hidden="true" />
         </button>
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pr-6 sm:pr-0">
-          {/* Icon + Text */}
-          <div className="flex items-start gap-3 flex-1">
-            <div
-              className="w-10 h-10 bg-amber-500/20 text-amber-400
-                          flex items-center justify-center shrink-0 mt-0.5"
-              aria-hidden="true"
+        {/* Icon + Text */}
+        <div className="flex flex-1 items-start gap-3.5 pr-8 sm:pr-0">
+          <div
+            className="mt-0.5 flex h-10 w-10 flex-none items-center justify-center border-[3px] border-nb-ink bg-nb-lemon"
+            aria-hidden="true"
+          >
+            <Cookie size={19} strokeWidth={2.4} />
+          </div>
+          <div>
+            <h3 className="font-display text-base tracking-tight text-nb-ink">
+              We use cookies
+            </h3>
+            <p
+              id="cookie-consent-description"
+              className="mt-1 text-sm leading-6 text-nb-ink-soft"
             >
-              <Cookie size={20} />
-            </div>
-            <div>
-              <h3 className="font-bold text-white text-sm mb-1">
-                We use cookies
-              </h3>
-              <p
-                id="cookie-consent-description"
-                className="text-sm text-gray-300 leading-relaxed"
+              Cookies help us understand which PDF tools people actually use.{" "}
+              <Link
+                href="/privacy-policy"
+                className="font-bold text-nb-coral-deep underline decoration-2 underline-offset-2 transition-colors hover:no-underline focus-visible:outline-none"
               >
-                We use cookies for analytics and advertising to improve your
-                experience.{" "}
-                <Link
-                  href="/privacy-policy"
-                  className="underline text-blue-400 hover:text-blue-300
-                             transition-colors focus:outline-none
-                             focus:ring-1 focus:ring-blue-400"
-                >
-                  Read our Privacy Policy
-                </Link>
-              </p>
-            </div>
+                Read our Privacy Policy
+              </Link>
+            </p>
           </div>
+        </div>
 
-          {/* Action Buttons */}
-          <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
-            <button
-              onClick={handleReject}
-              className="flex-1 sm:flex-none px-5 py-2.5 text-sm font-semibold
-                         text-gray-300 bg-gray-800 hover:bg-gray-700
-                          transition-colors min-h-[44px]
-                         focus:outline-none focus:ring-2 focus:ring-white/50"
-            >
-              Reject
-            </button>
-            <button
-              onClick={handleAccept}
-              className="flex-1 sm:flex-none px-5 py-2.5 text-sm font-semibold
-                         text-white bg-blue-600 hover:bg-blue-700
-                         transition-colors min-h-[44px]
-                         focus:outline-none focus:ring-2 focus:ring-blue-400"
-            >
-              Accept All
-            </button>
-          </div>
+        {/* Action Buttons */}
+        <div className="flex w-full items-center gap-3 sm:w-auto sm:flex-none">
+          <button
+            onClick={handleReject}
+            className="nb-btn nb-btn-cream nb-btn-sm flex-1 sm:flex-none"
+          >
+            Reject
+          </button>
+          <button
+            onClick={handleAccept}
+            className="nb-btn nb-btn-yellow nb-btn-sm flex-1 sm:flex-none"
+          >
+            Accept all
+          </button>
         </div>
       </div>
     </div>

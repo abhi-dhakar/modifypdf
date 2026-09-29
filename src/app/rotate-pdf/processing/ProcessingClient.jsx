@@ -122,24 +122,24 @@ export default function ProcessingClient() {
   return (
     <div className="w-full max-w-6xl mx-auto px-4 min-h-[calc(100vh-56px)] md:min-h-screen flex items-center justify-center py-4">
       <div className="w-full">
-        <div className="bg-white border border-gray-200 shadow-sm  lg: p-5 sm:p-8 flex flex-col items-center justify-center text-center">
+        <div className="bg-nb-paper border-2 border-nb-ink shadow-nb-sm lg: p-5 sm:p-8 flex flex-col items-center justify-center text-center">
           <div className="flex justify-center mb-4 sm:mb-6" aria-hidden="true">
             {isError ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-red-50  flex items-center justify-center">
-                <AlertCircle size={36} className="text-red-500" />
+              <div className="flex h-16 w-16 items-center justify-center border-[3px] border-nb-ink bg-nb-coral shadow-nb-sm sm:h-20 sm:w-20">
+                <AlertCircle size={36} strokeWidth={2.4} className="text-nb-ink" />
               </div>
             ) : isLoading ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-indigo-50  flex items-center justify-center">
-                <Loader2 size={36} className="text-[#53629E] animate-spin" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-nb-lilac/40 flex items-center justify-center">
+                <Loader2 size={36} className="text-nb-ink animate-spin" />
               </div>
             ) : (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-green-50  flex items-center justify-center">
-                <CheckCircle size={36} className="text-green-500" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-nb-mint/40 flex items-center justify-center">
+                <CheckCircle size={36} strokeWidth={2.4} className="text-nb-ink" />
               </div>
             )}
           </div>
 
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-gray-900 mb-2 sm:mb-3">
+          <h1 className="mb-2 font-display text-2xl leading-tight tracking-tight text-nb-ink sm:mb-3 sm:text-3xl">
             {isError
               ? "Rotation Failed"
               : isReady
@@ -148,7 +148,7 @@ export default function ProcessingClient() {
           </h1>
 
           <p
-            className="text-sm sm:text-base text-gray-600 mb-5 sm:mb-6"
+            className="text-sm sm:text-base text-nb-ink-soft mb-5 sm:mb-6"
             aria-live="polite"
             aria-atomic="true"
           >
@@ -167,16 +167,16 @@ export default function ProcessingClient() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="Rotation progress"
-                className="w-full bg-gray-100  h-2.5 sm:h-3.5 overflow-hidden shadow-inner"
+                className="w-full bg-nb-cream-deep h-2.5 sm:h-3.5 overflow-hidden shadow-none"
               >
                 <div
-                  className="bg-[#53629E] h-full  transition-all duration-500 ease-out"
+                  className="h-full border-r-2 border-nb-ink bg-nb-lemon transition-all duration-500 ease-out"
                   style={{ width: `${progress}%` }}
                 />
               </div>
               <div className="flex justify-between items-center mt-1.5 px-0.5">
-                <p className="text-xs font-bold text-gray-400">Processing…</p>
-                <p className="text-xs sm:text-sm font-bold text-[#53629E]">
+                <p className="text-xs font-bold text-nb-ink-soft/75">Processing…</p>
+                <p className="text-xs sm:text-sm font-bold text-nb-ink">
                   {progress}%
                 </p>
               </div>
@@ -188,16 +188,7 @@ export default function ProcessingClient() {
               <a
                 href={downloadUrl}
                 download="rotated-document.pdf"
-                className="
-                  w-full sm:w-auto flex items-center justify-center gap-2
-                  bg-green-600 hover:bg-green-700 active:bg-green-800
-                  text-white font-bold text-sm sm:text-base
-                  px-6 py-3 sm:px-8 sm:py-4 min-h-[48px]
-                   transition-all
-                  shadow-[0_4px_14px_0_rgba(22,163,74,0.39)]
-                  active:scale-[0.98] touch-manipulation
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400
-                "
+                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-nb-mint hover:bg-nb-mint active:bg-nb-lemon-soft text-nb-ink font-bold text-sm sm:text-base px-6 py-3 sm:px-8 sm:py-4 min-h-[48px] transition-all shadow-nb-sm active:scale-[0.98] touch-manipulation focus-visible:outline-none"
               >
                 <Download size={18} aria-hidden="true" />
                 Download Rotated PDF
@@ -207,15 +198,7 @@ export default function ProcessingClient() {
             {(isReady || isError) && (
               <Link
                 href="/rotate-pdf"
-                className="
-                  w-full sm:w-auto flex items-center justify-center gap-2
-                  bg-[#53629E] hover:bg-[#3a4a7d] border-2 border-[#53629E]
-                  text-white font-bold text-sm sm:text-base
-                  px-6 py-3 sm:px-8 sm:py-4 min-h-[48px]
-                   transition-all
-                  active:scale-[0.98] touch-manipulation
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#53629E]
-                "
+                className="nb-btn nb-btn-yellow nb-btn-lg w-full touch-manipulation sm:w-auto"
               >
                 <ArrowLeft size={16} aria-hidden="true" />
                 Rotate Another PDF

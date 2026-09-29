@@ -55,34 +55,34 @@ const highlights = [
   {
     icon: Lock,
     label: "No accounts required",
-    color: "text-red-600",
-    bg: "bg-red-50",
+    color: "text-nb-coral-deep",
+    bg: "bg-nb-coral",
   },
   {
     icon: Trash2,
     label: "Files auto-deleted",
-    color: "text-red-500",
-    bg: "bg-red-50",
+    color: "text-nb-coral-deep",
+    bg: "bg-nb-coral",
   },
   {
     icon: BarChart2,
     label: "Anonymous analytics",
-    color: "text-purple-600",
-    bg: "bg-purple-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lilac/40",
   },
   {
     icon: ShieldCheck,
     label: "HTTPS encrypted",
-    color: "text-green-600",
-    bg: "bg-green-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-mint/40",
   },
 ];
 
 const sections = [
   {
     icon: FileText,
-    color: "text-red-600",
-    bg: "bg-red-50",
+    color: "text-nb-coral-deep",
+    bg: "bg-nb-coral",
     title: "1. Information We Collect",
     content: `ModifyPDF does not require you to create an account or log in. We do not collect personal information such as your name, email address, or phone number.
 
@@ -92,8 +92,8 @@ We may automatically collect non-personal technical data such as browser type, d
   },
   {
     icon: Trash2,
-    color: "text-red-500",
-    bg: "bg-red-50",
+    color: "text-nb-coral-deep",
+    bg: "bg-nb-coral",
     title: "2. File Uploads & Deletion",
     content: `Files uploaded to ModifyPDF are used solely for the requested operation, such as merging or converting PDFs.
 
@@ -103,8 +103,8 @@ We strongly recommend not uploading highly sensitive personal documents such as 
   },
   {
     icon: BarChart2,
-    color: "text-yellow-600",
-    bg: "bg-yellow-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lemon-soft",
     title: "3. Google AdSense & Advertising",
     content: `We use Google AdSense to display advertisements. Google may use cookies and web beacons to serve ads based on your visits to this and other websites.
 
@@ -116,8 +116,8 @@ https://policies.google.com/privacy`,
   },
   {
     icon: BarChart2,
-    color: "text-purple-600",
-    bg: "bg-purple-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lilac/40",
     title: "4. Google Analytics",
     content: `We use Google Analytics to understand how users interact with our website. It collects anonymous data such as pages visited and session duration. No personally identifiable information is collected.
 
@@ -126,8 +126,8 @@ https://tools.google.com/dlpage/gaoptout`,
   },
   {
     icon: Cookie,
-    color: "text-orange-500",
-    bg: "bg-orange-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lemon-soft",
     title: "5. Cookies",
     content: `We use cookies to improve your experience.
 
@@ -140,8 +140,8 @@ You can disable cookies in your browser settings. However, disabling cookies may
   },
   {
     icon: Server,
-    color: "text-indigo-600",
-    bg: "bg-indigo-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lilac/40",
     title: "6. Third-Party Services",
     content: `We rely on trusted third-party services to operate ModifyPDF, including:
 
@@ -154,8 +154,8 @@ Each service operates under its own privacy policy.`,
   },
   {
     icon: Users,
-    color: "text-slate-600",
-    bg: "bg-slate-100",
+    color: "text-nb-ink-soft",
+    bg: "bg-nb-cream-deep",
     title: "7. Log Files",
     content: `ModifyPDF follows standard log file practices. Logs may include IP addresses, browser type, ISP, timestamps, referral/exit pages, and pages visited.
 
@@ -163,8 +163,8 @@ This information is not linked to personally identifiable information and is use
   },
   {
     icon: Baby,
-    color: "text-pink-500",
-    bg: "bg-pink-50",
+    color: "text-nb-coral-deep",
+    bg: "bg-nb-coral",
     title: "8. Children's Privacy",
     content: `Our services are not directed at children under the age of 13. We do not knowingly collect personal data from children.
 
@@ -172,8 +172,8 @@ If you believe a child has submitted personal information, please contact us imm
   },
   {
     icon: ShieldCheck,
-    color: "text-green-600",
-    bg: "bg-green-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-mint/40",
     title: "9. Data Security",
     content: `All connections to ModifyPDF are secured using HTTPS encryption. We take reasonable measures to protect your data during transit and processing.
 
@@ -181,8 +181,8 @@ However, no method of internet transmission or electronic storage is 100% secure
   },
   {
     icon: KeyRound,
-    color: "text-red-700",
-    bg: "bg-red-50",
+    color: "text-nb-coral-deep",
+    bg: "bg-nb-coral",
     title: "10. Your Rights Under Indian Law",
     content: `Under the Digital Personal Data Protection Act, 2023 (DPDPA), you may have rights to access, correct, or request deletion of your personal data.
 
@@ -190,8 +190,8 @@ Since ModifyPDF does not intentionally store personal data, these rights are gen
   },
   {
     icon: RefreshCw,
-    color: "text-gray-600",
-    bg: "bg-gray-100",
+    color: "text-nb-ink-soft",
+    bg: "bg-nb-cream-deep",
     title: "11. Changes to This Policy",
     content: `We may update this Privacy Policy from time to time. When we do, the "Last Updated" date will be revised.
 
@@ -199,15 +199,15 @@ Continued use of ModifyPDF after changes means you accept the updated Privacy Po
   },
   {
     icon: CheckCircle,
-    color: "text-teal-600",
-    bg: "bg-teal-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-mint/40",
     title: "12. Consent",
     content: `By using ModifyPDF, you acknowledge that you have read, understood, and agreed to this Privacy Policy.`,
   },
   {
     icon: Mail,
-    color: "text-red-600",
-    bg: "bg-red-50",
+    color: "text-nb-coral-deep",
+    bg: "bg-nb-coral",
     title: "13. Contact Us",
     content: `If you have any questions or concerns about this Privacy Policy, please contact us:
 
@@ -244,14 +244,14 @@ export default function PrivacyPolicy() {
         description="Last Updated: March 19, 2024"
       >
         <div className="max-w-4xl mx-auto text-left">
-          <div className="bg-gradient-to-r from-red-600 to-red-700  p-6 sm:p-8 mb-8 text-white shadow-sm">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-11 h-11  bg-white/15 flex items-center justify-center shrink-0">
+          <div className="mb-8 border-[3px] border-nb-ink bg-nb-coral-deep p-6 text-nb-cream shadow-nb sm:p-8">
+            <div className="mb-3 flex items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center border-[3px] border-nb-cream bg-nb-lemon text-nb-ink">
                 <ShieldCheck size={22} />
               </div>
-              <h2 className="text-xl font-bold">Your Privacy Matters</h2>
+              <h2 className="font-display text-xl tracking-tight text-nb-cream">Your privacy matters</h2>
             </div>
-            <p className="text-base text-red-100 leading-relaxed max-w-2xl">
+            <p className="max-w-2xl text-base leading-relaxed text-nb-cream/90">
               ModifyPDF is built with a privacy-first approach. We do not store
               your files, do not require accounts, and never sell your data to
               anyone.
@@ -264,14 +264,14 @@ export default function PrivacyPolicy() {
               return (
                 <div
                   key={item.label}
-                  className="bg-white border border-gray-200  p-4 text-center hover:shadow-sm transition-shadow"
+                  className="border-[3px] border-nb-ink bg-nb-paper p-4 text-center shadow-nb-xs transition-all hover:-translate-y-1 hover:shadow-nb"
                 >
                   <div
-                    className={`${item.bg} ${item.color} w-12 h-12  flex items-center justify-center mx-auto mb-3`}
+                    className={`mx-auto mb-3 flex h-12 w-12 items-center justify-center border-2 border-nb-ink text-nb-ink ${item.bg}`}
                   >
                     <Icon size={22} />
                   </div>
-                  <p className="text-sm text-gray-700 font-semibold leading-snug">
+                  <p className="text-sm font-bold leading-snug text-nb-ink">
                     {item.label}
                   </p>
                 </div>
@@ -285,19 +285,19 @@ export default function PrivacyPolicy() {
               return (
                 <section
                   key={section.title}
-                  className="bg-white border border-gray-200  p-5 sm:p-6 hover:shadow-sm transition-shadow"
+                  className="border-[3px] border-nb-ink bg-nb-paper p-5 shadow-nb-xs transition-shadow hover:shadow-nb sm:p-6"
                 >
                   <div className="flex items-start gap-3 mb-4">
                     <div
-                      className={`${section.bg} ${section.color} w-10 h-10  flex items-center justify-center shrink-0 mt-0.5`}
+                      className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center border-2 border-nb-ink text-nb-ink ${section.bg}`}
                     >
                       <Icon size={18} />
                     </div>
-                    <h2 className="text-lg font-bold text-gray-900 leading-snug">
+                    <h2 className="font-display text-lg leading-snug tracking-tight text-nb-ink">
                       {section.title}
                     </h2>
                   </div>
-                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed whitespace-pre-line sm:pl-[52px]">
+                  <p className="text-sm sm:text-base text-nb-ink-soft leading-relaxed whitespace-pre-line sm:pl-[52px]">
                     {section.content}
                   </p>
                 </section>
@@ -305,20 +305,20 @@ export default function PrivacyPolicy() {
             })}
           </div>
 
-          <div className="mt-10 pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-gray-500">
+          <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t-2 border-dashed border-nb-ink/40 pt-6 sm:flex-row">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-nb-ink-soft/75">
               © {new Date().getFullYear()} ModifyPDF. All rights reserved.
             </p>
-            <div className="flex items-center gap-5 text-sm text-gray-500">
+            <div className="flex items-center gap-5 font-mono text-[11px] font-bold uppercase tracking-wider text-nb-ink-soft/75">
               <Link
                 href="/terms"
-                className="hover:text-red-600 transition-colors"
+                className="hover:text-nb-coral-deep transition-colors"
               >
                 Terms of Service
               </Link>
               <Link
                 href="/contact"
-                className="hover:text-red-600 transition-colors"
+                className="hover:text-nb-coral-deep transition-colors"
               >
                 Contact
               </Link>

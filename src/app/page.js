@@ -24,7 +24,7 @@ import HomeHeader from "@/components/HomeHeader";
 // ---------------------------------------------------------------------------
 // Viewport & Metadata
 // ---------------------------------------------------------------------------
-export const viewport = { themeColor: "#ffffff" };
+export const viewport = { themeColor: "#fdf6e3" };
 
 export const metadata = {
   title: "Free PDF Tools Online — Merge, Split, Compress | ModifyPDF",
@@ -67,14 +67,14 @@ const TOOLS = [
     icon: Combine,
     desc: "Combine multiple PDFs into one document.",
     badge: "Popular",
-    color: "bg-orange-500 text-white",
+    accent: "bg-nb-lemon",
   },
   {
     name: "Split PDF",
     path: "/split-pdf",
     icon: Scissors,
     desc: "Extract pages or split into ranges.",
-    color: "bg-blue-500 text-white",
+    accent: "bg-nb-sky",
   },
   {
     name: "Compress PDF",
@@ -82,42 +82,42 @@ const TOOLS = [
     icon: Archive,
     desc: "Reduce file size without quality loss.",
     badge: "Smart",
-    color: "bg-green-500 text-white",
+    accent: "bg-nb-lime",
   },
   {
     name: "PDF to Word",
     path: "/pdf-to-word",
     icon: FileText,
     desc: "Convert PDF to editable .docx format.",
-    color: "bg-indigo-500 text-white",
+    accent: "bg-nb-mint",
   },
   {
     name: "Word to PDF",
     path: "/word-to-pdf",
     icon: FileText,
     desc: "Turn .doc/.docx files into PDF.",
-    color: "bg-violet-500 text-white",
+    accent: "bg-nb-mint",
   },
   {
     name: "JPG to PDF",
     path: "/jpg-to-pdf",
     icon: FileImage,
     desc: "Convert images into a PDF document.",
-    color: "bg-pink-500 text-white",
+    accent: "bg-nb-tangerine",
   },
   {
     name: "PDF to JPG",
     path: "/pdf-to-jpg",
     icon: FileImage,
     desc: "Convert PDF pages to images.",
-    color: "bg-rose-500 text-white",
+    accent: "bg-nb-tangerine",
   },
   {
     name: "Rotate PDF",
     path: "/rotate-pdf",
     icon: RotateCw,
     desc: "Fix upside-down or sideways pages.",
-    color: "bg-amber-500 text-white",
+    accent: "bg-nb-lilac",
   },
   {
     name: "Add Watermark",
@@ -125,22 +125,36 @@ const TOOLS = [
     icon: Stamp,
     desc: "Stamp text onto every PDF page.",
     badge: "New",
-    color: "bg-teal-500 text-white",
+    accent: "bg-nb-berry",
   },
   {
     name: "Lock PDF",
     path: "/lock-pdf",
     icon: Lock,
     desc: "Password-protect your PDF file.",
-    color: "bg-red-500 text-white",
+    accent: "bg-nb-coral",
   },
   {
     name: "Unlock PDF",
     path: "/unlock-pdf",
     icon: Unlock,
     desc: "Remove password from a PDF.",
-    color: "bg-emerald-500 text-white",
+    accent: "bg-nb-coral",
   },
+];
+
+const MARQUEE = [
+  "Merge",
+  "Split",
+  "Compress",
+  "PDF to Word",
+  "Word to PDF",
+  "JPG to PDF",
+  "PDF to JPG",
+  "Rotate",
+  "Watermark",
+  "Lock",
+  "Unlock",
 ];
 
 const FEATURES = [
@@ -148,27 +162,24 @@ const FEATURES = [
     icon: ShieldCheck,
     title: "100% Private & Secure",
     desc: "All files are processed in your browser. We never upload, store, or read your documents.",
-    color: "text-emerald-600",
-    bg: "bg-emerald-50",
+    accent: "bg-nb-lime",
   },
   {
     icon: Zap,
     title: "Lightning Fast",
     desc: "No queues, no waiting. Get results in seconds powered by modern browser technology.",
-    color: "text-amber-600",
-    bg: "bg-amber-50",
+    accent: "bg-nb-lemon",
   },
   {
     icon: Smartphone,
     title: "Works Everywhere",
     desc: "Fully responsive on desktop, tablet, and mobile. No app or installation required.",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    accent: "bg-nb-sky",
   },
 ];
 
 const STATS = [
-  { value: "11+", label: "Free tools", icon: Star },
+  { value: "11", label: "Free tools", icon: Star },
   { value: "100%", label: "Free forever", icon: CheckCircle },
   { value: "0", label: "Sign-ups needed", icon: Users },
   { value: "0", label: "Watermarks added", icon: Globe },
@@ -253,6 +264,52 @@ function FaqJsonLd() {
 }
 
 // ---------------------------------------------------------------------------
+// Small building blocks
+// ---------------------------------------------------------------------------
+function ToolTicker() {
+  return (
+    <div className="nb-marquee overflow-hidden border-t-0 bg-nb-ink" aria-hidden="true">
+      {[0, 1].map((track) => (
+        <div className="nb-marquee-track" key={track}>
+          {MARQUEE.map((item) => (
+            <span
+              className="nb-marquee-item text-nb-cream"
+              key={`${track}-${item}`}
+            >
+              {item}
+              <span className="nb-marquee-star text-nb-lemon">✦</span>
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SectionHeading({ kicker, title, children, align = "center" }) {
+  return (
+    <div
+      className={
+        align === "center"
+          ? "mx-auto mb-12 max-w-2xl text-center"
+          : "mb-12 max-w-2xl"
+      }
+      data-reveal
+    >
+      <p className="nb-kicker">{kicker}</p>
+      <h2 className="mt-4 text-3xl tracking-tight text-nb-ink sm:text-[42px] sm:leading-[1.05]">
+        {title}
+      </h2>
+      {children && (
+        <p className="mt-4 text-base leading-7 text-nb-ink-soft sm:text-lg">
+          {children}
+        </p>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Homepage
 // ---------------------------------------------------------------------------
 export default function Home() {
@@ -264,140 +321,160 @@ export default function Home() {
       <HomeHeader />
 
       {/* ── MAIN ───────────────────────────────────────────────────────── */}
-      <main id="main-content" className="bg-white text-gray-900">
+      <main id="main-content" className="bg-nb-cream text-nb-ink">
         {/* ── HERO ─────────────────────────────────────────────────────── */}
         <section
           aria-labelledby="hero-heading"
-          className="relative overflow-hidden bg-gradient-to-b from-red-50 via-white to-white pt-20 pb-24 sm:pt-12 sm:pb-24"
+          className="relative overflow-hidden border-b-[3px] border-nb-ink"
         >
-          {/* Background grid */}
+          {/* Background pattern */}
           <div
-            className="absolute inset-0 opacity-[0.025]"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle, #000 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
-            }}
+            className="nb-dots absolute inset-0 opacity-[0.16]"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute -right-20 -top-24 h-72 w-72 rotate-12 border-[3px] border-nb-ink bg-nb-lemon/50"
             aria-hidden="true"
           />
 
-          <div className="relative mx-auto max-w-5xl px-5 sm:px-8 text-center">
-            {/* Trust badge */}
+          <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 sm:pb-24 sm:pt-16">
+            {/* Trust badges */}
             <div
               data-reveal="fade"
-              className="mb-8 inline-flex items-center gap-2  border border-red-100 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700"
+              className="mb-9 flex flex-wrap items-center gap-3"
             >
-              <CheckCircle size={15} aria-hidden="true" />
-              Free · No sign-up · No watermarks
-            </div>
-
-            <h1
-              id="hero-heading"
-              data-reveal
-              style={{ "--reveal-delay": "100ms" }}
-              className="mx-auto max-w-4xl text-5xl font-black leading-tight tracking-tight text-gray-900 sm:text-6xl lg:text-7xl"
-            >
-              Every PDF tool
-              <br />
-              <span className="bg-gradient-to-r from-red-600 to-rose-500 bg-clip-text text-transparent">
-                you&apos;ll ever need
+              <span className="nb-chip nb-sticker">100% free forever</span>
+              <span className="nb-chip nb-chip-cream nb-sticker-r">
+                No sign-up
               </span>
-            </h1>
-
-            <p
-              data-reveal
-              style={{ "--reveal-delay": "200ms" }}
-              className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-500 sm:text-xl"
-            >
-              Merge, split, compress, convert — {TOOLS.length} powerful PDF
-              tools, completely free, right in your browser. No installation
-              required.
-            </p>
-
-            <div
-              data-reveal
-              style={{ "--reveal-delay": "300ms" }}
-              className="mt-10 flex flex-wrap items-center justify-center gap-3"
-            >
-              <Link
-                href="/merge-pdf"
-                className="inline-flex items-center gap-2  bg-red-600 px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-red-200 transition hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-              >
-                Start for free <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <Link
-                href="#tools"
-                className="inline-flex items-center gap-2  border border-gray-200 bg-white px-7 py-3.5 text-base font-bold text-gray-700 shadow-sm transition hover:-translate-y-0.5 hover:text-red-600 hover:border-red-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
-              >
-                Browse tools
-              </Link>
+              <span className="nb-chip nb-chip-ink">No watermarks</span>
             </div>
 
-            {/* Social proof */}
-            <p
-              data-reveal
-              style={{ "--reveal-delay": "400ms" }}
-              className="mt-10 text-sm text-gray-400"
-            >
-              Trusted by students, professionals, and businesses worldwide
-            </p>
+            <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
+              <div>
+                <h1
+                  id="hero-heading"
+                  data-reveal
+                  style={{ "--reveal-delay": "80ms" }}
+                  className="max-w-[16ch] text-[40px] leading-[0.95] tracking-[-0.03em] sm:text-[64px] lg:text-[84px]"
+                >
+                  Every PDF tool
+                  <br />
+                  you&apos;ll{" "}
+                  <span className="nb-serif text-nb-coral-deep">ever</span>{" "}
+                  <span className="nb-mark">need</span>
+                </h1>
+
+                <p
+                  data-reveal
+                  style={{ "--reveal-delay": "160ms" }}
+                  className="mt-7 max-w-xl text-lg leading-8 text-nb-ink-soft sm:text-xl"
+                >
+                  Merge, split, compress, convert, protect — {TOOLS.length} free
+                  PDF tools that run entirely in your browser. Nothing to
+                  install. Nothing uploaded. Nothing to pay.
+                </p>
+
+                <div
+                  data-reveal
+                  style={{ "--reveal-delay": "240ms" }}
+                  className="mt-9 flex flex-wrap items-center gap-4"
+                >
+                  <Link href="/merge-pdf" className="nb-btn nb-btn-yellow nb-btn-lg">
+                    Start for free
+                    <ArrowRight size={18} strokeWidth={3} aria-hidden="true" />
+                  </Link>
+                  <Link href="#tools" className="nb-btn nb-btn-cream nb-btn-lg">
+                    Browse all tools
+                  </Link>
+                </div>
+              </div>
+
+              {/* Editorial side note */}
+              <div
+                data-reveal="scale"
+                style={{ "--reveal-delay": "320ms" }}
+                className="nb-card nb-noise relative max-w-xs rotate-[-1.5deg] p-6"
+              >
+                <span className="nb-chip nb-chip-coral absolute -right-4 -top-4 rotate-6">
+                  Since 2024
+                </span>
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-nb-ink-soft">
+                  Why folks keep coming back
+                </p>
+                <p className="mt-3 font-serif text-2xl italic leading-snug text-nb-ink">
+                  “Upload, click, download. That’s the whole workflow — and it
+                  never asks for my email.”
+                </p>
+                <p className="mt-4 border-t-2 border-dashed border-nb-ink/30 pt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-nb-ink-soft">
+                  Trusted by students, freelancers & small teams
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* ── TOOLS GRID ───────────────────────────────────────────────── */}
-        <section
-          id="tools"
-          aria-labelledby="tools-heading"
-          className="py-20 sm:py-28"
-        >
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="mb-12 text-center" data-reveal>
-              <p className="mb-3 text-sm font-bold uppercase tracking-widest text-red-600">
-                All Tools
-              </p>
-              <h2
-                id="tools-heading"
-                className="text-3xl font-black tracking-tight text-gray-900 sm:text-4xl"
-              >
-                Everything you need for PDF
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-base text-gray-500">
-                All tools run directly in your browser — fast, private, and
-                always free.
-              </p>
-            </div>
+        <ToolTicker />
 
-            <ul
-              className="grid grid-cols-2 gap-4 list-none sm:grid-cols-3 lg:grid-cols-4"
-              data-reveal
+        {/* ── TOOLS GRID ───────────────────────────────────────────────── */}
+        <section id="tools" aria-labelledby="tools-heading" className="py-18 sm:py-24">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <SectionHeading
+              kicker="All the tools"
+              title={
+                <>
+                  Pick a tool, <span className="nb-serif">get it done</span>
+                </>
+              }
             >
-              {TOOLS.map((tool) => {
+              All tools run right inside your browser — fast, private, and free
+              forever.
+            </SectionHeading>
+
+            <ul className="grid list-none grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {TOOLS.map((tool, index) => {
                 const Icon = tool.icon;
                 return (
-                  <li key={tool.path}>
+                  <li key={tool.path} data-reveal>
                     <Link
                       href={tool.path}
-                      className="group relative flex h-full flex-col border border-gray-300 bg-gray-100 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gray-400 hover:bg-white hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                      className="nb-card nb-lift group relative flex h-full flex-col p-6 focus-visible:outline-none"
                     >
                       {tool.badge && (
-                        <span className="absolute right-3 top-3  bg-red-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">
+                        <span className="nb-chip nb-chip-coral nb-sticker absolute -right-3 -top-3">
                           {tool.badge}
                         </span>
                       )}
+
                       <span
-                        className={`mb-5 flex h-12 w-12 items-center justify-center  transition-all duration-300 ${tool.color} group-hover:text-white ${tool.hover}`}
+                        className="absolute right-5 bottom-5 font-display text-4xl leading-none text-nb-ink/10"
                         aria-hidden="true"
                       >
-                        <Icon size={22} />
+                        {String(index + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="text-base font-black text-gray-900">
+
+                      <span
+                        className={`mb-5 flex h-12 w-12 items-center justify-center border-[3px] border-nb-ink ${tool.accent} transition-transform duration-200 group-hover:-rotate-6`}
+                        aria-hidden="true"
+                      >
+                        <Icon size={22} strokeWidth={2.3} />
+                      </span>
+
+                      <h3 className="font-display text-xl leading-tight tracking-tight text-nb-ink">
                         {tool.name}
                       </h3>
-                      <p className="mt-2 text-sm leading-6 text-gray-500">
+                      <p className="mt-2.5 text-sm leading-6 text-nb-ink-soft">
                         {tool.desc}
                       </p>
-                      <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-red-600 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        Try it free <ArrowRight size={12} aria-hidden="true" />
+
+                      <span className="mt-6 inline-flex items-center gap-1.5 border-b-[3px] border-transparent pb-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-nb-coral-deep transition-all group-hover:border-nb-coral-deep">
+                        Open tool
+                        <ArrowRight
+                          size={13}
+                          strokeWidth={3}
+                          className="transition-transform group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
                       </span>
                     </Link>
                   </li>
@@ -408,31 +485,27 @@ export default function Home() {
         </section>
 
         {/* ── STATS BANNER ─────────────────────────────────────────────── */}
-        <section
-          aria-label="Statistics"
-          className="border-y border-gray-100 bg-gray-50 py-14"
-          data-reveal
-        >
-          <div className="mx-auto max-w-5xl px-5 sm:px-8">
-            <ul className="grid grid-cols-2 gap-8 list-none sm:grid-cols-4">
-              {STATS.map(({ value, label, icon: Icon }) => (
-                <li key={label} className="text-center">
-                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center bg-white shadow-sm border border-gray-100">
-                    <Icon
-                      size={20}
-                      className="text-red-600"
-                      aria-hidden="true"
-                    />
+        <section aria-label="Statistics" className="border-y-[3px] border-nb-ink bg-nb-ink py-14">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <ul className="grid list-none grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
+              {STATS.map(({ value, label, icon: Icon }, i) => (
+                <li key={label} className="text-center" data-reveal>
+                  <div
+                    className="mx-auto mb-4 flex h-11 w-11 items-center justify-center border-[3px] border-nb-cream bg-nb-lemon text-nb-ink"
+                    aria-hidden="true"
+                  >
+                    <Icon size={19} strokeWidth={2.4} />
                   </div>
                   <div
-                    className="text-3xl font-black text-gray-900 sm:text-4xl"
+                    className="font-display text-4xl leading-none text-nb-lemon sm:text-5xl"
                     aria-label={`${value} ${label}`}
                   >
                     {value}
                   </div>
-                  <p className="mt-1 text-sm font-medium text-gray-500">
+                  <p className="mt-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-nb-cream/80">
                     {label}
                   </p>
+                  <span className="sr-only">{i}</span>
                 </li>
               ))}
             </ul>
@@ -440,64 +513,52 @@ export default function Home() {
         </section>
 
         {/* ── HOW IT WORKS ─────────────────────────────────────────────── */}
-        <section
-          aria-labelledby="how-heading"
-          className="py-20 sm:py-28"
-          data-reveal
-        >
-          <div className="mx-auto max-w-5xl px-5 sm:px-8">
-            <div className="mb-14 text-center">
-              <p className="mb-3 text-sm font-bold uppercase tracking-widest text-red-600">
-                Simple process
-              </p>
-              <h2
-                id="how-heading"
-                className="text-3xl font-black tracking-tight text-gray-900 sm:text-4xl"
-              >
-                Done in 3 easy steps
-              </h2>
-            </div>
+        <section aria-labelledby="how-heading" className="py-18 sm:py-24" data-reveal>
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <SectionHeading
+              kicker="Three easy steps"
+              title={
+                <>
+                  Done in <span className="nb-serif">no time</span>
+                </>
+              }
+            />
 
-            <ol className="relative list-none">
-              {/* Connecting line */}
-              <div
-                className="absolute left-[22px] top-10 hidden h-[calc(100%-80px)] w-px bg-gradient-to-b from-red-200 via-red-100 to-transparent sm:block"
-                aria-hidden="true"
-              />
-
-              <div className="grid gap-8 sm:gap-10">
-                {[
-                  {
-                    number: "01",
-                    title: "Pick a tool",
-                    desc: `Choose from ${TOOLS.length} free PDF tools — merge, convert, compress, and more.`,
-                  },
-                  {
-                    number: "02",
-                    title: "Upload your file",
-                    desc: "Drag and drop or browse. Supports PDF, DOCX, JPG, and PNG up to 100 MB.",
-                  },
-                  {
-                    number: "03",
-                    title: "Download instantly",
-                    desc: "Your file is ready in seconds. Originals are deleted automatically.",
-                  },
-                ].map((item) => (
-                  <li key={item.number} className="flex items-start gap-6">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center  bg-red-600 text-sm font-black text-white shadow-lg shadow-red-100 z-10">
-                      {item.number}
-                    </div>
-                    <div className="pt-1.5">
-                      <h3 className="text-lg font-black text-gray-900">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-base leading-7 text-gray-500">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </div>
+            <ol className="relative grid list-none gap-6 sm:grid-cols-3">
+              {[
+                {
+                  number: "01",
+                  title: "Pick a tool",
+                  desc: `Choose from ${TOOLS.length} free PDF tools — merge, convert, compress, and more.`,
+                  accent: "bg-nb-lemon",
+                },
+                {
+                  number: "02",
+                  title: "Upload your file",
+                  desc: "Drag and drop or browse. Supports PDF, DOCX, JPG, and PNG up to 100 MB.",
+                  accent: "bg-nb-sky",
+                },
+                {
+                  number: "03",
+                  title: "Download instantly",
+                  desc: "Your file is ready in seconds. Originals are deleted automatically.",
+                  accent: "bg-nb-mint",
+                },
+              ].map((item) => (
+                <li key={item.number} className="nb-card relative p-7">
+                  <span
+                    className={`absolute -top-5 left-6 flex h-11 w-11 items-center justify-center border-[3px] border-nb-ink font-mono text-sm font-bold text-nb-ink shadow-nb-xs ${item.accent}`}
+                  >
+                    {item.number}
+                  </span>
+                  <h3 className="mt-6 font-display text-lg tracking-tight text-nb-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-7 text-nb-ink-soft">
+                    {item.desc}
+                  </p>
+                </li>
+              ))}
             </ol>
           </div>
         </section>
@@ -505,40 +566,37 @@ export default function Home() {
         {/* ── FEATURES ─────────────────────────────────────────────────── */}
         <section
           aria-labelledby="features-heading"
-          className="bg-gray-50 py-20 sm:py-28"
+          className="border-y-[3px] border-nb-ink bg-nb-cream-deep py-18 sm:py-24"
           data-reveal
         >
-          <div className="mx-auto max-w-5xl px-5 sm:px-8">
-            <div className="mb-14 text-center">
-              <p className="mb-3 text-sm font-bold uppercase tracking-widest text-red-600">
-                Why ModifyPDF
-              </p>
-              <h2
-                id="features-heading"
-                className="text-3xl font-black tracking-tight text-gray-900 sm:text-4xl"
-              >
-                Built for privacy and speed
-              </h2>
-            </div>
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <SectionHeading
+              kicker="Why ModifyPDF"
+              title={
+                <>
+                  Built for privacy <span className="nb-serif">and speed</span>
+                </>
+              }
+            />
 
-            <ul className="grid gap-6 list-none sm:grid-cols-3">
-              {FEATURES.map((feature) => {
+            <ul className="grid list-none gap-6 sm:grid-cols-3">
+              {FEATURES.map((feature, i) => {
                 const Icon = feature.icon;
                 return (
                   <li
                     key={feature.title}
-                    className=" border border-red-100 bg-white p-8 transition hover:-translate-y-1 hover:shadow-lg"
+                    className={`nb-card nb-lift p-7 ${i === 1 ? "sm:-translate-y-3" : ""}`}
                   >
                     <div
-                      className={`mb-5 flex h-14 w-14 items-center justify-center  ${feature.bg}`}
+                      className={`mb-5 flex h-14 w-14 items-center justify-center border-[3px] border-nb-ink ${feature.accent}`}
                       aria-hidden="true"
                     >
-                      <Icon size={26} className={feature.color} />
+                      <Icon size={26} strokeWidth={2.2} />
                     </div>
-                    <h3 className="text-lg font-black text-gray-900">
+                    <h3 className="font-display text-lg tracking-tight text-nb-ink">
                       {feature.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-7 text-gray-500">
+                    <p className="mt-3 text-sm leading-7 text-nb-ink-soft">
                       {feature.desc}
                     </p>
                   </li>
@@ -549,42 +607,39 @@ export default function Home() {
         </section>
 
         {/* ── ABOUT SECTION ────────────────────────────────────────────── */}
-        <section
-          aria-labelledby="about-heading"
-          className="py-20 sm:py-28"
-          data-reveal
-        >
-          <div className="mx-auto max-w-5xl px-5 sm:px-8">
-            <div className="overflow-hidden  bg-gradient-to-br from-red-600 to-rose-700 p-10 sm:p-14 text-white">
-              <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16 items-center">
+        <section aria-labelledby="about-heading" className="py-18 sm:py-24" data-reveal>
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="nb-card nb-noise relative overflow-hidden border-nb-ink bg-nb-coral-deep p-9 text-nb-cream sm:p-14">
+              <span
+                className="nb-stripes absolute inset-x-0 top-0 h-3 opacity-25"
+                aria-hidden="true"
+              />
+              <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
                 <div>
-                  <p className="mb-4 text-sm font-bold uppercase tracking-widest text-red-200">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-nb-cream/80">
                     About ModifyPDF
                   </p>
                   <h2
                     id="about-heading"
-                    className="text-3xl font-black leading-tight tracking-tight sm:text-4xl"
+                    className="mt-4 text-3xl leading-[1.02] tracking-tight text-nb-cream sm:text-[42px]"
                   >
-                    Everything you need to work with PDFs — for free.
+                    Professional PDF tools, without the price tag.
                   </h2>
                 </div>
-                <div className="space-y-4 text-base leading-8 text-red-100">
-                  <p>
+                <div className="space-y-5">
+                  <p className="text-base leading-8 text-nb-cream/90">
                     ModifyPDF gives you professional-grade PDF tools without the
                     cost. Merge, split, compress, convert, rotate, watermark,
                     lock or unlock — all from your browser with zero sign-up.
                   </p>
-                  <p>
+                  <p className="text-base leading-8 text-nb-cream/80">
                     Designed for students, professionals, and businesses who
                     need fast, reliable PDF processing without subscriptions or
                     watermarks.
                   </p>
-                  <Link
-                    href="#tools"
-                    className="inline-flex items-center gap-2  bg-white px-6 py-3 text-sm font-bold text-red-600 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-                  >
-                    Explore all tools{" "}
-                    <ArrowRight size={14} aria-hidden="true" />
+                  <Link href="#tools" className="nb-btn nb-btn-yellow">
+                    Explore all tools
+                    <ArrowRight size={16} strokeWidth={3} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -595,37 +650,37 @@ export default function Home() {
         {/* ── FAQ ──────────────────────────────────────────────────────── */}
         <section
           aria-labelledby="faq-heading"
-          className="bg-gray-50 py-20 sm:py-28"
+          className="border-t-[3px] border-nb-ink bg-nb-cream-deep py-18 sm:py-24"
           data-reveal
         >
           <div className="mx-auto max-w-3xl px-5 sm:px-8">
-            <div className="mb-12 text-center">
-              <p className="mb-3 text-sm font-bold uppercase tracking-widest text-red-600">
-                FAQ
-              </p>
-              <h2
-                id="faq-heading"
-                className="text-3xl font-black tracking-tight text-gray-900 sm:text-4xl"
-              >
-                Frequently asked questions
-              </h2>
-            </div>
+            <SectionHeading
+              kicker="FAQ"
+              title={
+                <>
+                  Questions? <span className="nb-serif">Answered.</span>
+                </>
+              }
+            />
 
-            <div className="space-y-3">
+            <div className="space-y-4">
               {FAQS.map((faq, index) => (
                 <details
                   key={index}
-                  className="group border border-gray-200 bg-white px-6 py-1 transition hover:shadow-sm open:shadow-md"
+                  className="group border-[3px] border-nb-ink bg-nb-paper shadow-nb-xs transition-shadow open:bg-nb-lemon-soft open:shadow-nb"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-base font-bold text-gray-900 [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-lg min-h-[52px]">
-                    <span>{faq.q}</span>
-                    <ChevronDown
-                      size={18}
-                      className="shrink-0 ml-4 text-gray-400 transition-transform duration-200 group-open:rotate-180"
+                  <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+                    <span className="font-bold leading-snug text-nb-ink">
+                      {faq.q}
+                    </span>
+                    <span
+                      className="flex h-7 w-7 shrink-0 items-center justify-center border-2 border-nb-ink bg-nb-paper transition-transform duration-200 group-open:rotate-180"
                       aria-hidden="true"
-                    />
+                    >
+                      <ChevronDown size={15} strokeWidth={3} />
+                    </span>
                   </summary>
-                  <p className="pb-5 text-sm leading-7 text-gray-500 border-t border-gray-100 pt-3">
+                  <p className="border-t-2 border-dashed border-nb-ink/40 px-5 pb-5 pt-3.5 text-sm leading-7 text-nb-ink-soft sm:text-[15px]">
                     {faq.a}
                   </p>
                 </details>
@@ -637,34 +692,42 @@ export default function Home() {
         {/* ── CTA BANNER ───────────────────────────────────────────────── */}
         <section
           aria-label="Get started with ModifyPDF"
-          className="py-20 sm:py-28"
+          className="border-t-[3px] border-nb-ink bg-nb-cream py-18 sm:py-24"
           data-reveal
         >
-          <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center">
-            <div className=" border border-red-100 bg-gradient-to-b from-gray-50 to-white p-10 sm:p-16 ">
-              <h2 className="text-3xl font-black tracking-tight text-gray-900 sm:text-5xl">
-                Ready to get started?
+          <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
+            <div className="nb-card nb-noise relative p-9 sm:p-16">
+              <span className="nb-chip nb-chip-coral nb-sticker absolute -left-3 -top-4">
+                Free forever
+              </span>
+              <span className="nb-chip nb-sticker-r absolute -bottom-4 -right-3">
+                No sign-up
+              </span>
+
+              <h2 className="text-3xl tracking-tight text-nb-ink sm:text-[54px] sm:leading-[1]">
+                Ready when <span className="nb-serif">you</span> are.
               </h2>
-              <p className="mx-auto mt-5 max-w-xl text-lg text-gray-500">
-                No account needed. No software to install. Works in your
-                browser. Done in seconds.
+              <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-nb-ink-soft">
+                No account. No software. No watermarks. Pick a tool and your
+                file is done in seconds.
               </p>
-              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <Link
                   href="/merge-pdf"
-                  className="inline-flex w-full items-center justify-center gap-2  bg-red-600 px-8 py-4 text-base font-black text-white shadow-lg shadow-red-100 transition hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-xl sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                  className="nb-btn nb-btn-yellow nb-btn-lg w-full sm:w-auto"
                 >
-                  Merge PDF
+                  Merge a PDF
+                  <ArrowRight size={18} strokeWidth={3} aria-hidden="true" />
                 </Link>
                 <Link
                   href="/compress-pdf"
-                  className="inline-flex w-full items-center justify-center gap-2  border border-gray-200 bg-white px-8 py-4 text-base font-black text-gray-900 transition hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-sm sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+                  className="nb-btn nb-btn-coral nb-btn-lg w-full sm:w-auto"
                 >
-                  Compress PDF <ArrowRight size={16} aria-hidden="true" />
+                  Compress a PDF
                 </Link>
                 <Link
                   href="#tools"
-                  className="inline-flex w-full items-center justify-center gap-2 px-8 py-4 text-base font-bold text-gray-500 transition hover:text-gray-900 sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+                  className="nb-link px-2 py-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-nb-ink-soft hover:text-nb-ink"
                 >
                   Browse all tools
                 </Link>

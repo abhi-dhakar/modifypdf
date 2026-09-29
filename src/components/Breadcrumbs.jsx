@@ -29,29 +29,29 @@ export default function Breadcrumbs({ items = [] }) {
         aria-label="Breadcrumb"
         className="mb-4 sm:mb-6"
       >
-        <ol className="flex flex-wrap items-center gap-1 text-sm text-gray-500">
+        <ol className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-nb-ink-soft">
           {allItems.map((item, idx) => {
             const isLast = idx === allItems.length - 1;
             const isHome = idx === 0;
             return (
               <li key={item.href} className="flex items-center gap-1">
                 {idx > 0 && (
-                  <ChevronRight size={14} className="text-gray-400 shrink-0" aria-hidden="true" />
+                  <ChevronRight size={13} strokeWidth={3} className="shrink-0 text-nb-ink/40" aria-hidden="true" />
                 )}
                 {isLast ? (
                   <span
                     aria-current="page"
-                    className="font-semibold text-gray-900 flex items-center gap-1"
+                    className="flex items-center gap-1.5 border-b-[3px] border-nb-lemon pb-0.5 text-nb-ink"
                   >
-                    {isHome && <Home size={14} aria-hidden="true" />}
+                    {isHome && <Home size={13} strokeWidth={3} aria-hidden="true" />}
                     {item.name}
                   </span>
                 ) : (
                   <Link
                     href={item.href}
-                    className="hover:text-red-600 transition-colors flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded"
+                    className="flex items-center gap-1.5 px-1 transition-colors hover:text-nb-coral-deep focus-visible:outline-none"
                   >
-                    {isHome && <Home size={14} aria-hidden="true" />}
+                    {isHome && <Home size={13} strokeWidth={3} aria-hidden="true" />}
                     {item.name}
                   </Link>
                 )}

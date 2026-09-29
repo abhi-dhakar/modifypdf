@@ -105,22 +105,22 @@ const MODE_CARDS = [
     icon: FileText,
     title: "Plain Text",
     desc: "Extract just the text content — fastest option for copying and reusing content.",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-sky/40",
   },
   {
     icon: Layers,
     title: "Formatted",
     desc: "Preserve headings, bold, italic, and layout structure for standard documents.",
-    color: "text-purple-600",
-    bg: "bg-purple-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lilac/40",
   },
   {
     icon: ImageIcon,
     title: "Image + Text",
     desc: "Keep the visual layout intact — ideal for scanned or complex-layout PDFs.",
-    color: "text-emerald-600",
-    bg: "bg-emerald-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-mint/40",
   },
 ];
 
@@ -174,19 +174,19 @@ const FAQS = [
 
 export default function PdfToWordSeoContent() {
   return (
-    <div className="mt-12 sm:mt-16 border-t border-gray-200">
+    <div className="mt-12 sm:mt-16 border-t-[3px] border-nb-ink">
       {/* Intro */}
-      <section className="bg-gray-50 px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <section className="border-t-[3px] border-nb-ink bg-nb-cream px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-5xl text-center">
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
+          <p className="nb-kicker mb-4">
             Free PDF to Word converter
           </p>
 
-          <h2 className="mx-auto max-w-3xl text-2xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+          <h2 className="mx-auto max-w-3xl text-[30px] leading-[1.05] tracking-tight text-nb-ink sm:text-[42px]">
             Convert PDF to Word online without losing content
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-nb-ink-soft sm:text-lg">
             Turn any PDF into an editable Word document quickly. Choose the
             conversion mode that fits your file, keep formatting intact, and
             download a ready-to-edit .docx.
@@ -196,13 +196,13 @@ export default function PdfToWordSeoContent() {
             {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
               <div
                 key={title}
-                className="border border-gray-200 bg-white p-5 text-left shadow-sm"
+                className="border-[3px] border-nb-ink bg-nb-paper p-5 text-left shadow-nb-xs"
               >
-                <div className="mb-4 flex h-11 w-11 items-center justify-center bg-red-50 text-primary">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center border-2 border-nb-ink bg-nb-coral text-nb-ink">
                   <Icon size={22} aria-hidden="true" />
                 </div>
-                <h3 className="mb-2 font-bold text-gray-900">{title}</h3>
-                <p className="text-sm leading-6 text-gray-600">{text}</p>
+                <h3 className="mb-2 font-bold text-nb-ink">{title}</h3>
+                <p className="text-sm leading-6 text-nb-ink-soft">{text}</p>
               </div>
             ))}
           </div>
@@ -210,9 +210,9 @@ export default function PdfToWordSeoContent() {
       </section>
 
       {/* Steps */}
-      <section className="bg-white px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+      <section className="border-t-[3px] border-nb-ink bg-nb-paper px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
         <div className="mx-auto max-w-4xl">
-          <h2 className="text-2xl font-extrabold text-gray-900 text-center mb-8">
+          <h2 className="text-2xl font-extrabold text-nb-ink text-center mb-8">
             How to convert a PDF to Word
           </h2>
 
@@ -221,17 +221,17 @@ export default function PdfToWordSeoContent() {
               const Icon = item.icon;
               return (
                 <li key={item.step}>
-                  <div className="bg-gray-50 border border-gray-200 p-6 text-center h-full flex flex-col">
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center bg-white text-primary shadow-sm">
+                  <div className="flex h-full flex-col border-[3px] border-nb-ink bg-nb-cream p-6 text-center shadow-nb-xs">
+                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center border-[3px] border-nb-ink bg-nb-lemon text-nb-ink shadow-nb-xs">
                       <Icon size={24} />
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-nb-ink-soft/75 mb-2">
                       Step {item.step}
                     </span>
-                    <h3 className="font-bold text-gray-900 text-lg mb-2">
+                    <h3 className="mb-2 font-display text-lg leading-tight tracking-tight text-nb-ink">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-gray-600">{item.desc}</p>
+                    <p className="text-sm text-nb-ink-soft">{item.desc}</p>
                   </div>
                 </li>
               );
@@ -247,24 +247,20 @@ export default function PdfToWordSeoContent() {
         return (
           <section
             key={section.heading}
-            className={`px-4 py-14 sm:px-6 sm:py-20 lg:px-8 ${
-              index % 2 === 0 ? "bg-gray-50" : "bg-white"
-            }`}
+            className={`px-4 py-14 sm:px-6 sm:py-20 lg:px-8 ${ index % 2 === 0 ? "bg-nb-cream" : "bg-nb-paper" }`}
           >
             <div
-              className={`mx-auto flex max-w-6xl flex-col items-center gap-10 lg:gap-16 ${
-                reverse ? "lg:flex-row-reverse" : "lg:flex-row"
-              }`}
+              className={`mx-auto flex max-w-6xl flex-col items-center gap-10 lg:gap-16 ${ reverse ? "lg:flex-row-reverse" : "lg:flex-row" }`}
             >
               {/* Image */}
               <div className="w-full lg:w-1/2">
-                <div className="overflow-hidden border border-gray-200 bg-white shadow-xl">
-                  <div className="flex items-center gap-1.5 border-b border-gray-200 bg-gray-50 px-3 py-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
+                <div className="overflow-hidden border-2 border-nb-ink bg-nb-paper shadow-nb">
+                  <div className="flex items-center gap-1.5 border-b-[3px] border-nb-ink bg-nb-cream px-3 py-2">
+                    <span className="h-2.5 w-2.5 border-2 border-nb-ink bg-nb-lemon" />
+                    <span className="h-2.5 w-2.5 border-2 border-nb-ink bg-nb-lemon" />
+                    <span className="h-2.5 w-2.5 border-2 border-nb-ink bg-nb-mint" />
                   </div>
-                  <div className="relative aspect-[16/9] bg-gray-50">
+                  <div className="relative aspect-[16/9] bg-nb-cream">
                     <Image
                       src={section.image}
                       alt={section.imageAlt}
@@ -279,14 +275,14 @@ export default function PdfToWordSeoContent() {
 
               {/* Content */}
               <div className="w-full lg:w-1/2">
-                <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
+                <p className="nb-kicker mb-4">
                   {section.eyebrow}
                 </p>
-                <h2 className="mb-5 text-2xl font-extrabold leading-tight text-gray-900 sm:text-3xl">
+                <h2 className="mb-5 text-2xl font-extrabold leading-tight text-nb-ink sm:text-3xl">
                   {section.heading}
                 </h2>
 
-                <div className="space-y-4 text-base leading-7 text-gray-600">
+                <div className="space-y-4 text-base leading-7 text-nb-ink-soft">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -296,9 +292,9 @@ export default function PdfToWordSeoContent() {
                   {section.bullets.map((bullet) => (
                     <li
                       key={bullet}
-                      className="flex items-start gap-3 text-sm leading-6 text-gray-700 sm:text-base"
+                      className="flex items-start gap-3 text-sm leading-6 text-nb-ink-soft sm:text-base"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-red-50 text-primary">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-2 border-nb-ink bg-nb-coral text-nb-ink">
                         <Check size={13} strokeWidth={3} aria-hidden="true" />
                       </span>
                       <span>{bullet}</span>
@@ -312,13 +308,13 @@ export default function PdfToWordSeoContent() {
       })}
 
       {/* Modes explainer */}
-      <section className="bg-gray-50 px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+      <section className="border-t-[3px] border-nb-ink bg-nb-cream px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 text-center">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
+            <p className="nb-kicker mb-4">
               Conversion modes
             </p>
-            <h2 className="text-2xl font-extrabold text-gray-900 sm:text-3xl">
+            <h2 className="text-2xl font-extrabold text-nb-ink sm:text-3xl">
               Pick the best mode for your PDF
             </h2>
           </div>
@@ -329,17 +325,17 @@ export default function PdfToWordSeoContent() {
               return (
                 <li
                   key={item.title}
-                  className="border border-gray-200 bg-white p-5 shadow-sm"
+                  className="border-[3px] border-nb-ink bg-nb-paper p-5 shadow-nb-xs transition-all hover:-translate-y-1 hover:shadow-nb"
                 >
                   <div
                     className={`mb-4 flex h-12 w-12 items-center justify-center ${item.bg} ${item.color}`}
                   >
                     <Icon size={24} aria-hidden="true" />
                   </div>
-                  <h3 className="mb-2 font-bold text-gray-900 text-lg">
+                  <h3 className="mb-2 font-display text-lg leading-tight tracking-tight text-nb-ink">
                     {item.title}
                   </h3>
-                  <p className="text-sm leading-6 text-gray-600">{item.desc}</p>
+                  <p className="text-sm leading-6 text-nb-ink-soft">{item.desc}</p>
                 </li>
               );
             })}
@@ -348,13 +344,13 @@ export default function PdfToWordSeoContent() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-white px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <section className="border-t-[3px] border-nb-ink bg-nb-paper px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <div className="mb-8 text-center">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
+            <p className="nb-kicker mb-4">
               Questions and answers
             </p>
-            <h2 className="text-2xl font-extrabold text-gray-900 sm:text-3xl">
+            <h2 className="text-2xl font-extrabold text-nb-ink sm:text-3xl">
               Frequently asked questions about PDF to Word conversion
             </h2>
           </div>

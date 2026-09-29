@@ -66,7 +66,7 @@ export default function SortableFileList({ files, setFiles }) {
     <div>
       {/* Reorder hint */}
       {files.length > 1 && (
-        <p className="text-xs text-gray-400 mb-3 text-right">
+        <p className="text-xs text-nb-ink-soft/75 mb-3 text-right">
           <span className="hidden sm:inline">↕ Drag any card to reorder</span>
           <span className="sm:hidden">Hold & drag to reorder</span>
         </p>

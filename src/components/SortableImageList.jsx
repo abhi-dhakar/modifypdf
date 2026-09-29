@@ -80,13 +80,13 @@ export default function SortableImageList({
   return (
     <div className="mt-6">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-nb-ink-soft/75">
           {files.length} {files.length === 1 ? "image" : "images"}
           {files.length > 1 ? " — drag to reorder" : ""}
         </p>
 
         {files.length > 1 && (
-          <p className="text-xs text-blue-500">
+          <p className="text-xs text-nb-ink">
             <span className="hidden sm:inline">↕ Drag to rearrange</span>
             <span className="sm:hidden">Hold & drag to reorder</span>
           </p>

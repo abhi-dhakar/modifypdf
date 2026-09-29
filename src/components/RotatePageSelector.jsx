@@ -72,10 +72,10 @@ export default function RotatePageSelector({ file, rotations, setRotations }) {
     <div className="mt-6">
       {/* Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-nb-ink-soft">
           {numPages ? `${numPages} pages` : "Loading..."}
           {rotatedCount > 0 && (
-            <span className="ml-2 text-blue-600 font-medium">
+            <span className="ml-2 text-nb-ink font-medium">
               — {rotatedCount} page{rotatedCount !== 1 ? "s" : ""} rotated
             </span>
           )}
@@ -85,18 +85,14 @@ export default function RotatePageSelector({ file, rotations, setRotations }) {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => rotateAll("ccw")}
-              className="flex items-center gap-1 text-xs sm:text-sm bg-gray-100
-                         hover:bg-gray-200 px-2.5 sm:px-3 py-1.5 rounded-sm
-                         transition-colors touch-manipulation"
+              className="flex items-center gap-1 border-2 border-nb-ink bg-nb-paper px-2.5 py-1.5 text-xs hover:bg-nb-lemon sm:px-3 sm:text-sm transition-colors touch-manipulation"
             >
               <RotateCcw size={13} />
               All Left
             </button>
             <button
               onClick={() => rotateAll("cw")}
-              className="flex items-center gap-1 text-xs sm:text-sm bg-gray-100
-                         hover:bg-gray-200 px-2.5 sm:px-3 py-1.5 rounded-sm
-                         transition-colors touch-manipulation"
+              className="flex items-center gap-1 border-2 border-nb-ink bg-nb-paper px-2.5 py-1.5 text-xs hover:bg-nb-lemon sm:px-3 sm:text-sm transition-colors touch-manipulation"
             >
               <RotateCw size={13} />
               All Right
@@ -104,8 +100,7 @@ export default function RotatePageSelector({ file, rotations, setRotations }) {
             {rotatedCount > 0 && (
               <button
                 onClick={resetAll}
-                className="text-xs sm:text-sm text-red-500 hover:underline
-                           touch-manipulation"
+                className="text-xs sm:text-sm text-nb-coral-deep hover:underline touch-manipulation"
               >
                 Reset all
               </button>
@@ -120,10 +115,9 @@ export default function RotatePageSelector({ file, rotations, setRotations }) {
         onLoadSuccess={({ numPages }) => setNumPages(numPages)}
         loading={
           <div
-            className="w-full h-36 sm:h-48 bg-gray-100 rounded-sm animate-pulse
-                          flex items-center justify-center"
+            className="w-full h-36 sm:h-48 bg-nb-cream-deep animate-pulse flex items-center justify-center"
           >
-            <span className="text-gray-400 text-sm">Loading PDF...</span>
+            <span className="text-nb-ink-soft/75 text-sm">Loading PDF...</span>
           </div>
         }
       >
@@ -137,21 +131,12 @@ export default function RotatePageSelector({ file, rotations, setRotations }) {
               return (
                 <div
                   key={i}
-                  className={`
-                    relative border-1 overflow-hidden select-none
-                    transition-all duration-200
-                    ${
-                      isRotated
-                        ? "border-blue-500 bg-blue-50 shadow-md"
-                        : "border-gray-200 bg-white"
-                    }
-                  `}
+                  className={`relative select-none overflow-hidden border-[3px] border-nb-ink transition-all duration-150 ${ isRotated ? "bg-nb-lemon shadow-nb" : "bg-nb-paper shadow-nb-xs hover:shadow-nb-sm" }`}
                 >
                   {/* Rotation badge */}
                   {isRotated && (
                     <div
-                      className="absolute top-1 right-1 bg-blue-600 text-white
-                                    rounded-full px-1.5 py-0.5 text-[10px] font-bold z-10"
+                      className="absolute right-1.5 top-1.5 z-10 border-2 border-nb-ink bg-nb-lemon px-1.5 py-0.5 font-mono text-[10px] font-bold text-nb-ink"
                     >
                       {label}
                     </div>
@@ -159,9 +144,7 @@ export default function RotatePageSelector({ file, rotations, setRotations }) {
 
                   {/* Page thumbnail */}
                   <div
-                    className="w-full pointer-events-none p-1.5 sm:p-2
-                                  flex items-center justify-center
-                                  min-h-[120px] sm:min-h-[180px]"
+                    className="w-full pointer-events-none p-1.5 sm:p-2 flex items-center justify-center min-h-[120px] sm:min-h-[180px]"
                   >
                     <div
                       style={{ transform: `rotate(${rotation}deg)` }}
@@ -181,7 +164,7 @@ export default function RotatePageSelector({ file, rotations, setRotations }) {
                   </div>
 
                   {/* Page number */}
-                  <p className="text-xs text-center py-1 font-medium text-gray-600 border-t border-b">
+                  <p className="border-y-[3px] border-nb-ink bg-nb-paper py-1.5 text-center font-mono text-[10px] font-bold uppercase tracking-wider text-nb-ink-soft">
                     Page {i + 1}
                   </p>
 
@@ -189,20 +172,14 @@ export default function RotatePageSelector({ file, rotations, setRotations }) {
                   <div className="flex">
                     <button
                       onClick={() => rotatePage(i, "ccw")}
-                      className="flex-1 flex items-center justify-center gap-1
-                                 py-2 sm:py-2 text-gray-500 hover:bg-gray-100
-                                 hover:text-blue-600 transition-colors border-r
-                                 touch-manipulation"
+                      className="flex flex-1 touch-manipulation items-center justify-center gap-1 border-r-2 border-nb-ink py-2 text-nb-ink-soft/75 transition-colors hover:bg-nb-cream-deep hover:text-nb-ink"
                     >
                       <RotateCcw size={13} />
                       <span className="text-xs">Left</span>
                     </button>
                     <button
                       onClick={() => rotatePage(i, "cw")}
-                      className="flex-1 flex items-center justify-center gap-1
-                                 py-2 sm:py-2 text-gray-500 hover:bg-gray-100
-                                 hover:text-blue-600 transition-colors
-                                 touch-manipulation"
+                      className="flex flex-1 touch-manipulation items-center justify-center gap-1 py-2 text-nb-ink-soft/75 transition-colors hover:bg-nb-cream-deep hover:text-nb-ink"
                     >
                       <RotateCw size={13} />
                       <span className="text-xs">Right</span>

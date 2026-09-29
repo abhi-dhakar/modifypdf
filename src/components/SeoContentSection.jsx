@@ -26,19 +26,17 @@ export default function SeoContentSection({ sections = [] }) {
         return (
           <section
             key={index}
-            className={`py-16 px-4 sm:px-6 lg:px-8 ${
-              index % 2 === 0 ? "bg-white" : "bg-gray-50"
-            }`}
+            className={`border-t-[3px] border-nb-ink px-4 py-16 sm:px-6 lg:px-8 ${ index % 2 === 0 ? "bg-nb-paper" : "bg-nb-cream-deep" }`}
           >
-            <div className="max-w-6xl mx-auto">
+            <div className="mx-auto max-w-6xl">
               <div
-                className={`flex flex-col gap-10 items-center ${
-                  flip ? "lg:flex-row-reverse" : "lg:flex-row"
-                }`}
+                className={`flex flex-col items-center gap-10 lg:gap-14 ${ flip ? "lg:flex-row-reverse" : "lg:flex-row" }`}
               >
                 {/* ── Image Side ── */}
-                <div className="w-full lg:w-1/2 flex justify-center">
-                  <div className="relative w-full max-w-md aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
+                <div className="flex w-full justify-center lg:w-1/2">
+                  <div
+                    className={`relative aspect-[4/3] w-full max-w-md overflow-hidden border-[3px] border-nb-ink bg-nb-paper shadow-nb ${ flip ? "rotate-[1.2deg]" : "-rotate-[1.2deg]" }`}
+                  >
                     <Image
                       src={section.image}
                       alt={section.imageAlt}
@@ -50,42 +48,45 @@ export default function SeoContentSection({ sections = [] }) {
                 </div>
 
                 {/* ── Content Side ── */}
-                <div className="w-full lg:w-1/2 flex flex-col gap-4">
+                <div className="flex w-full flex-col gap-4 lg:w-1/2">
                   {section.badge && (
-                    <span className="inline-block w-fit text-xs font-semibold uppercase tracking-widest text-red-600 bg-red-50 border border-red-100 rounded-full px-3 py-1">
+                    <span className="nb-chip nb-sticker w-fit">
                       {section.badge}
                     </span>
                   )}
 
-                  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight">
+                  <h2 className="text-2xl leading-[1.05] tracking-tight text-nb-ink sm:text-[34px]">
                     {section.heading}
                   </h2>
 
                   {section.subheading && (
-                    <p className="text-lg font-medium text-gray-500">
+                    <p className="nb-serif text-xl text-nb-coral-deep">
                       {section.subheading}
                     </p>
                   )}
 
                   <div className="flex flex-col gap-3">
                     {section.paragraphs.map((para, i) => (
-                      <p key={i} className="text-gray-600 leading-relaxed">
+                      <p key={i} className="leading-7 text-nb-ink-soft">
                         {para}
                       </p>
                     ))}
                   </div>
 
                   {section.bullets && section.bullets.length > 0 && (
-                    <ul className="flex flex-col gap-2 mt-2">
+                    <ul className="mt-2 flex list-none flex-col gap-3">
                       {section.bullets.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-red-100 flex items-center justify-center">
+                        <li key={i} className="flex items-start gap-3">
+                          <span
+                            className="mt-1 flex h-5 w-5 flex-none items-center justify-center border-2 border-nb-ink bg-nb-lemon"
+                            aria-hidden="true"
+                          >
                             <svg
-                              className="w-3 h-3 text-red-600"
+                              className="h-3 w-3 text-nb-ink"
                               fill="none"
                               viewBox="0 0 24 24"
                               stroke="currentColor"
-                              strokeWidth={3}
+                              strokeWidth={4}
                             >
                               <path
                                 strokeLinecap="round"
@@ -94,7 +95,9 @@ export default function SeoContentSection({ sections = [] }) {
                               />
                             </svg>
                           </span>
-                          <span className="text-gray-600">{item}</span>
+                          <span className="leading-7 text-nb-ink-soft">
+                            {item}
+                          </span>
                         </li>
                       ))}
                     </ul>

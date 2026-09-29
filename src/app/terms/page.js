@@ -51,34 +51,34 @@ const highlights = [
   {
     icon: CheckCircle,
     label: "Free to use",
-    color: "text-green-600",
-    bg: "bg-green-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-mint/40",
   },
   {
     icon: ShieldCheck,
     label: "No data sold",
-    color: "text-red-600",
-    bg: "bg-red-50",
+    color: "text-nb-coral-deep",
+    bg: "bg-nb-coral",
   },
   {
     icon: Ban,
     label: "No misuse",
-    color: "text-red-500",
-    bg: "bg-red-50",
+    color: "text-nb-coral-deep",
+    bg: "bg-nb-coral",
   },
   {
     icon: Globe,
     label: "India governed",
-    color: "text-indigo-600",
-    bg: "bg-indigo-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lilac/40",
   },
 ];
 
 const sections = [
   {
     icon: CheckCircle,
-    color: "text-green-600",
-    bg: "bg-green-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-mint/40",
     title: "1. Acceptance of Terms",
     content: `By accessing or using ModifyPDF (modifypdf.in), you agree to be bound by these Terms of Service. If you do not agree, please discontinue use of the website immediately.
 
@@ -86,8 +86,8 @@ These terms apply to all users of the site, including visitors and anyone who up
   },
   {
     icon: Globe,
-    color: "text-red-600",
-    bg: "bg-red-50",
+    color: "text-nb-coral-deep",
+    bg: "bg-nb-coral",
     title: "2. Description of Service",
     content: `ModifyPDF provides free online PDF tools including merging, splitting, compressing, converting, and rotating PDF files. Additional tools such as Word to PDF and JPG to PDF are also provided.
 
@@ -95,8 +95,8 @@ All tools are provided free of charge. We reserve the right to modify, suspend, 
   },
   {
     icon: FileText,
-    color: "text-purple-600",
-    bg: "bg-purple-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lilac/40",
     title: "3. File Uploads & User Content",
     content: `By uploading files to ModifyPDF, you confirm that:
 
@@ -108,8 +108,8 @@ ModifyPDF does not claim ownership of any files you upload. Uploaded files are p
   },
   {
     icon: Ban,
-    color: "text-red-500",
-    bg: "bg-red-50",
+    color: "text-nb-coral-deep",
+    bg: "bg-nb-coral",
     title: "4. Prohibited Uses",
     content: `You agree not to use ModifyPDF to:
 
@@ -122,8 +122,8 @@ ModifyPDF does not claim ownership of any files you upload. Uploaded files are p
   },
   {
     icon: ShieldCheck,
-    color: "text-indigo-600",
-    bg: "bg-indigo-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lilac/40",
     title: "5. Intellectual Property",
     content: `All content on ModifyPDF — including the logo, design, code, and written content — is the property of ModifyPDF and is protected under applicable copyright and intellectual property laws.
 
@@ -131,8 +131,8 @@ You may not reproduce, distribute, or create derivative works from any part of t
   },
   {
     icon: AlertTriangle,
-    color: "text-yellow-600",
-    bg: "bg-yellow-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lemon-soft",
     title: "6. Disclaimer of Warranties",
     content: `ModifyPDF is provided on an "as is" and "as available" basis without any warranties of any kind, either express or implied.
 
@@ -145,8 +145,8 @@ Use of the service is entirely at your own risk.`,
   },
   {
     icon: Scale,
-    color: "text-slate-600",
-    bg: "bg-slate-100",
+    color: "text-nb-ink-soft",
+    bg: "bg-nb-cream-deep",
     title: "7. Limitation of Liability",
     content: `To the fullest extent permitted by law, ModifyPDF and its owner shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the service.
 
@@ -154,8 +154,8 @@ This includes but is not limited to data loss, file corruption, or loss of profi
   },
   {
     icon: Globe,
-    color: "text-teal-600",
-    bg: "bg-teal-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-mint/40",
     title: "8. Third-Party Services",
     content: `ModifyPDF uses third-party services including CloudConvert (file conversion), Google Analytics, Google AdSense, and Vercel (hosting). Use of these services is governed by their respective terms and privacy policies.
 
@@ -163,8 +163,8 @@ We are not responsible for the practices of any third-party services linked to o
   },
   {
     icon: RefreshCw,
-    color: "text-orange-500",
-    bg: "bg-orange-50",
+    color: "text-nb-ink",
+    bg: "bg-nb-lemon-soft",
     title: "9. Changes to Terms",
     content: `We reserve the right to update these Terms of Service at any time. Changes will be reflected by updating the "Last Updated" date at the top of this page.
 
@@ -172,15 +172,15 @@ Continued use of ModifyPDF after any changes constitutes your acceptance of the 
   },
   {
     icon: Scale,
-    color: "text-red-700",
-    bg: "bg-red-50",
+    color: "text-nb-coral-deep",
+    bg: "bg-nb-coral",
     title: "10. Governing Law",
     content: `These Terms of Service are governed by and construed in accordance with the laws of India. Any disputes arising from these terms shall be subject to the exclusive jurisdiction of the courts located in India.`,
   },
   {
     icon: Mail,
-    color: "text-red-600",
-    bg: "bg-red-50",
+    color: "text-nb-coral-deep",
+    bg: "bg-nb-coral",
     title: "11. Contact",
     content: `For any questions regarding these Terms of Service, please contact:
 
@@ -217,14 +217,14 @@ export default function TermsOfService() {
         description="Last Updated: March 19, 2024"
       >
         <div className="max-w-4xl mx-auto text-left">
-          <div className="bg-gradient-to-r from-red-600 to-red-700 p-6 sm:p-8 mb-8 text-white shadow-sm">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-11 h-11 bg-white/15 flex items-center justify-center shrink-0">
+          <div className="mb-8 border-[3px] border-nb-ink bg-nb-coral-deep p-6 text-nb-cream shadow-nb sm:p-8">
+            <div className="mb-3 flex items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center border-[3px] border-nb-cream bg-nb-lemon text-nb-ink">
                 <ScrollText size={22} />
               </div>
-              <h2 className="text-xl font-bold">Terms of Service</h2>
+              <h2 className="font-display text-xl tracking-tight text-nb-cream">Terms of service</h2>
             </div>
-            <p className="text-base text-red-100 leading-relaxed max-w-2xl">
+            <p className="max-w-2xl text-base leading-relaxed text-nb-cream/90">
               Please read these terms carefully before using ModifyPDF. By using
               our tools, you agree to these terms. We&apos;ve kept them simple
               and straightforward.
@@ -237,14 +237,14 @@ export default function TermsOfService() {
               return (
                 <div
                   key={item.label}
-                  className="bg-white border border-gray-200 p-4 text-center hover:shadow-sm transition-shadow"
+                  className="border-[3px] border-nb-ink bg-nb-paper p-4 text-center shadow-nb-xs transition-all hover:-translate-y-1 hover:shadow-nb"
                 >
                   <div
-                    className={`${item.bg} ${item.color} w-12 h-12 flex items-center justify-center mx-auto mb-3`}
+                    className={`mx-auto mb-3 flex h-12 w-12 items-center justify-center border-2 border-nb-ink text-nb-ink ${item.bg}`}
                   >
                     <Icon size={22} />
                   </div>
-                  <p className="text-sm text-gray-700 font-semibold leading-snug">
+                  <p className="text-sm font-bold leading-snug text-nb-ink">
                     {item.label}
                   </p>
                 </div>
@@ -258,19 +258,19 @@ export default function TermsOfService() {
               return (
                 <section
                   key={section.title}
-                  className="bg-white border border-gray-200 p-5 sm:p-6 hover:shadow-sm transition-shadow"
+                  className="border-[3px] border-nb-ink bg-nb-paper p-5 shadow-nb-xs transition-shadow hover:shadow-nb sm:p-6"
                 >
                   <div className="flex items-start gap-3 mb-4">
                     <div
-                      className={`${section.bg} ${section.color} w-10 h-10  flex items-center justify-center shrink-0 mt-0.5`}
+                      className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center border-2 border-nb-ink text-nb-ink ${section.bg}`}
                     >
                       <Icon size={18} />
                     </div>
-                    <h2 className="text-lg font-bold text-gray-900 leading-snug">
+                    <h2 className="font-display text-lg leading-snug tracking-tight text-nb-ink">
                       {section.title}
                     </h2>
                   </div>
-                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed whitespace-pre-line sm:pl-[52px]">
+                  <p className="text-sm sm:text-base text-nb-ink-soft leading-relaxed whitespace-pre-line sm:pl-[52px]">
                     {section.content}
                   </p>
                 </section>
@@ -278,20 +278,20 @@ export default function TermsOfService() {
             })}
           </div>
 
-          <div className="mt-10 pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-gray-500">
+          <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t-2 border-dashed border-nb-ink/40 pt-6 sm:flex-row">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-nb-ink-soft/75">
               © {new Date().getFullYear()} ModifyPDF. All rights reserved.
             </p>
-            <div className="flex items-center gap-5 text-sm text-gray-500">
+            <div className="flex items-center gap-5 font-mono text-[11px] font-bold uppercase tracking-wider text-nb-ink-soft/75">
               <Link
                 href="/privacy-policy"
-                className="hover:text-red-600 transition-colors"
+                className="hover:text-nb-coral-deep transition-colors"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/contact"
-                className="hover:text-red-600 transition-colors"
+                className="hover:text-nb-coral-deep transition-colors"
               >
                 Contact
               </Link>

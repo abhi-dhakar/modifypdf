@@ -27,32 +27,28 @@ export default function FaqAccordion({ faqs }) {
         return (
           <div
             key={`${item.q}-${i}`}
-            className="bg-white border border-gray-200 overflow-hidden transition-shadow hover:shadow-sm"
+            className={`overflow-hidden border-[3px] border-nb-ink bg-nb-paper transition-shadow ${ isOpen ? "bg-nb-lemon-soft shadow-nb" : "shadow-nb-xs hover:shadow-nb-sm" }`}
           >
             <button
               id={buttonId}
               onClick={() => toggle(i)}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              className="
-                w-full flex items-center justify-between gap-3
-                px-4 sm:px-5 py-4 text-left touch-manipulation
-                focus-visible:outline-none focus-visible:ring-2
-                focus-visible:ring-blue-500 focus-visible:ring-inset
-                min-h-[48px]
-              "
+              className="flex min-h-[52px] w-full touch-manipulation items-center justify-between gap-3 px-4 py-4 text-left focus-visible:outline-none sm:px-5"
             >
-              <span className="font-medium text-sm sm:text-base text-gray-800 pr-2">
+              <span className="pr-2 text-sm font-bold leading-snug text-nb-ink sm:text-base">
                 {item.q}
               </span>
-              <ChevronDown
-                size={18}
+              <span
+                className="flex h-7 w-7 shrink-0 items-center justify-center border-2 border-nb-ink bg-nb-paper"
                 aria-hidden="true"
-                className={`
-                  text-gray-400 shrink-0 transition-transform duration-200
-                  ${isOpen ? "rotate-180" : ""}
-                `}
-              />
+              >
+                <ChevronDown
+                  size={15}
+                  strokeWidth={3}
+                  className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                />
+              </span>
             </button>
 
             {/* Panel — always in DOM for accessibility, visibility controlled by height */}
@@ -61,9 +57,9 @@ export default function FaqAccordion({ faqs }) {
               role="region"
               aria-labelledby={buttonId}
               hidden={!isOpen}
-              className="px-4 sm:px-5 pb-4"
+              className="border-t-2 border-dashed border-nb-ink/40 px-4 pb-4 pt-3.5 sm:px-5"
             >
-              <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              <p className="text-xs leading-relaxed text-nb-ink-soft sm:text-sm">
                 {item.a}
               </p>
             </div>

@@ -17,28 +17,24 @@ export default function FileUploader({ accept, files, setFiles }) {
   return (
     <div
       {...getRootProps()}
-      className={`
-        border-2 border-dashed cursor-pointer
-        p-8 sm:p-12 lg:p-16 text-center
-        transition-colors duration-200
-        ${
-          isDragActive
-            ? "border-blue-500 bg-blue-50"
-            : "border-blue-400 bg-gray-100 hover:bg-gray-50"
-        }
-      `}
+      className={`cursor-pointer border-[3px] border-dashed border-nb-ink p-8 text-center transition-all duration-150 sm:p-12 lg:p-16 ${ isDragActive ? "-translate-y-1 bg-nb-lemon shadow-nb" : "bg-nb-cream hover:-translate-y-0.5 hover:bg-nb-cream-deep hover:shadow-nb-sm" }`}
     >
       <input {...getInputProps()} />
-      <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">☁️</div>
-      <p className="font-medium text-sm sm:text-base">
+      <div
+        className="mx-auto mb-4 flex h-14 w-14 items-center justify-center border-[3px] border-nb-ink bg-nb-paper text-2xl shadow-nb-xs"
+        aria-hidden="true"
+      >
+        ☁️
+      </div>
+      <p className="font-display text-lg tracking-tight text-nb-ink">
         {files.length > 0 ? "Add more files" : "Drag & drop files here"}
       </p>
-      <p className="text-gray-500 mt-2 text-xs sm:text-sm">
+      <p className="mt-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-nb-ink-soft">
         or tap to select files
       </p>
 
       {/* Mobile tap hint — only shown on touch devices */}
-      <p className="sm:hidden text-xs text-blue-500 mt-3 font-medium">
+      <p className="mt-3 inline-block border-2 border-nb-ink bg-nb-lemon px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-nb-ink sm:hidden">
         Tap anywhere to browse
       </p>
     </div>
