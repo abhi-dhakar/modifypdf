@@ -122,13 +122,11 @@ export default function PdfToWordPage() {
     }
   }, []);
 
-  const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: { "application/pdf": [".pdf"] },
     multiple: false,
     maxSize: 50 * 1024 * 1024,
-    noClick: true,
-    noKeyboard: true,
   });
 
   // ---------------------------------------------------------------------------
@@ -280,8 +278,7 @@ export default function PdfToWordPage() {
 
               <button
                 type="button"
-                onClick={open}
-                className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none"
+                className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none select-none"
               >
                 <FilePlus2 size={20} aria-hidden="true" />
                 Select PDF File

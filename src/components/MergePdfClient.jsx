@@ -56,8 +56,6 @@ export default function MergePdfClient({ onFilesChange }) {
     onDrop,
     accept: { "application/pdf": [".pdf"] },
     multiple: true,
-    noClick: true,
-    noKeyboard: true,
   });
 
   // ---------------------------------------------------------------------------
@@ -196,13 +194,13 @@ export default function MergePdfClient({ onFilesChange }) {
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral/30 px-4 py-3 text-sm text-nb-cream"
+          className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral-deep px-4 py-3 text-sm text-nb-cream"
         >
           <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
-          <span className="flex-1">{error}</span>
+          <span className="flex-1 font-bold">{error}</span>
           <button
             onClick={() => setError(null)}
-            className="text-nb-coral-deep hover:text-nb-coral-deep font-bold text-lg leading-none"
+            className="text-nb-cream hover:text-nb-lemon font-bold text-lg leading-none"
             aria-label="Dismiss error"
           >
             ×
@@ -236,8 +234,7 @@ export default function MergePdfClient({ onFilesChange }) {
 
           <button
             type="button"
-            onClick={open}
-            className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none"
+            className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none select-none"
           >
             <FilePlus2 size={20} aria-hidden="true" />
             Select PDF Files

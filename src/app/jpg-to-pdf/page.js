@@ -73,8 +73,6 @@ export default function JpgToPDFPage() {
     onDrop,
     accept: { "image/jpeg": [".jpg", ".jpeg"], "image/png": [".png"] },
     multiple: true,
-    noClick: true,
-    noKeyboard: true,
   });
 
   // ---------------------------------------------------------------------------
@@ -374,8 +372,7 @@ export default function JpgToPDFPage() {
               </p>
               <button
                 type="button"
-                onClick={open}
-                className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none"
+                className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none select-none"
               >
                 <FilePlus2 size={20} aria-hidden="true" /> Select Images
               </button>

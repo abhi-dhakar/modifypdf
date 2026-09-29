@@ -309,7 +309,11 @@ export default function HomeHeader({ mobileFixed = false } = {}) {
                 key={link.path}
                 href={link.path}
                 aria-current={pathname === link.path ? "page" : undefined}
-                className={`border-2 px-3.5 py-2 text-sm font-bold uppercase tracking-wide transition-all focus-visible:outline-none ${ pathname === link.path ? "border-nb-ink bg-nb-ink text-nb-cream" : "border-transparent text-nb-cream hover:border-nb-ink hover:bg-nb-lemon" }`}
+                className={`border-2 px-3.5 py-2 text-sm font-bold uppercase tracking-wide transition-all focus-visible:outline-none ${
+                  pathname === link.path
+                    ? "border-nb-ink bg-nb-ink text-nb-cream"
+                    : "border-transparent text-nb-ink hover:border-nb-ink hover:bg-nb-lemon"
+                }`}
               >
                 {link.name}
               </Link>
