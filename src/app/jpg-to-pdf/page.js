@@ -116,7 +116,7 @@ export default function JpgToPDFPage() {
       {/* ── FIXED TOP NAVBAR ─────────────────────────────────────────── */}
       {hasFiles && (
         <div
-          className={`fixed right-0 z-40 bg-nb-cream/95 backdrop-blur border-b-[3px] border-nb-ink flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
+          className={`fixed right-0 z-40 bg-nb-cream border-b-[3px] border-nb-ink flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
         >
           <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
             {/* Left: file count + add more */}
@@ -258,7 +258,7 @@ export default function JpgToPDFPage() {
                           max="50"
                           value={margin}
                           onChange={(e) => setMargin(Number(e.target.value))}
-                          className="w-full accent-[#4A70A9] h-1.5 bg-nb-cream-deep appearance-none cursor-pointer"
+                          className="h-1.5 w-full cursor-pointer appearance-none bg-nb-cream-deep accent-nb-coral-deep"
                         />
                         <div className="flex justify-between text-[10px] font-bold text-nb-ink-soft/65 mt-1">
                           <span>None</span>
@@ -337,7 +337,7 @@ export default function JpgToPDFPage() {
           {error && (
             <div
               role="alert"
-              className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral px-4 py-3 text-sm text-nb-cream"
+              className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral/30 px-4 py-3 text-sm text-nb-cream"
             >
               <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
               <span className="flex-1">{error}</span>

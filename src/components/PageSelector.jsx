@@ -395,7 +395,7 @@ export default function PageSelector({
                       width={pageWidth}
                       renderTextLayer={false}
                       renderAnnotationLayer={false}
-                      className="mx-auto" //[&_canvas] [&_canvas]:shadow-sm removed
+                      className="mx-auto"
                       loading={
                         <div
                           className="bg-nb-cream-deep animate-pulse"

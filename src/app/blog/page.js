@@ -13,7 +13,7 @@ export default function BlogPage() {
       {/* Header */}
       <div className="mb-10 mt-8 sm:mt-0">
         <div
-          className="inline-flex items-center gap-2 bg-nb-coral text-nb-cream text-sm font-semibold px-4 py-2 mb-5"
+          className="mb-5 inline-flex items-center gap-2 border-2 border-nb-ink bg-nb-coral px-4 py-2 text-sm font-bold text-nb-ink"
         >
           <BookOpen size={16} /> PDF Guides & Tutorials
         </div>
@@ -34,7 +34,7 @@ export default function BlogPage() {
           aria-label={`Read featured post: ${featured.title}`}
         >
           <div
-            className="bg-nb-coral-deep p-8 sm:p-10 text-nb-cream hover:shadow-nb transition-all duration-300"
+            className="border-[3px] border-nb-ink bg-nb-coral-deep p-8 text-nb-cream shadow-nb-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-nb sm:p-10"
           >
             <div
               className="mb-5 inline-flex items-center gap-2 border-2 border-nb-cream bg-nb-lemon px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-nb-ink"

@@ -188,7 +188,7 @@ export default function WordToPdfSeoContent() {
                 key={title}
                 className="border-[3px] border-nb-ink bg-nb-paper p-5 text-left shadow-nb-xs"
               >
-                <div className="mb-4 flex h-11 w-11 items-center justify-center bg-nb-coral text-nb-cream">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center border-2 border-nb-ink bg-nb-coral text-nb-ink">
                   <Icon size={22} aria-hidden="true" />
                 </div>
                 <h3 className="mb-2 font-bold text-nb-ink">{title}</h3>
@@ -284,7 +284,7 @@ export default function WordToPdfSeoContent() {
                       key={bullet}
                       className="flex items-start gap-3 text-sm leading-6 text-nb-ink-soft sm:text-base"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-nb-coral text-nb-cream">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-2 border-nb-ink bg-nb-coral text-nb-ink">
                         <Check size={13} strokeWidth={3} aria-hidden="true" />
                       </span>
                       <span>{bullet}</span>
@@ -315,7 +315,7 @@ export default function WordToPdfSeoContent() {
                 key={item.title}
                 className="border-[3px] border-nb-ink bg-nb-paper p-5 shadow-nb-xs transition-all hover:-translate-y-1 hover:shadow-nb"
               >
-                <div className="mb-4 flex h-11 w-11 items-center justify-center bg-nb-coral text-nb-cream">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center border-2 border-nb-ink bg-nb-coral text-nb-ink">
                   <FileCheck2 size={22} aria-hidden="true" />
                 </div>
                 <h3 className="mb-2 font-bold text-nb-ink">{item.title}</h3>

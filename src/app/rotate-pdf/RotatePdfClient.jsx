@@ -83,13 +83,13 @@ export default function RotatePdfPage() {
       {hasFile && (
         <>
           <div
-            className={`fixed right-0 z-40 bg-nb-cream/95 backdrop-blur border-b-[3px] border-nb-ink shadow-nb-sm flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
+            className={`fixed right-0 z-40 bg-nb-cream border-b-[3px] border-nb-ink shadow-nb-sm flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
               {/* Left: file info */}
               <div className="flex items-center gap-2 min-w-0">
                 <span
-                  className="inline-flex items-center justify-center w-6 h-6 bg-nb-lilac text-nb-ink text-[10px] font-black shrink-0"
+                  className="inline-flex h-6 w-6 items-center justify-center border-2 border-nb-ink bg-nb-lilac text-[10px] font-black shrink-0"
                   aria-hidden="true"
                 >
                   {rotatedCount}
@@ -164,7 +164,7 @@ export default function RotatePdfPage() {
           {error && (
             <div
               role="alert"
-              className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral px-4 py-3 text-sm text-nb-cream"
+              className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral/30 px-4 py-3 text-sm text-nb-cream"
             >
               <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
               <span className="flex-1">{error}</span>
@@ -206,7 +206,7 @@ export default function RotatePdfPage() {
 
               <button
                 type="button"
-                className="bg-nb-lilac text-nb-ink px-8 py-3 text-sm sm:text-base font-bold shadow-nb min-h-[48px] flex items-center gap-2 pointer-events-none select-none"
+                className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none select-none"
                 aria-hidden="true"
                 tabIndex={-1}
               >

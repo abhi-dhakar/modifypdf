@@ -343,7 +343,7 @@ export default function AddWatermarkPage() {
                 Drag and drop or click to browse
               </p>
               <span
-                className="bg-nb-lemon text-nb-ink px-8 py-3 text-sm font-semibold shadow-nb min-h-[48px] flex items-center pointer-events-none select-none"
+                className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none select-none"
                 aria-hidden="true"
                 tabIndex={-1}
               >
@@ -370,7 +370,7 @@ export default function AddWatermarkPage() {
         <div className="flex flex-col lg:flex-row gap-4 items-start">
           {/* ─── Mobile 3-tab bar — fixed below navbar ─── */}
           <div
-            className="lg:hidden fixed top-[56px] left-0 right-0 z-40 bg-nb-cream/95 backdrop-blur border-b-[3px] border-nb-ink shadow-nb-sm px-3 py-2"
+            className="lg:hidden fixed top-[56px] left-0 right-0 z-40 bg-nb-cream border-b-[3px] border-nb-ink shadow-nb-sm px-3 py-2"
           >
             <div className="flex gap-1.5">
               {[
@@ -410,7 +410,7 @@ export default function AddWatermarkPage() {
             className={`flex-1 w-full bg-nb-cream-deep border-2 border-nb-ink overflow-hidden flex flex-col h-[calc(100vh-180px)] lg:h-[calc(100vh-30px)] ${mobileView !== "preview" ? "hidden lg:flex" : "flex"}`}
           >
             {/* Compact header bar */}
-            <div className="bg-nb-cream/95 backdrop-blur border-b-[3px] border-nb-ink px-3 py-2 flex items-center justify-between shrink-0">
+            <div className="bg-nb-cream border-b-[3px] border-nb-ink px-3 py-2 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2 min-w-0">
                 <FileIcon
                   size={16}
@@ -451,7 +451,7 @@ export default function AddWatermarkPage() {
 
                 <button
                   onClick={startOver}
-                  className="flex items-center gap-1 text-xs font-semibold text-nb-ink-soft/75 hover:text-nb-coral-deep px-2 py-1 hover:bg-nb-coral transition-colors min-h-[32px]"
+                  className="flex items-center gap-1 text-xs font-semibold px-2 py-1 text-nb-ink-soft/75 transition-colors hover:bg-nb-coral hover:text-nb-ink min-h-[32px]"
                 >
                   <X size={13} aria-hidden="true" />
                   <span className="hidden sm:inline">Close</span>
@@ -462,7 +462,7 @@ export default function AddWatermarkPage() {
             {/* Preview area */}
             <div className="relative flex-1 overflow-y-auto p-3 sm:p-6 bg-nb-cream-deep">
               {isUpdatingPreview && (
-                <div className="sticky top-2 mx-auto w-fit bg-nb-ink/90 backdrop-blur text-nb-cream px-4 py-1.5 shadow-nb flex items-center gap-2 text-[11px] font-medium z-20">
+                <div className="sticky top-2 mx-auto w-fit bg-nb-ink text-nb-cream px-4 py-1.5 shadow-nb flex items-center gap-2 text-[11px] font-medium z-20">
                   <Loader2
                     size={12}
                     className="animate-spin text-nb-ink"
@@ -512,7 +512,7 @@ export default function AddWatermarkPage() {
                       type="text"
                       value={settings.text}
                       onChange={(e) => updateSetting("text", e.target.value)}
-                      className="w-full border-2 border-nb-ink px-3 h-10 text-sm font-medium focus:border-nb-ink outline-none"
+                      className="nb-input h-10 px-3 text-sm"
                       placeholder="Enter watermark text"
                     />
                   </div>
@@ -677,7 +677,7 @@ export default function AddWatermarkPage() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="Processing progress"
-                className="w-full max-w-md bg-nb-cream-deep h-2.5 mb-2 overflow-hidden"
+                className="mb-2 h-3 w-full max-w-md overflow-hidden border-2 border-nb-ink bg-nb-cream-deep"
               >
                 <div
                   className="bg-nb-coral-deep h-full transition-all duration-300"
@@ -706,14 +706,14 @@ export default function AddWatermarkPage() {
 
       {/* ── STEP 4: Success ──────────────────────────────────────────── */}
       {step === 4 && (
-        <div className="mx-auto mt-10 max-w-3xl border-[3px] border-nb-ink bg-nb-paper p-8 text-center shadow-nb sm:p-16 -10">
+        <div className="mx-auto mt-10 max-w-3xl border-[3px] border-nb-ink bg-nb-paper p-8 text-center shadow-nb sm:p-16">
           <div
-            className="w-20 h-20 bg-nb-coral text-nb-cream flex items-center justify-center mx-auto mb-6"
+            className="mx-auto mb-6 flex h-20 w-20 items-center justify-center border-[3px] border-nb-ink bg-nb-coral text-nb-ink"
             aria-hidden="true"
           >
             <Check size={40} strokeWidth={3} />
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-nb-ink mb-4">
+          <h2 className="mb-4 text-2xl text-nb-ink sm:text-4xl">
             Watermark Applied!
           </h2>
           <p className="text-nb-ink-soft/75 text-base sm:text-lg mb-10">
@@ -722,7 +722,7 @@ export default function AddWatermarkPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               onClick={handleDownload}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-nb-lemon text-nb-ink hover:bg-nb-ink hover:text-nb-ink font-bold text-base px-8 py-4 min-h-[54px] transition-all shadow-nb active:scale-[0.98] touch-manipulation focus-visible:outline-none"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-nb-lemon text-nb-ink hover:bg-nb-ink hover:text-nb-cream font-bold text-base px-8 py-4 min-h-[54px] transition-all shadow-nb active:scale-[0.98] touch-manipulation focus-visible:outline-none"
             >
               <Download size={20} aria-hidden="true" /> Download PDF
             </button>

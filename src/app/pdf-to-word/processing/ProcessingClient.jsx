@@ -228,7 +228,7 @@ export default function ProcessingClient() {
           {/* File preview when ready */}
           {isReady && downloadName && (
             <div className="w-full max-w-sm mx-auto mb-5 bg-nb-cream border-2 border-nb-ink p-4 flex items-center gap-3">
-              <div className="w-12 h-12 bg-nb-coral-deep flex items-center justify-center shrink-0">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center border-[3px] border-nb-ink bg-nb-coral-deep">
                 <span className="font-display text-lg text-nb-ink">W</span>
               </div>
               <div className="min-w-0 flex-1 text-left">

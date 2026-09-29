@@ -500,7 +500,8 @@
     align-items: center;
     gap: 0;
     min-width: 100%;
-    animation: nb-marquee 32s linear infinite;
+    will-change: transform;
+    animation: nb-marquee 34s linear infinite;
   }
 
   .nb-marquee-item {
@@ -564,7 +565,8 @@
       transform: translateX(0);
     }
     to {
-      transform: translateX(-50%);
+      /* each track is duplicated, so a full track width keeps the loop seamless */
+      transform: translateX(-100%);
     }
   }
 

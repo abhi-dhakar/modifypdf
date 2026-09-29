@@ -187,7 +187,7 @@ export default function UnlockPdfContent() {
       {step === 2 && file && (
         <>
           <div
-            className={`fixed right-0 z-40 bg-nb-cream/95 backdrop-blur border-b-[3px] border-nb-ink shadow-nb-sm flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
+            className={`fixed right-0 z-40 bg-nb-cream border-b-[3px] border-nb-ink shadow-nb-sm flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
               {/* Left: file info */}
@@ -248,7 +248,7 @@ export default function UnlockPdfContent() {
       {step === 1 && (
         <div
           {...getRootProps()}
-          className={`border-[3px] border-dashed cursor-pointer p-10 sm:p-16 lg:p-20 text-center flex flex-col items-center justify-center transition-colors duration-200 min-h-[300px] focus-visible:outline-none ${ isDragActive ? "border-[#16a34a] bg-nb-mint/40" : "border-nb-ink bg-nb-cream hover:-translate-y-0.5 hover:bg-nb-cream-deep hover:shadow-nb" }`}
+          className={`border-[3px] border-dashed cursor-pointer p-10 sm:p-16 lg:p-20 text-center flex flex-col items-center justify-center transition-colors duration-200 min-h-[300px] focus-visible:outline-none ${ isDragActive ? "border-nb-ink bg-nb-mint/40 shadow-nb" : "border-nb-ink bg-nb-cream hover:-translate-y-0.5 hover:bg-nb-cream-deep hover:shadow-nb" }`}
         >
           <input {...getInputProps()} aria-label="Upload protected PDF file" />
 
@@ -438,7 +438,7 @@ export default function UnlockPdfContent() {
                       aria-valuemin={0}
                       aria-valuemax={100}
                       aria-label="Processing progress"
-                      className="w-full bg-nb-cream-deep h-2 overflow-hidden mb-4"
+                      className="mb-4 h-3 w-full overflow-hidden border-2 border-nb-ink bg-nb-cream-deep"
                     >
                       <div
                         className="bg-nb-mint h-full transition-all duration-500"

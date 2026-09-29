@@ -160,7 +160,7 @@ export default function PdfToJPGPage() {
       {hasFile && (
         <>
           <div
-            className={`fixed right-0 z-40 bg-nb-cream/95 backdrop-blur border-b-[3px] border-nb-ink shadow-nb-sm flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
+            className={`fixed right-0 z-40 bg-nb-cream border-b-[3px] border-nb-ink shadow-nb-sm flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
               {/* Left: mode tabs */}
@@ -172,7 +172,7 @@ export default function PdfToJPGPage() {
                   <button
                     key={key}
                     onClick={() => handleModeChange(key)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all min-h-[34px] focus-visible:outline-none ${ convertMode === key ? "bg-nb-lemon-soft text-nb-coral-deep" : "text-nb-ink-soft/75 hover:bg-nb-cream-deep hover:text-nb-ink-soft" }`}
+                    className={`flex min-h-[34px] items-center gap-1.5 border-2 px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all focus-visible:outline-none ${ convertMode === key ? "border-nb-ink bg-nb-lemon text-nb-ink" : "border-transparent text-nb-ink-soft/75 hover:bg-nb-cream-deep hover:text-nb-ink-soft" }`}
                   >
                     <Icon size={13} aria-hidden="true" />
                     <span className="hidden sm:inline">{label}</span>
@@ -180,7 +180,7 @@ export default function PdfToJPGPage() {
                 ))}
 
                 {convertMode === "selected" && selectedPages.length > 0 && (
-                  <span className="text-[10px] font-bold text-nb-coral-deep bg-nb-lemon px-2 py-1">
+                  <span className="border-2 border-nb-ink bg-nb-lemon px-2 py-1 font-mono text-[10px] font-bold text-nb-ink">
                     {selectedPages.length} selected
                   </span>
                 )}
@@ -249,7 +249,7 @@ export default function PdfToJPGPage() {
               {/* Mobile */}
               <div className="md:hidden">
                 <div
-                  className="fixed inset-0 bg-nb-ink/60 backdrop-blur z-[9998]"
+                  className="fixed inset-0 bg-nb-ink/60 z-[9998]"
                   onClick={() => setShowSettings(false)}
                   aria-hidden="true"
                 />
@@ -447,7 +447,7 @@ export default function PdfToJPGPage() {
           {error && (
             <div
               role="alert"
-              className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral px-4 py-3 text-sm text-nb-cream"
+              className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral/30 px-4 py-3 text-sm text-nb-cream"
             >
               <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
               <span className="flex-1">{error}</span>
@@ -489,7 +489,7 @@ export default function PdfToJPGPage() {
 
               <button
                 type="button"
-                className="bg-nb-lemon text-nb-ink px-8 py-3 text-sm sm:text-base font-bold shadow-nb min-h-[48px] flex items-center gap-2 pointer-events-none select-none"
+                className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none select-none"
                 aria-hidden="true"
                 tabIndex={-1}
               >

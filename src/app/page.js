@@ -268,7 +268,7 @@ function FaqJsonLd() {
 // ---------------------------------------------------------------------------
 function ToolTicker() {
   return (
-    <div className="nb-marquee overflow-hidden bg-nb-ink" aria-hidden="true">
+    <div className="nb-marquee overflow-hidden border-t-0 bg-nb-ink" aria-hidden="true">
       {[0, 1].map((track) => (
         <div className="nb-marquee-track" key={track}>
           {MARQUEE.map((item) => (
@@ -356,7 +356,7 @@ export default function Home() {
                   id="hero-heading"
                   data-reveal
                   style={{ "--reveal-delay": "80ms" }}
-                  className="max-w-[16ch] text-[46px] leading-[0.95] tracking-[-0.03em] sm:text-[74px] lg:text-[86px]"
+                  className="max-w-[16ch] text-[40px] leading-[0.95] tracking-[-0.03em] sm:text-[64px] lg:text-[84px]"
                 >
                   Every PDF tool
                   <br />

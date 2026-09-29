@@ -107,7 +107,7 @@ export default function MergePdfClient({ onFilesChange }) {
           <input {...getInputProps()} aria-label="Add more PDF files" />
 
           <div
-            className={`fixed right-0 z-40 bg-nb-cream/95 backdrop-blur border-b-[3px] border-nb-ink h-[52px] flex items-center px-4 sm:px-6 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
+            className={`fixed right-0 z-40 bg-nb-cream border-b-[3px] border-nb-ink h-[52px] flex items-center px-4 sm:px-6 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-3">
               {/* Left: file count */}
@@ -196,7 +196,7 @@ export default function MergePdfClient({ onFilesChange }) {
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral px-4 py-3 text-sm text-nb-cream"
+          className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral/30 px-4 py-3 text-sm text-nb-cream"
         >
           <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
           <span className="flex-1">{error}</span>

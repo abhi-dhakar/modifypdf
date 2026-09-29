@@ -181,7 +181,7 @@ export default function SplitPdfClient({ onFilesChange }) {
       {hasFile && (
         <>
           <div
-            className={`fixed right-0 z-40 bg-nb-cream/95 backdrop-blur border-b-[3px] border-nb-ink flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
+            className={`fixed right-0 z-40 bg-nb-cream border-b-[3px] border-nb-ink flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
               {/* Left: mode tabs */}
@@ -190,7 +190,7 @@ export default function SplitPdfClient({ onFilesChange }) {
                   <button
                     key={key}
                     onClick={() => handleModeChange(key)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all min-h-[34px] focus-visible:outline-none ${ splitMode === key ? "bg-nb-coral text-nb-coral-deep" : "text-nb-ink-soft hover:bg-nb-cream-deep hover:text-nb-ink" }`}
+                    className={`flex min-h-[34px] items-center gap-1.5 border-2 px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all focus-visible:outline-none ${ splitMode === key ? "border-nb-ink bg-nb-lemon text-nb-ink" : "border-transparent text-nb-ink-soft hover:bg-nb-cream-deep hover:text-nb-ink" }`}
                   >
                     <Icon size={13} aria-hidden="true" />
                     {label}
@@ -213,7 +213,7 @@ export default function SplitPdfClient({ onFilesChange }) {
                 {hasSelection && (
                   <button
                     onClick={clearSelection}
-                    className="hidden md:flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] text-xs font-bold text-nb-ink-soft hover:bg-nb-coral hover:text-nb-coral-deep transition-colors focus-visible:outline-none"
+                    className="hidden md:flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] text-xs font-bold text-nb-ink-soft hover:bg-nb-coral hover:text-nb-ink transition-colors focus-visible:outline-none"
                     aria-label="Clear selection"
                   >
                     <Eraser size={13} aria-hidden="true" />
@@ -266,7 +266,7 @@ export default function SplitPdfClient({ onFilesChange }) {
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral px-4 py-3 text-sm text-nb-cream"
+          className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral/30 px-4 py-3 text-sm text-nb-cream"
         >
           <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
           <span className="flex-1">{error}</span>
@@ -306,7 +306,7 @@ export default function SplitPdfClient({ onFilesChange }) {
 
           <button
             type="button"
-            className="bg-nb-lemon text-nb-ink hover:bg-nb-ink hover:text-nb-ink px-8 py-3 text-sm sm:text-base font-bold shadow-nb min-h-[48px] flex items-center gap-2 pointer-events-none select-none"
+            className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none select-none"
             aria-hidden="true"
             tabIndex={-1}
           >

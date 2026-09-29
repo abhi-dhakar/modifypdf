@@ -258,7 +258,7 @@ export default function CompressPdfSeoContent() {
                       key={bullet}
                       className="flex items-start gap-3 text-sm leading-6 text-nb-ink-soft sm:text-base"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-nb-coral text-nb-cream">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-2 border-nb-ink bg-nb-coral text-nb-ink">
                         <Check size={13} strokeWidth={3} aria-hidden="true" />
                       </span>
                       <span>{bullet}</span>

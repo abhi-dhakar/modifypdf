@@ -209,7 +209,7 @@ export default function HomeHeader({ mobileFixed = false } = {}) {
     <>
       {/* ── HEADER ─────────────────────────────────────────────────────── */}
       <header
-        className={`w-full border-b-[3px] border-nb-ink bg-nb-cream/95 backdrop-blur-sm ${ mobileFixed ? "fixed inset-x-0 top-0 z-50" : "sticky top-0 z-50" }`}
+        className={`w-full border-b-[3px] border-nb-ink bg-nb-cream ${ mobileFixed ? "fixed inset-x-0 top-0 z-50" : "sticky top-0 z-50" }`}
         aria-label="Site header"
       >
         <div className="mx-auto flex h-[56px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
@@ -337,7 +337,7 @@ export default function HomeHeader({ mobileFixed = false } = {}) {
       {/* ── Mobile Backdrop ──────────────────────────────────────────────── */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-[60] bg-nb-ink/50 backdrop-blur-sm sm:hidden"
+          className="fixed inset-0 z-[60] bg-nb-ink/60 sm:hidden"
           onClick={close}
           aria-hidden="true"
         />

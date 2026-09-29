@@ -162,7 +162,7 @@ export default function CompressPdfClient({ onFilesChange }) {
       {hasFile && (
         <>
           <div
-            className={`fixed right-0 z-40 bg-nb-cream/95 backdrop-blur border-b-[3px] border-nb-ink flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
+            className={`fixed right-0 z-40 bg-nb-cream border-b-[3px] border-nb-ink flex items-center px-3 sm:px-5 transition-[left] duration-300 ease-in-out top-[56px] left-0 md:top-0 ${isCollapsed ? "md:left-[70px]" : "md:left-[180px]"}`}
           >
             <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 py-2">
               {/* Left: mode tabs + file info */}
@@ -178,7 +178,7 @@ export default function CompressPdfClient({ onFilesChange }) {
                       setMode(key);
                       setError(null);
                     }}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all min-h-[34px] focus-visible:outline-none ${ mode === key ? "bg-nb-lemon text-nb-ink" : "text-nb-ink-soft/75 hover:bg-nb-cream-deep hover:text-nb-ink-soft" }`}
+                    className={`flex min-h-[34px] items-center gap-1.5 border-2 px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-all focus-visible:outline-none ${ mode === key ? "border-nb-ink bg-nb-lemon text-nb-ink" : "border-transparent text-nb-ink-soft/75 hover:bg-nb-cream-deep hover:text-nb-ink-soft" }`}
                   >
                     <Icon size={13} aria-hidden="true" />
                     {label}
@@ -235,7 +235,7 @@ export default function CompressPdfClient({ onFilesChange }) {
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral px-4 py-3 text-sm text-nb-cream"
+          className="mb-4 flex items-center gap-3 border-2 border-nb-ink bg-nb-coral/30 px-4 py-3 text-sm text-nb-cream"
         >
           <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
           <span className="flex-1">{error}</span>
@@ -278,7 +278,7 @@ export default function CompressPdfClient({ onFilesChange }) {
 
           <button
             type="button"
-            className="bg-nb-lemon text-nb-ink px-8 py-3 text-sm sm:text-base font-bold shadow-nb min-h-[48px] flex items-center gap-2 pointer-events-none select-none"
+            className="nb-btn nb-btn-yellow nb-btn-lg pointer-events-none select-none"
             aria-hidden="true"
             tabIndex={-1}
           >
@@ -339,7 +339,7 @@ export default function CompressPdfClient({ onFilesChange }) {
                     placeholder={targetUnit === "MB" ? "e.g. 2.5" : "e.g. 500"}
                     min="0"
                     step="0.1"
-                    className="w-full border-2 border-nb-ink px-4 py-3 min-h-[48px] text-base font-bold text-nb-ink focus:outline-none focus:border-nb-ink"
+                    className="nb-input min-h-[48px] px-4 py-3 text-base font-bold"
                   />
                 </div>
                 <div className="w-[100px] shrink-0">
@@ -353,7 +353,7 @@ export default function CompressPdfClient({ onFilesChange }) {
                     id="target-unit"
                     value={targetUnit}
                     onChange={(e) => setTargetUnit(e.target.value)}
-                    className="w-full border-2 border-nb-ink px-4 py-3 min-h-[48px] text-base font-bold text-nb-ink bg-nb-paper focus:outline-none focus:border-nb-ink"
+                    className="nb-input min-h-[48px] px-4 py-3 text-base font-bold"
                   >
                     <option value="MB">MB</option>
                     <option value="KB">KB</option>
@@ -370,7 +370,7 @@ export default function CompressPdfClient({ onFilesChange }) {
                       Target: {formatSize(targetBytes)}
                     </span>
                   </div>
-                  <div className="relative w-full bg-nb-cream-deep h-5 overflow-hidden shadow-none">
+                  <div className="relative h-5 w-full overflow-hidden border-2 border-nb-ink bg-nb-cream-deep">
                     <div className="absolute inset-0 bg-nb-coral opacity-40" />
                     <div
                       className="absolute inset-y-0 left-0 bg-nb-coral-deep transition-all duration-500"
