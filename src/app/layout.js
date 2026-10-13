@@ -1,7 +1,6 @@
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 import CookieConsent from "@/components/CookieConsent";
-import ProfitablerateSiteScripts from "@/components/ads/ProfitablerateSiteScripts";
 import Script from "next/script";
 import localFont from "next/font/local";
 
@@ -209,7 +208,6 @@ const organizationSchema = {
 // Environment variables
 // ---------------------------------------------------------------------------
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-const ADSENSE_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
 
 // ---------------------------------------------------------------------------
 // Root Layout
@@ -280,16 +278,6 @@ export default function RootLayout({ children }) {
           </Script>
         )}
 
-        {/* STEP 4: AdSense — lowest priority */}
-        {ADSENSE_ID && (
-          <Script
-            id="adsense"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_ID}`}
-            strategy="lazyOnload"
-            crossOrigin="anonymous"
-          />
-        )}
-
         {/* JSON-LD – Organization + WebSite */}
         <script
           type="application/ld+json"
@@ -312,7 +300,6 @@ export default function RootLayout({ children }) {
 
         <AppShell>{children}</AppShell>
 
-        <ProfitablerateSiteScripts />
         <CookieConsent />
       </body>
     </html>

@@ -24,16 +24,3 @@ export const HIGH_REVENUE_UNITS = {
     height: 250,
   },
 };
-
-export const PROFITABLERATE_SITE_SCRIPTS = [
-  "https://pl31803422.profitableratecpmnetwork.com/f0/35/a6/f035a6941b8a3714024841ec7b72e9a2.js",
-  "https://pl31803424.profitableratecpmnetwork.com/0f/43/5a/0f435a629f5c8a47d004d2a257c4b880.js",
-];
-
-export const PROFITABLERATE_NATIVE_AD = {
-  src: "https://pl31803425.profitableratecpmnetwork.com/f08991f99ae8ad9bdc51de5ee92afc18/invoke.js",
-  containerId: "container-f08991f99ae8ad9bdc51de5ee92afc18",
-};
-
-export const DIRECT_LINK_URL =
-  "https://www.profitableratecpmnetwork.com/suwnhipv?key=ca995e174c1084360de1834a672730f4";

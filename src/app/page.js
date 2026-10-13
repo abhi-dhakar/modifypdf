@@ -22,8 +22,6 @@ import {
 import HomeAnimations from "@/components/HomeAnimations";
 import HomeHeader from "@/components/HomeHeader";
 import HighRevenueBanner from "@/components/ads/HighRevenueBanner";
-import ProfitablerateContainerAd from "@/components/ads/ProfitablerateContainerAd";
-import DirectLinkAd from "@/components/ads/DirectLinkAd";
 // ---------------------------------------------------------------------------
 // Viewport & Metadata
 // ---------------------------------------------------------------------------
@@ -695,9 +693,6 @@ export default function Home() {
         </section>
 
         {/* ── CTA BANNER ───────────────────────────────────────────────── */}
-        <ProfitablerateContainerAd />
-        <DirectLinkAd />
-
         <section
           aria-label="Get started with ModifyPDF"
           className="border-t-[3px] border-nb-ink bg-nb-cream py-18 sm:py-24"
