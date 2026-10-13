@@ -1,4 +1,5 @@
 import Image from "next/image";
+import HighRevenueBanner from "@/components/ads/HighRevenueBanner";
 import {
   Check,
   LockKeyhole,
@@ -129,6 +130,7 @@ const faqs = [
 export default function WatermarkSeoContent() {
   return (
     <div className="mt-16 border-t-[3px] border-nb-ink">
+      <HighRevenueBanner placement="watermark-seo-content" format="rectangle" />
       {/* Intro section */}
       <section className="border-t-[3px] border-nb-ink bg-nb-cream px-4 py-14 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl text-center">

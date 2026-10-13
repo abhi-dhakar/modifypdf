@@ -1,4 +1,5 @@
 import ProcessingClient from "./ProcessingClient";
+import HighRevenueBanner from "@/components/ads/HighRevenueBanner";
 
 export const metadata = {
   title: "Merging your PDFs… — ModifyPDF",
@@ -6,5 +7,10 @@ export const metadata = {
 };
 
 export default function ProcessingPage() {
-  return <ProcessingClient />;
+  return (
+    <>
+      <HighRevenueBanner placement="merge-pdf-processing" />
+      <ProcessingClient />
+    </>
+  );
 }

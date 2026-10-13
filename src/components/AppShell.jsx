@@ -5,6 +5,7 @@ import { Suspense, useEffect, useRef } from "react";
 import Sidebar from "@/components/Sidebar";
 import Footer from "@/components/Footer";
 import HomeHeader from "@/components/HomeHeader";
+import HighRevenueBanner from "@/components/ads/HighRevenueBanner";
 import { SidebarProvider, useSidebar } from "@/components/SidebarContext";
 
 function RouteAnnouncer() {
@@ -57,6 +58,7 @@ function ShellInner({ children }) {
   const pathname = usePathname();
   const { isCollapsed } = useSidebar();
   const isHome = pathname === "/";
+  const isProcessingPage = pathname.endsWith("/processing");
 
   if (isHome) {
     return (
@@ -89,6 +91,9 @@ function ShellInner({ children }) {
         <main className="flex-1 px-4 sm:px-6 md:px-8 lg:px-10 pt-2 sm:pt-4 pb-6 sm:pb-8">
           <Suspense fallback={<PageLoadingFallback />}>{children}</Suspense>
         </main>
+        {!isProcessingPage && (
+          <HighRevenueBanner placement="sitewide-page-bottom" />
+        )}
         <Footer />
       </div>
     </>

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import FaqAccordion from "@/components/FaqAccordion";
+import HighRevenueBanner from "@/components/ads/HighRevenueBanner";
 import {
   Check,
   Unlock,
@@ -182,6 +183,7 @@ const FAQS = [
 export default function UnlockPdfSeoContent() {
   return (
     <div className="mt-12 sm:mt-16 border-t-[3px] border-nb-ink">
+      <HighRevenueBanner placement="unlock-pdf-seo-content" format="rectangle" />
       {/* Intro */}
       <section className="border-t-[3px] border-nb-ink bg-nb-cream px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-5xl text-center">

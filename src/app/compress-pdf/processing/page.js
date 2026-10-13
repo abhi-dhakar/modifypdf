@@ -1,4 +1,5 @@
 import ProcessingClient from "./ProcessingClient";
+import HighRevenueBanner from "@/components/ads/HighRevenueBanner";
 
 export const metadata = {
   title: "Compressing your PDF… — ModifyPDF",
@@ -10,5 +11,10 @@ export const viewport = {
 };
 
 export default function ProcessingPage() {
-  return <ProcessingClient />;
+  return (
+    <>
+      <HighRevenueBanner placement="compress-pdf-processing" />
+      <ProcessingClient />
+    </>
+  );
 }
