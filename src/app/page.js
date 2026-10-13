@@ -21,6 +21,9 @@ import {
 } from "lucide-react";
 import HomeAnimations from "@/components/HomeAnimations";
 import HomeHeader from "@/components/HomeHeader";
+import HighRevenueBanner from "@/components/ads/HighRevenueBanner";
+import ProfitablerateContainerAd from "@/components/ads/ProfitablerateContainerAd";
+import DirectLinkAd from "@/components/ads/DirectLinkAd";
 // ---------------------------------------------------------------------------
 // Viewport & Metadata
 // ---------------------------------------------------------------------------
@@ -415,6 +418,7 @@ export default function Home() {
         </section>
 
         <ToolTicker />
+        <HighRevenueBanner placement="home-below-hero" />
 
         {/* ── TOOLS GRID ───────────────────────────────────────────────── */}
         <section id="tools" aria-labelledby="tools-heading" className="py-18 sm:py-24">
@@ -485,6 +489,7 @@ export default function Home() {
         </section>
 
         {/* ── STATS BANNER ─────────────────────────────────────────────── */}
+        <HighRevenueBanner placement="home-after-tools" format="rectangle" />
         <section aria-label="Statistics" className="border-y-[3px] border-nb-ink bg-nb-ink py-14">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <ul className="grid list-none grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
@@ -690,6 +695,9 @@ export default function Home() {
         </section>
 
         {/* ── CTA BANNER ───────────────────────────────────────────────── */}
+        <ProfitablerateContainerAd />
+        <DirectLinkAd />
+
         <section
           aria-label="Get started with ModifyPDF"
           className="border-t-[3px] border-nb-ink bg-nb-cream py-18 sm:py-24"

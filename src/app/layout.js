@@ -1,6 +1,7 @@
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 import CookieConsent from "@/components/CookieConsent";
+import ProfitablerateSiteScripts from "@/components/ads/ProfitablerateSiteScripts";
 import Script from "next/script";
 import localFont from "next/font/local";
 
@@ -311,6 +312,7 @@ export default function RootLayout({ children }) {
 
         <AppShell>{children}</AppShell>
 
+        <ProfitablerateSiteScripts />
         <CookieConsent />
       </body>
     </html>
